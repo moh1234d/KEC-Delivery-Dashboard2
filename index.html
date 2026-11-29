@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V461</title>
+<title>TEST · KEC Project Controls Dashboard · V462</title>
 <meta name="kec-offline-libs" content="exceljs=https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js;jszip=https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js;pptxgen=https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&family=Carlito:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1608,7 +1608,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V461</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V462</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1848,7 +1848,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V461';
+var APP_VER='V462';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -2673,12 +2673,12 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var d=document.getElementById('blkPop'); if(d) d.style.display='none'; } });
 function addDays(iso,n){ return new Date(dms(iso)+n*864e5).toISOString().slice(0,10); }
 function overallReal(cut2){
-  return model.snaps.filter(function(d){ return d<=cut2; }).map(function(d){
+  return scopeDatesTo(cut2).map(function(d){
     var rr=rowsAt(d).filter(inScope).map(function(r){ return derive(r,d); }); if(!rr.length) return null;
     var a=agg(rr); return {date:d,plan:a.plan*100,act:a.act*100,ovr:dayDiff(a.ff,a.pf),est:false}; }).filter(Boolean);
 }
 function selReal(cut2,keys){
-  return model.snaps.filter(function(d){ return d<=cut2; }).map(function(d){
+  return scopeDatesTo(cut2,function(r){ return keys.indexOf(r.key)>=0; }).map(function(d){
     var rr=rowsAt(d).filter(function(r){ return keys.indexOf(r.key)>=0; }).map(function(r){ return derive(r,d); }); if(!rr.length) return null;
     var a=agg(rr); return {date:d,plan:a.plan*100,act:a.act*100,ovr:dayDiff(a.ff,a.pf),est:false}; }).filter(Boolean);
 }
@@ -5315,11 +5315,18 @@ function svMpCfg(m,ink,line,acc){
    Neutral colours, no comments. Each viewer can hide it with the Show chart tick (kept in this browser, phone and web). */
 var SPIT={on:true};
 try{ var _sp=JSON.parse(localStorage.getItem('kec.spit.v1')||'null'); if(_sp&&_sp.on===false) SPIT.on=false; }catch(e){}
-function svSpiSeries(cut){ var o=[]; model.snaps.filter(function(s){ return s<=cut; }).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); if(a.spi==null||!isFinite(a.spi)||!(a.plan>0)) return; o.push({d:s,v:+a.spi.toFixed(2),pl:a.plan,ac:a.act}); }); return o; }
+/* V462: the data dates up to the cut-off at which at least one project in scope (or one of the chosen packages) reported.
+   Before V462 the trends used every data date of the whole portfolio and copied a project's last report onto the dates it did
+   not report (e.g. HB-RT: 19 Nov copied to 26 Nov, 5 Nov copied to 12 Nov), so the last point showed "data date 26 Nov" and
+   "unchanged since 19 Nov" for a project whose latest report is 19 Nov. Reporting dates (pins) are respected. */
+function scopeDatesTo(cut,keep){ var pd=pcutDates(cut)||{}, seen={}, out=[]; keep=keep||inScope;
+  for(var i=0;i<model.rows.length;i++){ var r=model.rows[i]; if(r.date>cut) break; if(seen[r.date]) continue; var lim=pd[r.code]; if(lim&&r.date>lim) continue; if(keep(r)){ seen[r.date]=1; out.push(r.date); } }
+  return out; }
+function svSpiSeries(cut){ var o=[]; scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); if(a.spi==null||!isFinite(a.spi)||!(a.plan>0)) return; o.push({d:s,v:+a.spi.toFixed(2),pl:a.plan,ac:a.act}); }); return o; }
 /* V437: the Trends card: one chart, chosen with the tabs on its top edge (Progress · Overrun (days) · SPI), remembered on each device */
 var TRT={tab:'prog'};
 try{ var _tt=localStorage.getItem('kec.trtab.v1'); if(_tt==='prog'||_tt==='ov'||_tt==='spi') TRT.tab=_tt; }catch(e){}
-function svTrSeries(cut){ var o=[]; model.snaps.filter(function(s){ return s<=cut; }).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); o.push({d:s,p:a.plan*100,a:a.act*100,o:a.pf&&a.ff?dayDiff(a.ff,a.pf):0,pf:a.pf,ff:a.ff}); }); return o; }
+function svTrSeries(cut){ var o=[]; scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); o.push({d:s,p:a.plan*100,a:a.act*100,o:a.pf&&a.ff?dayDiff(a.ff,a.pf):0,pf:a.pf,ff:a.ff}); }); return o; }
 function svTrTile(l,v,s,cls){ return '<div><span class="l">'+l+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+v+'</b><span class="s">'+s+'</span></div>'; }
 function svTrendsHtml(cut){
   var tabs=[['prog','Progress','var(--accent)'],['ov','Overrun<span class="trd"> (days)</span>','var(--bad)'],['spi','SPI','var(--ink)']], k=TRT.tab;
@@ -5330,7 +5337,7 @@ function svTrendsHtml(cut){
     if(!L) body='<h3>'+(k==='prog'?'Actual vs planned progress':'Overrun trend (days)')+'</h3><div class="empty">No progress data at or before the cut-off.</div>';
     else if(k==='prog'){ var g=L.a-L.p, gp=P?P.a-P.p:null, dg=gp==null?null:g-gp;
       body='<h3>Actual vs planned progress <small>by data date</small></h3><div class="mpk trk" style="grid-template-columns:repeat(3,1fr)">'+
-        svTrTile('Actual progress',L.a.toFixed(1)+'%','data date '+d2(L.d))+svTrTile('Planned progress',L.p.toFixed(1)+'%','same date')+
+        svTrTile('Actual progress',L.a.toFixed(1)+'%','data date '+d2(L.d)+(L.d<cut?' · no report on '+d2(cut):''))+svTrTile('Planned progress',L.p.toFixed(1)+'%','same date')+
         svTrTile('Gap',(g>=0?'+':'−')+Math.abs(g).toFixed(1)+' pts',dg==null?'needs two data dates':(Math.abs(dg)<0.05?'unchanged since '+d2(P.d):(dg<0?'▼ widened ':'▲ narrowed ')+Math.abs(dg).toFixed(1)+' pts since '+d2(P.d)),g<-0.05?'bad':'')+'</div>'+
         '<div class="chart-box trbox"><canvas id="svTa"></canvas></div>'; }
     else { var o=Math.round(L.o), dO=P?o-Math.round(P.o):null;
@@ -5354,7 +5361,7 @@ function svSpiInner(cut){
   var f=function(v){ return v.toFixed(2); }, L=S[S.length-1], P=S.length>1?S[S.length-2]:null, lo=S[0], hi=S[0];
   S.forEach(function(x){ if(x.v<lo.v) lo=x; if(x.v>hi.v) hi=x; });
   var ch=P?+(L.v-P.v).toFixed(2):null;
-  var k='<div class="mpk spik"><div><span class="l">Latest SPI</span><b>'+f(L.v)+'</b><span class="s">data date '+d2(L.d)+'</span></div>'+
+  var k='<div class="mpk spik"><div><span class="l">Latest SPI</span><b>'+f(L.v)+'</b><span class="s">data date '+d2(L.d)+(L.d<cut?' · no report on '+d2(cut):'')+'</span></div>'+
     '<div><span class="l">SPI change</span><b>'+(ch==null?'–':ch>0?'▲ +'+f(ch):ch<0?'▼ −'+f(-ch):'0.00')+'</b><span class="s">'+(P?'since '+d2(P.d):'needs two data dates')+'</span></div>'+
     '<div><span class="l">Lowest SPI</span><b>'+f(lo.v)+'</b><span class="s">'+d2(lo.d)+'</span></div>'+
     '<div><span class="l">Highest SPI</span><b>'+f(hi.v)+'</b><span class="s">'+d2(hi.d)+'</span></div></div>';
@@ -5405,7 +5412,7 @@ function svCfgs(){
   if(document.getElementById('svSpi')){ var SPs=[]; try{ SPs=svSpiSeries(cut); }catch(e){} if(SPs.length>1) out.svSpi=function(){ return svSpiCfg(SPs,ink,line,acc); }; }
   if(MPm&&MPm.rows.length){ out.svMp=function(){ return MPm.hasEq?svMpEqCfg(MPm,ink,line,acc):svMpCfg(MPm,ink,line,acc); }; if(MPm.trend.length>1) out.svMpT=function(){ return svMpTrend(MPm,ink,line,acc); }; }
   var P=[],A=[],Od=[],L=[];
-  model.snaps.filter(function(s){ return s<=cut; }).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); L.push(d2(s)); P.push(+(a.plan*100).toFixed(2)); A.push(+(a.act*100).toFixed(2)); Od.push(a.pf&&a.ff?dayDiff(a.ff,a.pf):0); });
+  scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); L.push(d2(s)); P.push(+(a.plan*100).toFixed(2)); A.push(+(a.act*100).toFixed(2)); Od.push(a.pf&&a.ff?dayDiff(a.ff,a.pf):0); });
   var halo=cssv('--card')||'#fff';
   var lbl=function(o){ return {id:'svLbl',afterDatasetsDraw:function(ch){ var c=ch.ctx; c.save(); c.font='600 10.5px Inter,system-ui,sans-serif'; c.textAlign='center'; c.lineJoin='round'; c.lineWidth=4; var drawn=[];
       o.forEach(function(d){ var meta=ch.getDatasetMeta(d.i); if(!meta||meta.hidden) return; var data=ch.data.datasets[d.i].data, lastX=null;
@@ -5998,7 +6005,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V461',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V462',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6050,7 +6057,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V461',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V462',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
