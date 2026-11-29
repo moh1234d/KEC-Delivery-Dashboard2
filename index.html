@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V460</title>
+<title>TEST · KEC Project Controls Dashboard · V461</title>
+<meta name="kec-offline-libs" content="exceljs=https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js;jszip=https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js;pptxgen=https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&family=Carlito:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -68,9 +69,9 @@ nav a i{font-style:normal;font-size:10px;opacity:.55;width:16px}
 /* V418: Data sources */
 .livest.warn{color:#ffd27a}
 .dsdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a97ab;margin-left:6px;vertical-align:middle}.dsdot.ok{background:#35c27a}.dsdot.warn{background:#f0b429}.dsdot.bad{background:#ff6b5b}
-body.acc-lim #dsBtn{display:none!important} body.acc-lim #hcBtn{display:none!important}
+body.acc-lim #dsBtn{display:none!important} body.acc-lim #hcBtn{display:none!important} body.acc-lim #ofBtn{display:none!important}
 .hchead{font-size:13px;margin:8px 0 2px}.hcrep{font-size:13px;margin:0 0 10px}.hcf{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.hcf.error{border-left:4px solid #b42318}.hcf.warn{border-left:4px solid #b7791f}.hcf.info{border-left:4px solid #8a97ab}
-.hcft{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:600}.hcfd{padding:0 12px 10px;font-size:12.5px;display:grid;gap:6px}.hcpre{white-space:pre-line;color:var(--ink)}.stcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.sth{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.sttag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fdf0dc;color:#8a5200;white-space:nowrap}.stcard ol{margin:6px 0 6px 18px;padding:0;font-size:13px}.stcard li{margin:2px 0}.stact{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.btn.stwa{background:#1fa855;color:#fff;border-color:#1fa855}.btn.stem{background:#0b2a5e;color:#fff;border-color:#0b2a5e}.btn.stwa[disabled],.btn.stem[disabled]{opacity:.4}.stlab{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);margin:12px 0 6px;text-transform:uppercase}.stchip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;margin:0 6px 6px 0;background:#fff;cursor:pointer}.stchip.on{background:#0b2a5e;color:#fff;border-color:#0b2a5e}.strc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:13px}#stTxt{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px;font-family:inherit;font-size:13px;line-height:1.45;resize:vertical}.hcrv{margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12.5px;background:var(--soft,#f7f8fb)}.hcrvh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hcrv ul{margin:5px 0 0;padding-left:0;list-style:none}.hcrv li{margin:2px 0}.hcrv li.ok{color:#1d6b33}.hcrv li.no{color:#b42318;font-weight:600}.hcrve{margin-top:6px}.hcrve li{color:var(--ink)}.hcrve li::before{content:'· '}.hcrvw{margin-top:4px;color:var(--ink)}.hcreg{margin-top:8px}.hcrh,.hcrr{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px 54px 104px;gap:8px;align-items:center}.hcrh{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 10px 4px;border-bottom:1px solid var(--line)}.hcrr{font-size:12.5px;font-weight:500}.hcrr .c1{font-weight:600;font-size:13px}.hcr.warn .c1{color:#8a5a00}.hcr.error .c1{color:#b42318}.hcr.info .c1{color:var(--mut)}.hctag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap}.hctag.new{background:#1d4fa3;color:#fff}.hctag.chg{background:#e3ecfb;color:#1d4fa3}.hctag.old{background:var(--soft,#eef1f6);color:var(--mut);font-weight:700}
+.hcft{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:600}.hcfd{padding:0 12px 10px;font-size:12.5px;display:grid;gap:6px}.hcpre{white-space:pre-line;color:var(--ink)}.ofhow{margin:6px 0 4px 18px;padding:0;font-size:13px}.ofhow li{margin:4px 0}#ofModal input[type=text],#ofModal input[type=password]{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;max-width:100%;box-sizing:border-box}.stcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.sth{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.sttag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fdf0dc;color:#8a5200;white-space:nowrap}.stcard ol{margin:6px 0 6px 18px;padding:0;font-size:13px}.stcard li{margin:2px 0}.stact{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.btn.stwa{background:#1fa855;color:#fff;border-color:#1fa855}.btn.stem{background:#0b2a5e;color:#fff;border-color:#0b2a5e}.btn.stwa[disabled],.btn.stem[disabled]{opacity:.4}.stlab{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);margin:12px 0 6px;text-transform:uppercase}.stchip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;margin:0 6px 6px 0;background:#fff;cursor:pointer}.stchip.on{background:#0b2a5e;color:#fff;border-color:#0b2a5e}.strc{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:13px}#stTxt{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:9px;font-family:inherit;font-size:13px;line-height:1.45;resize:vertical}.hcrv{margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12.5px;background:var(--soft,#f7f8fb)}.hcrvh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.hcrv ul{margin:5px 0 0;padding-left:0;list-style:none}.hcrv li{margin:2px 0}.hcrv li.ok{color:#1d6b33}.hcrv li.no{color:#b42318;font-weight:600}.hcrve{margin-top:6px}.hcrve li{color:var(--ink)}.hcrve li::before{content:'· '}.hcrvw{margin-top:4px;color:var(--ink)}.hcreg{margin-top:8px}.hcrh,.hcrr{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px 54px 104px;gap:8px;align-items:center}.hcrh{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 10px 4px;border-bottom:1px solid var(--line)}.hcrr{font-size:12.5px;font-weight:500}.hcrr .c1{font-weight:600;font-size:13px}.hcr.warn .c1{color:#8a5a00}.hcr.error .c1{color:#b42318}.hcr.info .c1{color:var(--mut)}.hctag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;white-space:nowrap}.hctag.new{background:#1d4fa3;color:#fff}.hctag.chg{background:#e3ecfb;color:#1d4fa3}.hctag.old{background:var(--soft,#eef1f6);color:var(--mut);font-weight:700}
 .hcrr .c3,.hcrr .c4,.hcrr .c5{color:var(--ink);font-weight:500}
 @media (max-width:640px){.hcrh{display:none}.hcrr{display:flex;flex-wrap:wrap;gap:4px 14px}.hcrr .c1,.hcrr .c2{flex:0 0 100%}.hcrr .c3,.hcrr .c4,.hcrr .c5{white-space:nowrap;font-size:11.5px;color:var(--mut)}.hcrr .c3::before,.hcrr .c4::before,.hcrr .c5::before{content:attr(data-l) ': ';font-weight:600}}.hcmore{background:none;border:0;padding:2px 0;color:var(--accent,#0b2a5e);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline}
 .hcset{margin:12px 0 0;font-size:13px}.hcfx{display:grid;grid-template-columns:28px 1fr;gap:4px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:12.5px}.hcfx b{font-size:13px}.hcfxo{margin-top:4px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--ink);word-break:break-word}.btn.bad{background:#b42318;color:#fff;border-color:#b42318}.hcset summary{cursor:pointer;font-weight:700;color:#1f4e79}.hcset .rvset label{margin-right:8px}
@@ -1607,7 +1608,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V460</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V461</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1635,7 +1636,7 @@ body.printsite>*:not(.app){display:none!important}
       <button id="tplBtn" type="button">Download template</button>
       <a href="#" id="lkOpen" class="lklink">&#9881; Live data links</a>
       <button id="dsBtn" type="button" hidden title="Status of the database files: Google Drive connection, last change, errors, refresh and sync">Data sources <span class="dsdot" id="dsDot"></span></button>
-      <button id="hcBtn" type="button" hidden title="Health check of the dashboard: uploads, database, weekly updates and files (administrators)">Health check <span class="dsdot" id="hcDot"></span></button>       <button id="dcBtn" type="button">Data warnings <span class="dcn" id="dcN">0</span></button>
+      <button id="hcBtn" type="button" hidden title="Health check of the dashboard: uploads, database, weekly updates and files (administrators)">Health check <span class="dsdot" id="hcDot"></span></button>       <button id="ofBtn" type="button" hidden title="Offline copy: a weekly copy of the dashboard and its data that opens with no internet (administrators)">Offline copy <span class="dsdot" id="ofDot"></span></button>       <button id="dcBtn" type="button">Data warnings <span class="dcn" id="dcN">0</span></button>
       <button id="notesBtn" type="button">Show data notes</button>
     </div>
     <div class="sfg"><div class="sfh">Print &amp; export</div>
@@ -1705,6 +1706,65 @@ body.printsite>*:not(.app){display:none!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.mini.min.js"></script>
 <script id="seed" type="application/json">{}</script>
+<script id="kecOff" type="application/json"></script>
+<script>
+/* ===== V461: offline copy. Relay V83 builds a copy of this page once a week with the workbooks and its own answers written
+   in #kecOff (compressed; encrypted when a passcode is set) and the libraries written in the file. Opened from the computer
+   with no internet, every request to the relay is answered here from that copy: the pages show the same figures as online,
+   read-only (nothing can be saved or sent). In the online page #kecOff is empty and nothing here runs. ===== */
+(function(){
+  window.kecLib=function(n){ try{ var el=document.getElementById('kecLib-'+n); if(!el) return false; var s=document.createElement('script'); s.textContent=el.textContent; document.head.appendChild(s); el.parentNode.removeChild(el); return true; }catch(e){ return false; } };
+  var el=document.getElementById('kecOff'), raw=el?el.textContent.trim():''; if(!raw) return;
+  var M=null; try{ M=JSON.parse(raw); }catch(e){} if(!M||!M.d) return;
+  var OFF=window.KEC_OFF={meta:M,data:null,bin:{},any:{}};
+  try{ sessionStorage.setItem('kec_dash_tok','offline'); localStorage.setItem('kec_acc_need','1'); }catch(e){}
+  var dt=new Date(M.ts), when=dt.toLocaleString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}), age=Math.floor((Date.now()-M.ts)/86400000);
+  function b2u(b){ var s=atob(b), u=new Uint8Array(s.length); for(var i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+  async function gunzip(u){ var ds=new DecompressionStream('gzip'), w=ds.writable.getWriter(); w.write(u); w.close(); return new Uint8Array(await new Response(ds.readable).arrayBuffer()); }
+  async function unpack(pass){ var u=b2u(M.d);
+    if(M.lock){ var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+      var k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b2u(M.lock.salt),iterations:M.lock.it||100000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      u=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b2u(M.lock.iv)},k,u)); }
+    var D=JSON.parse(new TextDecoder().decode(await gunzip(u))); D.api=D.api||{}; D.files=D.files||[];
+    (D.any||[]).forEach(function(k){ var p=k.split('?')[0]; if(!OFF.any[p]) OFF.any[p]=Object.keys(D.api).filter(function(x){ return x.split('?')[0]===p; })[0]||k; });
+    OFF.img=D.img||{}; OFF.data=D; }
+  /* photos the workbook links to (Dropbox, Wix ...) were copied into the file: every <img> asking for one gets the copy */
+  function swapImgs(root){ if(!OFF.img) return; var L=root&&root.querySelectorAll?root.querySelectorAll('img[src^="http"]'):[]; for(var i=0;i<L.length;i++){ var s=L[i].getAttribute('src'); if(OFF.img[s]) L[i].setAttribute('src',OFF.img[s]); } if(root&&root.tagName==='IMG'){ var s0=root.getAttribute('src'); if(OFF.img[s0]) root.setAttribute('src',OFF.img[s0]); } }
+  function box(html){ var o=document.getElementById('offLock'); if(!o){ o=document.createElement('div'); o.id='offLock'; o.style.cssText='position:fixed;inset:0;z-index:10050;background:#0b2a5e;display:flex;align-items:center;justify-content:center;padding:16px;font:14px/1.5 Inter,Segoe UI,Arial,sans-serif'; document.body.appendChild(o); }
+    o.innerHTML='<div style="background:#fff;color:#1d2433;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)">'+html+'</div>'; return o; }
+  OFF.wait=new Promise(function(done){
+    if(!M.lock){ unpack('').then(done,function(e){ box('<h3 style="margin:0 0 8px">The offline copy could not be opened</h3><p>'+String((e&&e.message)||e)+'</p><p style="color:#6b7385">Use Chrome or Edge, or download a newer copy.</p>'); }); return; }
+    var ask=function(msg){ var o=box('<div style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#c8963e">KEC PROJECT CONTROLS DASHBOARD · OFFLINE COPY</div><h3 style="margin:6px 0 4px">Enter the offline copy passcode</h3><p style="margin:0 0 12px;color:#6b7385">Data of '+when+'. The passcode is set by the administrator in Offline copy.</p><form id="offF"><input id="offP" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e3;border-radius:10px;font:inherit"><div id="offE" style="color:#b42318;min-height:20px;margin:6px 0">'+(msg||'')+'</div><button style="background:#0b2a5e;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 14px Inter,Segoe UI,Arial,sans-serif;cursor:pointer">Open</button></form>');
+      var p=o.querySelector('#offP'); setTimeout(function(){ try{ p.focus(); }catch(e){} },50);
+      o.querySelector('#offF').onsubmit=function(ev){ ev.preventDefault(); var b=o.querySelector('button'); b.disabled=true; b.textContent='Opening…';
+        unpack(p.value).then(function(){ o.remove(); done(); },function(){ ask('That passcode is not right.'); }); }; };
+    if(document.body) ask(); else document.addEventListener('DOMContentLoaded',function(){ ask(); });
+  });
+  var real=window.fetch.bind(window), RO=''; try{ RO=new URL(M.relay).origin; }catch(e){}
+  function J(o,s){ return new Response(JSON.stringify(o),{status:s||200,headers:{'Content-Type':'application/json'}}); }
+  window.fetch=async function(input,init){
+    var url=typeof input==='string'?input:((input&&input.url)||String(input)), u; try{ u=new URL(url,location.href); }catch(e){ return real(input,init); }
+    if(OFF.img&&OFF.img[url]) return real(OFF.img[url]);
+    if(!((RO&&u.origin===RO)||/\.workers\.dev$/.test(u.hostname))) return real(input,init);
+    await OFF.wait; var D=OFF.data, m=String((init&&init.method)||(input&&input.method)||'GET').toUpperCase(), p=u.pathname.replace(/\/+$/,'');
+    if(m!=='GET') return J({error:'This is the offline copy: nothing can be saved or sent from it. Do it in the online dashboard when the internet is back.',offline:true},503);
+    if(p===''&&u.searchParams.get('url')){ var want=u.searchParams.get('url'), g=/docs\.google\.com/.test(want), f=D.files.filter(function(x){ return x.url===want; })[0]||D.files.filter(function(x){ return /docs\.google\.com/.test(x.url)===g; })[0];
+      if(!f) return J({error:'This file is not in the offline copy'+(M.money===false?' (the copy was made without the contracts and money figures)':'')},404);
+      if(f.ver&&u.searchParams.get('ifv')===f.ver) return new Response(null,{status:204,headers:{'X-KEC-Ver':f.ver}});
+      if(!OFF.bin[f.name]) OFF.bin[f.name]=b2u(f.b);
+      return new Response(new Blob([OFF.bin[f.name]]),{status:200,headers:{'Content-Type':f.ct||'application/octet-stream','X-KEC-Ver':f.ver||''}}); }
+    var a=D.api[p+u.search]||(OFF.any[p]?D.api[OFF.any[p]]:null);
+    if(a) return J(a.j,a.s||200);
+    return J({error:'Not in the offline copy (made '+when+'). Open the online dashboard when the internet is back.',offline:true},404); };
+  function banner(){ if(document.getElementById('offBan')) return; var b=document.createElement('div'); b.id='offBan'; b.setAttribute('role','status');
+    b.style.cssText='position:sticky;top:0;z-index:9500;background:'+(age>8?'#b42318':'#d98b00')+';color:#fff;padding:7px 14px;font:600 13px/1.4 Inter,Segoe UI,Arial,sans-serif;display:flex;gap:6px 14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+    b.innerHTML='<span>OFFLINE COPY · data of '+when+(age>=1?' ('+age+' day'+(age===1?'':'s')+' old)':'')+' · dashboard '+(M.page||'')+(M.money===false?' · without contracts and money figures':'')+'</span><span style="font-weight:500">Read-only: nothing is saved or sent.</span>'+(M.url?'<a href="'+M.url+'" style="color:#fff;text-decoration:underline">Online dashboard</a>':'');
+    document.body.insertBefore(b,document.body.firstChild); }
+  if(document.body) banner(); else document.addEventListener('DOMContentLoaded',banner);
+  OFF.wait.then(function(){ swapImgs(document.body); try{ new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='attributes') swapImgs(m.target); else for(var i=0;i<m.addedNodes.length;i++){ if(m.addedNodes[i].nodeType===1) swapImgs(m.addedNodes[i]); } }); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']}); }catch(e){} });
+  document.title='OFFLINE · '+document.title.replace(/^OFFLINE [\d-]+ · /,'');
+})();
+</script>
 <script id="seed2" type="application/json">{"prog":[],"info":[],"con":[],"ctr":[],"cst":[],"mand":[],"phase":[],"notes":[]}</script>
 <script>
 (function(){
@@ -1788,7 +1848,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V460';
+var APP_VER='V461';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -2086,7 +2146,7 @@ document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' 
 /* separate section: all hard-cost contractors, the PMC and the supervision consultant (independent of the hard-cost comparison above) */
 var PARTIES_LAST=null;
 /* styled workbook for the contractors export: ExcelJS is loaded on demand; if it cannot load, the plain SheetJS file is used instead */
-function loadExcelJS(){ return new Promise(function(res){ if(window.ExcelJS) return res(true); var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; sc.onload=function(){ res(!!window.ExcelJS); }; sc.onerror=function(){ res(false); }; document.head.appendChild(sc); setTimeout(function(){ res(!!window.ExcelJS); },12000); }); }
+function loadExcelJS(){ return new Promise(function(res){ if(window.ExcelJS||(window.kecLib&&kecLib('exceljs')&&window.ExcelJS)) return res(true); var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; sc.onload=function(){ res(!!window.ExcelJS); }; sc.onerror=function(){ res(false); }; document.head.appendChild(sc); setTimeout(function(){ res(!!window.ExcelJS); },12000); }); }
 async function styledBuf(o){
   if(!(await loadExcelJS())) return null;
   try{
@@ -2694,7 +2754,7 @@ function xpBar(ws,row,c0,n,frac,plan,fillHex,trackHex,markHex){
     if(pi>=n) ws.getCell(row,c0+n-1).border={right:b}; else if(pi>=1) ws.getCell(row,c0+pi).border={left:b}; }
 }
 var XPS=false;
-function loadJSZip(){ return new Promise(function(res){ if(window.JSZip) return res(true); var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload=function(){ res(!!window.JSZip); }; sc.onerror=function(){ res(false); }; document.head.appendChild(sc); setTimeout(function(){ res(!!window.JSZip); },12000); }); }
+function loadJSZip(){ return new Promise(function(res){ if(window.JSZip||(window.kecLib&&kecLib('jszip')&&window.JSZip)) return res(true); var sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload=function(){ res(!!window.JSZip); }; sc.onerror=function(){ res(false); }; document.head.appendChild(sc); setTimeout(function(){ res(!!window.JSZip); },12000); }); }
 /* real Excel shapes (rounded outlines, pills, bars, markers) are added to the dashboard sheet after ExcelJS has written the file */
 function xpShape(ws,o){ (ws._sh=ws._sh||[]).push(o); }
 function xpAnc(ws,c,x){ var k=Math.floor(x+1e-9), cc=c+k, f=x-k, w=(ws._W&&ws._W[cc])||8.43; return {col:cc-1,off:Math.max(0,Math.round(f*w*7*9525))}; }
@@ -5891,6 +5951,70 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
     return; }
   if(t.closest('[data-stcopy]')){ var ta3=document.getElementById('stTxt'); var v=ta3?ta3.value:ST.txt; try{ navigator.clipboard.writeText(v).then(function(){ toast('Message copied'); },function(){ ta3&&ta3.select(); document.execCommand('copy'); toast('Message copied'); }); }catch(err){ if(ta3){ ta3.select(); document.execCommand('copy'); toast('Message copied'); } } return; } });
 document.addEventListener('change',function(e){ var t=e.target; if(t&&t.hasAttribute&&t.hasAttribute('data-stto')){ var ta=document.getElementById('stTxt'); if(ta) ST.txt=ta.value; ST.to[t.getAttribute('data-stto')]=t.checked; stPaint(); } });
+/* ===== V461: Offline copy window (relay V83, /offline). Settings shared by every administrator, on phone and web. ===== */
+var OF={st:null,err:'',busy:'',at:0,setOpen:false};
+var OF_DAYS=[['0','Sun'],['1','Mon'],['2','Tue'],['3','Wed'],['4','Thu'],['5','Fri'],['6','Sat']];
+function ofLoad(){ return accCall('GET','/offline',null,30000).then(function(j){ OF.st=j; OF.err=''; })
+  .catch(function(e){ OF.err=(e&&(e.status===404||/unknown|not found|GET only/i.test(e.message||'')))?'The relay does not have the offline copy yet: deploy relay V83.':((e&&e.message)||'The offline copy settings could not be read'); }); }
+function ofDot(){ var d=document.getElementById('ofDot'); if(!d) return; var l=OF.st&&OF.st.last, old=l&&l.ok&&Date.now()-l.ts>9*86400000; d.className='dsdot'+(l?(!l.ok?' bad':old?' warn':' ok'):''); }
+function ofWhen(t){ if(!t) return ''; return new Date(t).toLocaleString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function ofMB(n){ return (n/1048576).toFixed(1)+' MB'; }
+function ofNext(c){ if(!c.on) return 'Automatic copy is off.'; return 'Automatic copy every '+c.days.map(function(d){ return (OF_DAYS[d]||[])[1]; }).join(', ')+' at '+String(c.hour).padStart(2,'0')+':00 (Riyadh time).'; }
+function ofBody(){
+  if(OF.err) return '<div class="ulsub bad">'+esc(OF.err)+'</div>';
+  if(!OF.st) return '<div class="ulnone">Loading…</div>';
+  var S=OF.st, c=S.cfg, l=S.last, x='';
+  x+='<p class="rvmut" style="margin-top:0">A copy of this dashboard that opens with <b>no internet</b>: the same pages, figures, charts, challenges, site updates, comments and A3 / PowerPoint / Excel exports, from the data of the day it was made. It is read-only. The relay saves it in your Google Drive, folder “KEC Dashboard Offline Copy”: <b>KEC Dashboard OFFLINE.html</b> is always the newest one, dated copies are kept beside it, and the two workbooks are saved there as Excel files.</p>';
+  if(S.run) x+='<div class="ulsub">A copy is being made (started '+ofWhen(S.run.ts)+(S.run.by?' by '+esc(S.run.by):'')+')…</div>';
+  if(l){ x+='<div class="hchead"><b>Last copy:</b> '+ofWhen(l.ts)+' · '+(l.trig==='schedule'?'automatic':'made by '+esc(l.by||'an administrator'))+'</div>';
+    if(l.ok){ x+='<div class="rvallok">✓ Saved · '+ofMB(l.size)+' · dashboard '+esc(l.page||'')+' · '+(l.lock?'opens with the passcode':'no passcode')+' · '+(l.files||[]).map(function(f){ return esc(f.name)+' ('+ofMB(f.n)+')'; }).join(', ')+'</div>';
+      if(Date.now()-l.ts>9*86400000) x+='<div class="ulsub bad">The last copy is more than a week old.</div>';
+      if(l.warn&&l.warn.length) x+='<div class="ulsub">Note: '+l.warn.map(esc).join('; ')+'</div>'; }
+    else x+='<div class="ulsub bad">✕ The copy failed: '+esc(l.err||'')+'</div>'; }
+  else x+='<div class="ulnone">No copy has been made yet. Press “Make a copy now”.</div>';
+  x+='<div class="hcrep">'+(S.folder?'📁 <a href="'+esc(S.folder)+'" target="_blank" rel="noopener">Open the folder in Google Drive</a>':'')+(S.latest?' &nbsp; 📄 <a href="'+esc(S.latest)+'" target="_blank" rel="noopener">The newest copy in Drive</a>':'')+'</div>';
+  x+='<div class="hcrep">🕘 '+esc(ofNext(c))+'</div>';
+  x+='<details class="hcset"><summary>How to have it on your laptop and phone</summary><ol class="ofhow">'+
+    '<li>Install <b>Google Drive for desktop</b> on the laptop and sign in with the Google account that owns the dashboard files.</li>'+
+    '<li>In Google Drive on the laptop, right-click the folder <b>KEC Dashboard Offline Copy</b> › <b>Offline access</b> › <b>Available offline</b>. The newest copy then stays on the laptop and is replaced every week by itself.</li>'+
+    '<li>When the internet is down, double-click <b>KEC Dashboard OFFLINE.html</b> (opens in Chrome or Edge). An orange bar shows the date of the data.</li>'+
+    '<li>Phone (Android): press <b>Download to this device</b> while online, then open the file from Downloads with Chrome. iPhone cannot run it reliably: use the laptop.</li>'+
+    '<li>Keep a second copy on a USB stick for the team: copy the same file from the folder.</li></ol></details>';
+  x+='<details class="hcset"'+(OF.setOpen?' open':'')+'><summary>Settings (shared by every administrator)</summary>'+
+    '<label class="rvset"><input type="checkbox" id="ofOn"'+(c.on?' checked':'')+'> Make the copy automatically</label>'+
+    '<div class="rvset">Days: '+OF_DAYS.map(function(d){ return '<label><input type="checkbox" class="ofday" value="'+d[0]+'"'+(c.days.indexOf(+d[0])>=0?' checked':'')+'> '+d[1]+'</label>'; }).join(' ')+'</div>'+
+    '<label class="rvset">At (Riyadh time) <select id="ofHour">'+Array.from({length:24},function(_,i){ return '<option value="'+i+'"'+(i===c.hour?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>'; }).join('')+'</select></label>'+
+    '<label class="rvset">Dated copies to keep <select id="ofKeep">'+Array.from({length:12},function(_,i){ return '<option value="'+(i+1)+'"'+(i+1===c.keep?' selected':'')+'>'+(i+1)+'</option>'; }).join('')+'</select> <span class="rvmut">(older ones go to the Drive bin)</span></label>'+
+    '<label class="rvset"><input type="checkbox" id="ofMoney"'+(c.money?' checked':'')+'> Include the contracts database and money figures</label>'+
+    '<label class="rvset"><input type="checkbox" id="ofPhotos"'+(c.photos?' checked':'')+'> Include the project photos</label>'+
+    '<label class="rvset"><input type="checkbox" id="ofLp"'+(c.lp?' checked':'')+'> Include the longest path of each project</label>'+
+    '<label class="rvset">Telegram message <select id="ofTg"><option value="all"'+(c.tg==='all'?' selected':'')+'>after every copy</option><option value="fail"'+(c.tg==='fail'?' selected':'')+'>only when a copy fails</option><option value="off"'+(c.tg==='off'?' selected':'')+'>off</option></select>'+(S.tg?'':' <span class="rvmut">(Telegram is not set up on the relay)</span>')+'</label>'+
+    '<label class="rvset">Made with the rights of <input type="text" id="ofUser" value="'+esc(c.user||'')+'" placeholder="the first administrator" style="width:180px"> <span class="rvmut">(an administrator account: the copy shows what that account sees)</span></label>'+
+    '<label class="rvset">Dashboard page <input type="text" id="ofPage" value="'+esc(c.page||'')+'" style="width:min(420px,100%)"></label>'+
+    '<label class="rvset">Google Drive folder id <input type="text" id="ofFolder" value="'+esc(c.folder||'')+'" placeholder="empty = KEC Dashboard Offline Copy" style="width:min(300px,100%)"></label>'+
+    '<button type="button" class="btn" data-ofsave="1">Save settings</button></details>';
+  x+='<details class="hcset"><summary>Passcode to open the copy</summary><p class="rvmut" style="margin:4px 0 8px">'+(S.lock?'A passcode is set'+(S.lockTs?' (since '+ofWhen(S.lockTs)+(S.lockBy?' by '+esc(S.lockBy):'')+')':'')+'. The data inside the file is encrypted; without the passcode the file shows nothing.':'No passcode: anyone who has the file can open it and see every figure.')+' A new passcode applies from the next copy. If it is forgotten, set a new one and make a new copy.</p>'+
+    '<div class="rvset"><input type="password" id="ofPass" autocomplete="new-password" placeholder="at least 6 characters" style="width:200px"> <button type="button" class="btn" data-ofpass="1">'+(S.lock?'Change passcode':'Set passcode')+'</button>'+(S.lock?' <button type="button" class="btn" data-ofpassdel="1">Remove passcode</button>':'')+'</div></details>';
+  var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
+  return x; }
+function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
+function ofOpen(){ suModal('ofModal','Offline copy · V461',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
+function ofSave(){ var g=function(id){ return document.getElementById(id); };
+  OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
+async function ofDownload(){ OF.busy='dl'; ofRender();
+  try{ var r=await fetch(LIVE.relay.replace(/\/+$/,'')+'/offline?file=latest',{headers:{'X-KEC-Token':ACC.token},cache:'no-store'}); if(!r.ok){ var j={}; try{ j=await r.json(); }catch(e){} throw new Error(j.error||('the relay answered '+r.status)); }
+    var b=await r.blob(), a=document.createElement('a'), u=URL.createObjectURL(b); a.href=u; a.download='KEC Dashboard OFFLINE.html'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(u); a.remove(); },2000); toast('Offline copy downloaded ('+ofMB(b.size)+')'); }
+  catch(e){ toast((e&&e.message)||'Could not download',true); }
+  OF.busy=''; ofRender(); }
+document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest) return;
+  if(t.closest('#ofBtn')){ e.preventDefault(); ofOpen(); return; }
+  if(t.closest('[data-ofbuild]')){ if(OF.busy) return; OF.busy='build'; ofRender(); toast('Making the offline copy… this takes up to a minute'); ofPost({action:'build'},180000).then(function(){ var l=OF.st&&OF.st.last; if(l) toast(l.ok?'Offline copy saved in Google Drive ('+ofMB(l.size)+')':'The copy failed: '+(l.err||''),!l.ok); }); return; }
+  if(t.closest('[data-ofdl]')){ if(!OF.busy) ofDownload(); return; }
+  if(t.closest('[data-ofsave]')){ ofSave(); return; }
+  if(t.closest('[data-ofpass]')){ var p=(document.getElementById('ofPass')||{}).value||''; if(p.length<6){ toast('The passcode needs at least 6 characters',true); return; } ofPost({action:'pass',pass:p},30000,'Passcode set. It applies from the next copy: press Make a copy now.'); return; }
+  if(t.closest('[data-ofpassdel]')){ if(!confirm('Remove the passcode? The next copies open without one, so anyone with the file can see every figure.')) return; ofPost({action:'pass',pass:''},30000,'Passcode removed (from the next copy)'); return; }
+});
 /* V459: the two reviews of a prepared fix: the relay's review (relay V81) and the health agent's second review (agent:review) */
 function hcRev(it){ var r=it.review, r2=(HC.st&&HC.st.review2||{})[it.id], x='';
   if(r){ var rk={low:['Risk: Low','g'],medium:['Risk: Medium','w'],high:['Risk: High','e']}[r.risk]||['Risk: '+r.risk,'n'];
@@ -5926,7 +6050,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V460',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V461',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -7779,6 +7903,7 @@ function accBanner(on){ var el=document.getElementById('relayBan'); if(!on){ if(
   document.body.appendChild(el); document.getElementById('relayRetry').onclick=function(){ location.reload(); }; }
 function accOffline(){ ACC.need=true; ACC.user={name:'Administrator (offline)',projects:'*',pages:'*',hide:[],admin:true,offline:true}; accApply(); try{ accReapply(); }catch(e){} accBanner(true); accReady(); INTRO.notify(false); }
 async function accStart(){
+  if(window.KEC_OFF&&KEC_OFF.wait){ try{ await KEC_OFF.wait; }catch(e){} } /* V461 */
   var needSeen=false, admSeen=false; try{ needSeen=localStorage.getItem('kec_acc_need')==='1'; admSeen=localStorage.getItem('kec_acc_admin')==='1'; }catch(e0){}
   try{ var j=await accCall('GET','/auth-info'); ACC.need=!!j.required; ACC.caps={ai:!!j.ai,stt:!!j.stt,tts:!!j.tts,sttEng:j.sttEngine||'',sttOpen:j.sttOpen!==false,drive:!!j.drive}; try{ if(ACC.need) localStorage.setItem('kec_acc_need','1'); else localStorage.removeItem('kec_acc_need'); }catch(e1){} }
   catch(e){ ACC.caps=ACC.caps||{sttOpen:false}; if(needSeen){ ACC.need=true; if(admSeen){ accOffline(); return; } accShowLogin('The sign-in server could not be reached. Check the connection, then try again.'); return; } ACC.need=false; }
@@ -9494,7 +9619,7 @@ function tplBox(){
 /* ----- PowerPoint export (native, editable shapes; follows the Template B layout) ----- */
 function loadPptx(){
   var one=function(u){ return new Promise(function(res){ var sc=document.createElement('script'); sc.src=u; sc.onload=function(){ res(!!window.PptxGenJS); }; sc.onerror=function(){ res(false); }; document.head.appendChild(sc); setTimeout(function(){ res(!!window.PptxGenJS); },20000); }); };
-  if(window.PptxGenJS) return Promise.resolve(true);
+  if(window.PptxGenJS||(window.kecLib&&kecLib('pptxgen')&&window.PptxGenJS)) return Promise.resolve(true);
   return one('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js').then(function(ok){ return ok||one('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'); });
 }
 function loadImg(src){ return new Promise(function(res){ var im=new Image(); im.crossOrigin='anonymous'; im.onload=function(){ res(im); }; im.onerror=function(){ res(null); }; setTimeout(function(){ res(null); },15000); im.src=src; }); }
@@ -9807,10 +9932,10 @@ document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.
 })();
 
 
-function aiShow(){ var adm=!!(ACC.need&&ACC.user&&ACC.user.admin), ok=!!(ACC.need&&ACC.user&&(ACC.user.admin||ACC.user.ai)); var b=document.getElementById('aiBtn'); if(b) b.hidden=!ok;
+function aiShow(){ var adm=!!(ACC.need&&ACC.user&&ACC.user.admin), ok=!!(ACC.need&&ACC.user&&(ACC.user.admin||ACC.user.ai))&&!window.KEC_OFF; /* V461: no AI in the offline copy (it needs the internet) */ var b=document.getElementById('aiBtn'); if(b) b.hidden=!ok;
   if(ok){ aiApplyLang(); voInit(); setTimeout(aiTease,700); } else { AI.teased=false; var tz0=document.getElementById('aiTease'); if(tz0) tz0.hidden=true; var p=document.getElementById('aiPanel'); if(p) p.classList.remove('on'); }
   var lb=document.getElementById('aiLogBtn'); if(lb) lb.hidden=!adm; var xb=document.getElementById('actLogBtn'); if(xb) xb.hidden=!adm; var nb=document.getElementById('ntBtn'); if(nb) nb.hidden=!adm;
-  var ub=document.getElementById('usrBtn'); if(ub) ub.hidden=!adm; var hcb=document.getElementById('hcBtn'); if(hcb){ hcb.hidden=!adm||!ACC.need; if(adm&&ACC.need&&!HC.st&&!HC.err&&Date.now()-HC.at>300000){ HC.at=Date.now(); hcLoad(); } } var dsb=document.getElementById('dsBtn'); if(dsb) dsb.hidden=!(adm||ACC.need===false); var cb=document.getElementById('csBtn'); if(cb){ cb.hidden=!adm; if(adm&&!CS.st&&!CS.loading){ CS.loading=true; csLoad().then(function(){ CS.loading=false; }); } } var rb=document.getElementById('rptBtn'); if(rb) rb.hidden=!adm; var xb2=document.getElementById('xcBtn'); if(xb2) xb2.hidden=!adm; ['pcutTop','dfixTop'].forEach(function(i){ var x=document.getElementById(i); if(x) x.hidden=!(adm||ACC.need===false); });
+  var ub=document.getElementById('usrBtn'); if(ub) ub.hidden=!adm; var ofb=document.getElementById('ofBtn'); if(ofb){ ofb.hidden=!adm||!ACC.need||!!window.KEC_OFF; if(!ofb.hidden&&!OF.st&&!OF.err&&Date.now()-OF.at>300000){ OF.at=Date.now(); ofLoad().then(ofDot); } } var hcb=document.getElementById('hcBtn'); if(hcb){ hcb.hidden=!adm||!ACC.need; if(adm&&ACC.need&&!HC.st&&!HC.err&&Date.now()-HC.at>300000){ HC.at=Date.now(); hcLoad(); } } var dsb=document.getElementById('dsBtn'); if(dsb) dsb.hidden=!(adm||ACC.need===false); var cb=document.getElementById('csBtn'); if(cb){ cb.hidden=!adm; if(adm&&!CS.st&&!CS.loading){ CS.loading=true; csLoad().then(function(){ CS.loading=false; }); } } var rb=document.getElementById('rptBtn'); if(rb) rb.hidden=!adm; var xb2=document.getElementById('xcBtn'); if(xb2) xb2.hidden=!adm; ['pcutTop','dfixTop'].forEach(function(i){ var x=document.getElementById(i); if(x) x.hidden=!(adm||ACC.need===false); });
   var t=document.getElementById('aiTest'); if(t) t.hidden=!/kec-dashboard-test/.test(LIVE.relay); }
 function aiDigest(){
   if(!model||!model.rows||!model.rows.length) return '';
@@ -10225,7 +10350,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
 function liveExpiry(now){ var e=document.getElementById('liveExp'); if(!e) return;
   now=now||new Date(); var p=LIVE_EXPIRY.split('-'); var ex=Date.UTC(+p[0],+p[1]-1,+p[2]);
   var td=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()); var d=Math.round((ex-td)/864e5);
-  if(d>7){ e.style.display='none'; e.textContent=''; return; }
+  if(d>7||window.KEC_OFF){ e.style.display='none'; e.textContent=''; return; } /* V461: not shown in the offline copy */
   var t,c;
   var exp_=String(LIVE_EXPIRY).split('-'), exd=(exp_.length===3)?(('0'+(+exp_[2])).slice(-2)+'-'+MON[+exp_[1]-1]+'-'+exp_[0]):String(LIVE_EXPIRY);
   if(d<0){ t='The live data links expired on '+exd+'. Live loading has stopped. Send new SharePoint "Anyone" links to refresh it.'; c='l1'; }
@@ -10341,6 +10466,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
     return dsFetch(); }); } });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var m=document.getElementById('dsModal'); if(m&&m.classList.contains('on')) dsClose(); } });
 function liveStatus(kind,msg){ var e=document.getElementById('liveSt'); if(!e) return;
+  if(window.KEC_OFF&&kind==='ok'){ e.className='livest warn'; e.innerHTML='● Offline copy · data of '+esc(new Date(KEC_OFF.meta.ts).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})); return; } /* V461 */
   e.className='livest '+kind; e.innerHTML=(kind==='ok'?'● ':kind==='err'||kind==='warn'?'⚠ ':'⟳ ')+esc(msg)+(kind==='load'?'':' <a href="#" id="liveRef">'+(kind==='err'?'Retry':'Refresh')+'</a>'+(dsCan()?' · <a href="#" id="dsLink">Sources</a>':'')); }
 /* V443 (relay V72): faster loading, always live. Each workbook is kept in this browser with its version. At every load the relay checks the live file;
    only when it is the very same version does it answer "unchanged" (204) and the kept copy is used, so the same file is not downloaded again. */
