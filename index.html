@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V463</title>
+<title>TEST · KEC Project Controls Dashboard · V464</title>
 <meta name="kec-offline-libs" content="exceljs=https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js;jszip=https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js;pptxgen=https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&family=Carlito:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1256,7 +1256,7 @@ body .uc{border:1.5px solid color-mix(in srgb,var(--ink) 28%,var(--line));border
 
 /* V437: Trends card with tabs on its top edge */
 .trwrap{margin-bottom:14px}
-.trtabs{display:flex;gap:6px;margin:0 0 -1px 14px;position:relative;z-index:1}
+.trtabs{display:flex;gap:6px;margin:0 0 -1px 14px;position:relative;z-index:1} .trpk{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.trpk button{display:flex;align-items:center;gap:10px;min-width:200px;max-width:340px;padding:8px 14px 8px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.trpk button svg{width:28px;height:28px;flex:none}.trpk button b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px}.trpk button small{display:block;font-size:11.5px;color:var(--mut)}.trpk button.on{background:#0b2a5e;border-color:#0b2a5e;color:#fff}.trpk button.on small{color:#c9d4ea}.trpk button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.trpknote{margin-top:10px;font-size:12.5px;color:var(--ink);background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:10px;padding:8px 10px}@media (max-width:640px){.trpk{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scroll-snap-type:x proximity}.trpk button{min-width:210px;flex:none;scroll-snap-align:start}}
 .trtabs button{display:flex;align-items:center;gap:9px;padding:11px 22px;font:inherit;font-size:14.5px;font-weight:700;color:var(--mut);background:color-mix(in srgb,var(--line) 55%,var(--card));border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;cursor:pointer}
 .trtabs button i{width:11px;height:11px;border-radius:50%;background:var(--c)}
 .trtabs button.on{background:var(--card);color:var(--ink);box-shadow:inset 0 4px 0 var(--c);padding-top:13px;margin-top:-2px}
@@ -1608,7 +1608,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V463</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V464</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1848,7 +1848,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V463';
+var APP_VER='V464';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -5324,16 +5324,60 @@ try{ var _sp=JSON.parse(localStorage.getItem('kec.spit.v1')||'null'); if(_sp&&_s
 function scopeDatesTo(cut,keep){ var pd=pcutDates(cut)||{}, seen={}, out=[]; keep=keep||inScope;
   for(var i=0;i<model.rows.length;i++){ var r=model.rows[i]; if(r.date>cut) break; if(seen[r.date]) continue; var lim=pd[r.code]; if(lim&&r.date>lim) continue; if(keep(r)){ seen[r.date]=1; out.push(r.date); } }
   return out; }
-function svSpiSeries(cut){ var o=[]; scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); if(a.spi==null||!isFinite(a.spi)||!(a.plan>0)) return; o.push({d:s,v:+a.spi.toFixed(2),pl:a.plan,ac:a.act}); }); return o; }
+function svSpiSeries(cut){ var o=[]; trRows(cut).forEach(function(x){ var s=x.s, rr=x.rr; var a=agg(rr,undefined,true); if(a.spi==null||!isFinite(a.spi)||!(a.plan>0)) return; o.push({d:s,v:+a.spi.toFixed(2),pl:a.plan,ac:a.act}); }); return o; }
 /* V437: the Trends card: one chart, chosen with the tabs on its top edge (Progress · Overrun (days) · SPI), remembered on each device */
 var TRT={tab:'prog'};
 try{ var _tt=localStorage.getItem('kec.trtab.v1'); if(_tt==='prog'||_tt==='ov'||_tt==='spi') TRT.tab=_tt; }catch(e){}
-function svTrSeries(cut){ var o=[]; scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); o.push({d:s,p:a.plan*100,a:a.act*100,o:a.pf&&a.ff?dayDiff(a.ff,a.pf):0,pf:a.pf,ff:a.ff}); }); return o; }
+/* ===== V464: package buttons of the Trends card (Progress, Overrun and SPI tabs).
+   A project whose packages started at different dates (Riyadh School Development: Structure & Embedded Works from 22 Jan 26,
+   MEP & Finishing added on 1 Oct 26) gets one button per package and an "All packages" button:
+   - All packages: the whole project, only from the first data date on which every current package is reported (no joining of
+     a Structure-only percentage to a Structure + MEP percentage of a 5 times larger total);
+   - a package: that package alone, on its own value, every data date it reported.
+   A project with one package keeps the chart as before (no buttons). The choice is kept per project while the page is open. ===== */
+TRT.pkBy={};
+function trLc(x){ return String(x==null?'':x).trim().toLowerCase(); }
+function trCode(){ return (typeof SV!=='undefined'&&SV.cur&&SV.cur.sc&&SV.cur.sc.code)||state.project||''; }
+function trPkgs(cut){ var pd=pcutDates(cut)||{}, m={}, order=[], last='';
+  for(var i=0;i<model.rows.length;i++){ var r=model.rows[i]; if(r.date>cut) break; var lim=pd[r.code]; if(lim&&r.date>lim) continue; if(!inScope(r)) continue; var k=trLc(r.pkg); if(!k) continue;
+    if(!m[k]){ m[k]={k:k,n:String(r.pkg).trim(),first:r.date,last:r.date,rv:0}; order.push(k); } m[k].last=r.date; m[k].rv=+r.rv||m[k].rv; if(r.date>last) last=r.date; }
+  var lim60=last?new Date(Date.parse(last+'T00:00:00Z')-60*864e5).toISOString().slice(0,10):'';
+  var cur=order.map(function(k){ return m[k]; }).filter(function(p){ return p.last>=lim60; }); /* packages still reported (in the last 60 days) */
+  return {all:order.map(function(k){ return m[k]; }),cur:cur}; }
+function trSel(cut){ var P=trPkgs(cut), code=trCode(), show=P.cur.length>1, pk=show?(TRT.pkBy[code]||''):'';
+  if(pk&&!P.cur.some(function(p){ return p.k===pk; })) pk='';
+  if(!show) return {show:false,pk:'',keep:inScope,from:'',P:P};
+  var set={}; P.cur.forEach(function(p){ set[p.k]=1; });
+  var from=pk?'':P.cur.reduce(function(a,p){ return p.first>a?p.first:a; },'');
+  return {show:true,pk:pk,P:P,from:from,keep:pk?function(r){ return inScope(r)&&trLc(r.pkg)===pk; }:function(r){ return inScope(r)&&!!set[trLc(r.pkg)]; }}; }
+/* the data dates and rows of the chosen selection: [{s:date, rr:[derived rows]}] */
+function trRows(cut){ var S=trSel(cut), out=[];
+  scopeDatesTo(cut,S.keep).forEach(function(s){ if(S.from&&s<S.from) return; var rr=rowsAt(s).filter(S.keep).map(function(r){ return derive(r,s); }); if(rr.length) out.push({s:s,rr:rr}); });
+  return out; }
+function trIcon(n,all){ var p=all?'<path d="M16 4 3 10.5 16 17l13-6.5z"/><path d="m3 16 13 6.5L29 16"/><path d="m3 21.5 13 6.5 13-6.5"/>'
+  :/mep|finish|fit.?out|interior|electric|mechanic|plumb|hvac|facade|fa[cç]ade/i.test(n)?'<rect x="4" y="4" width="20" height="8" rx="2"/><path d="M24 8h3v8H15v4"/><rect x="13" y="20" width="4" height="9" rx="1"/>'
+  :/struct|civil|concrete|embedded|pil(e|ing)|found|sub.?str|super.?str|frame|shell|core/i.test(n)?'<path d="M5 28V8h22v20"/><path d="M5 14h22M5 21h22M12 8v20M20 8v20"/><path d="M3 28h26"/><path d="M8 8V4h16v4"/>'
+  :/infra|road|utilit|landscap|external|network|site.?work|earth|enabl/i.test(n)?'<path d="M10 28 14 4M22 28 18 4"/><path d="M16 8v3M16 15v4M16 23v3"/>'
+  :'<path d="M4 10 16 4l12 6v12l-12 6-12-6z"/><path d="m4 10 12 6 12-6M16 16v12"/>';
+  return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+p+'</svg>'; }
+function trMoney(v){ return accNoMoney()||!(v>0)?'':'SAR '+(v/1e6).toFixed(1)+'M · '; }
+function trBar(cut){ var S=trSel(cut); if(!S.show) return {html:'',note:'',S:S};
+  var tot=S.P.cur.reduce(function(a,p){ return a+(p.rv||0); },0), from=S.P.cur.reduce(function(a,p){ return p.first>a?p.first:a; },'');
+  var b='<div class="trpk" role="group" aria-label="Package">'+
+    '<button type="button" data-trpk="" class="'+(S.pk?'':'on')+'" aria-pressed="'+(!S.pk)+'">'+trIcon('',true)+'<span><b>All packages</b><small>'+trMoney(tot)+'from '+d2(from)+'</small></span></button>'+
+    S.P.cur.map(function(p){ return '<button type="button" data-trpk="'+esc(p.k)+'" class="'+(S.pk===p.k?'on':'')+'" aria-pressed="'+(S.pk===p.k)+'" title="'+esc(p.n)+'">'+trIcon(p.n)+'<span><b>'+esc(p.n)+'</b><small>'+trMoney(p.rv)+'from '+d2(p.first)+'</small></span></button>'; }).join('')+'</div>';
+  var note='';
+  if(!S.pk){ var early=S.P.cur.filter(function(p){ return p.first<from; }), late=S.P.cur.filter(function(p){ return p.first===from; });
+    if(early.length) note='All packages are reported together from <b>'+d2(from)+'</b>, when '+late.map(function(p){ return '<b>'+esc(p.n)+'</b>'; }).join(', ')+' '+(late.length>1?'were':'was')+' first reported. Earlier dates are not in this chart: press '+(early.length===1?'<b>'+esc(early[0].n)+'</b>':'a package')+' to see '+(early.length===1?'them':'its full history')+'.'; }
+  else { var p=S.P.cur.filter(function(x){ return x.k===S.pk; })[0]; if(p) note=esc(p.n)+' on its own'+(accNoMoney()||!(p.rv>0)?' value':' value ('+trMoney(p.rv).replace(/ · $/,'')+')')+', every report since '+d2(p.first)+'.'; }
+  return {html:b,note:note?'<div class="trpknote">ⓘ '+note+'</div>':'',S:S}; }
+document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-trpk]'); if(!b) return; var v=b.getAttribute('data-trpk')||'', code=trCode(); if((TRT.pkBy[code]||'')===v) return; TRT.pkBy[code]=v; var sy=window.scrollY; render(); window.scrollTo(0,sy); });
+function svTrSeries(cut){ var o=[]; trRows(cut).forEach(function(x){ var s=x.s, rr=x.rr; var a=agg(rr,undefined,true); o.push({d:s,p:a.plan*100,a:a.act*100,o:a.pf&&a.ff?dayDiff(a.ff,a.pf):0,pf:a.pf,ff:a.ff}); }); return o; }
 function svTrTile(l,v,s,cls){ return '<div><span class="l">'+l+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+v+'</b><span class="s">'+s+'</span></div>'; }
 function svTrendsHtml(cut){
   var tabs=[['prog','Progress','var(--accent)'],['ov','Overrun<span class="trd"> (days)</span>','var(--bad)'],['spi','SPI','var(--ink)']], k=TRT.tab;
   var bar='<div class="trtabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="'+(t[0]===k)+'" data-trtab="'+t[0]+'" class="'+(t[0]===k?'on':'')+'" style="--c:'+t[2]+'"><i></i>'+t[1]+'</button>'; }).join('')+'</div>';
-  var body='';
+  var body='', PB=trBar(cut); /* V464 */
   if(k==='spi') body='<h3>SPI trend <small>schedule performance index = earned ÷ planned progress · 1.00 = on plan</small></h3>'+svSpiInner(cut);
   else { var S=[]; try{ S=svTrSeries(cut); }catch(e){} var L=S[S.length-1], P=S.length>1?S[S.length-2]:null;
     if(!L) body='<h3>'+(k==='prog'?'Actual vs planned progress':'Overrun trend (days)')+'</h3><div class="empty">No progress data at or before the cut-off.</div>';
@@ -5350,7 +5394,7 @@ function svTrendsHtml(cut){
         svTrTile('Change',dO==null?'–':dO===0?'0 days':(dO<0?'▼ ':'▲ ')+Math.abs(dO)+' days',P?'since '+d2(P.d):'needs two data dates',dO<0?'bad':dO>0?'good':'')+
         '<div><span class="l">Finish dates</span><span class="trfd">Planned <b>'+(L.pf?d2(L.pf):'–')+'</b></span><span class="trfd">Forecast <b class="'+(o>0?'good':o<0?'bad':'')+'">'+(L.ff?d2(L.ff):'–')+'</b>'+(o?' · '+Math.abs(o)+' day'+(Math.abs(o)===1?'':'s')+(o>0?' earlier':' later'):'')+'</span></div></div>'+
         '<div class="trlgz"><span><i class="g"></i>above the line = ahead of plan</span><span><i class="r"></i>below the line = delayed</span></div><div class="chart-box trbox"><canvas id="svTo"></canvas></div>'; } }
-  return '<div class="trwrap">'+bar+'<div class="card plain tcard trcard">'+body+'</div></div>';
+  return '<div class="trwrap">'+bar+'<div class="card plain tcard trcard">'+PB.html+body+PB.note+'</div></div>';
 }
 function svSpiHtml(cut){
   var head='<h3>SPI trend <small>schedule performance index = earned ÷ planned progress · 1.00 = on plan</small><label class="mplb"><input type="checkbox" id="spiTog"'+(SPIT.on?' checked':'')+'> Show chart</label></h3>';
@@ -5414,7 +5458,7 @@ function svCfgs(){
   if(document.getElementById('svSpi')){ var SPs=[]; try{ SPs=svSpiSeries(cut); }catch(e){} if(SPs.length>1) out.svSpi=function(){ return svSpiCfg(SPs,ink,line,acc); }; }
   if(MPm&&MPm.rows.length){ out.svMp=function(){ return MPm.hasEq?svMpEqCfg(MPm,ink,line,acc):svMpCfg(MPm,ink,line,acc); }; if(MPm.trend.length>1) out.svMpT=function(){ return svMpTrend(MPm,ink,line,acc); }; }
   var P=[],A=[],Od=[],L=[];
-  scopeDatesTo(cut).forEach(function(s){ var rr=rowsAt(s).filter(inScope).map(function(r){ return derive(r,s); }); if(!rr.length) return; var a=agg(rr,undefined,true); L.push(d2(s)); P.push(+(a.plan*100).toFixed(2)); A.push(+(a.act*100).toFixed(2)); Od.push(a.pf&&a.ff?dayDiff(a.ff,a.pf):0); });
+  trRows(cut).forEach(function(x){ var s=x.s, rr=x.rr; var a=agg(rr,undefined,true); L.push(d2(s)); /* V464: the chosen package (or all packages from the date all are reported) */ P.push(+(a.plan*100).toFixed(2)); A.push(+(a.act*100).toFixed(2)); Od.push(a.pf&&a.ff?dayDiff(a.ff,a.pf):0); });
   var halo=cssv('--card')||'#fff';
   var lbl=function(o){ return {id:'svLbl',afterDatasetsDraw:function(ch){ var c=ch.ctx; c.save(); c.font='600 10.5px Inter,system-ui,sans-serif'; c.textAlign='center'; c.lineJoin='round'; c.lineWidth=4; var drawn=[];
       o.forEach(function(d){ var meta=ch.getDatasetMeta(d.i); if(!meta||meta.hidden) return; var data=ch.data.datasets[d.i].data, lastX=null;
@@ -6007,7 +6051,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V463',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V464',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6059,7 +6103,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V463',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V464',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
