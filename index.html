@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V476</title>
+<title>TEST · KEC Project Controls Dashboard · V477</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1636,7 +1636,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V476</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V477</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1877,7 +1877,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V476';
+var APP_VER='V477';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -6244,7 +6244,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V476',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V477',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6296,7 +6296,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V476',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V477',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -10149,7 +10149,7 @@ function drawSetup(){
    '<label style="display:flex;gap:6px;align-items:center;margin:8px 0 0"><input type="checkbox" data-f="ov.badge"'+(ovBadgeOn()?' checked':'')+'> Show a green "Completed" ribbon on the photo of every project at 100%</label>'+
    '<p style="margin:8px 0 0;font-size:12px;color:#5b6784">Each card below appears as one project (the picture is the project\'s default photo, the same one shown on the dashboard cards, not a progress photo). Untick a card to leave it out.</p></div>';
   c0.slides.forEach(function(s,si){
-    h+='<div class="rp-bx"><h5>Slide '+(si+1)+'</h5><div class="rp-g2"><div><label>Page title (optional)</label><input type="text" data-f="s.title" data-s="'+si+'" value="'+esc(s.title||'')+'"></div><div><label>Frame label</label><input type="text" data-f="s.frame" data-s="'+si+'" value="'+esc(s.frame||'')+'"></div>'+
+    h+='<div class="rp-bx"><h5>Slide '+(si+1)+'</h5><div class="rp-g2"><div><label>Page title (optional)</label><input type="text" data-f="s.title" data-s="'+si+'" value="'+esc(s.title||'')+'"></div><div><label>Frame label'+(frAuto(s)?' <small style="font-weight:400;color:#5b6784">· follows the project</small>':(frName(s)?' <button type="button" class="rp-sb" data-r="frauto" data-s="'+si+'" title="Use the project name again; it then follows the project you choose" style="padding:1px 7px;font-size:11px;margin-left:4px">↺ Use project name</button>':''))+'</label><input type="text" data-f="s.frame" data-s="'+si+'" value="'+esc(s.frame||'')+'" placeholder="'+esc(frName(s)||'New slide')+'"></div>'+
      '<div><label>Arrangement</label><select data-f="s.layout" data-s="'+si+'"><option value="side"'+(s.layout==='side'?' selected':'')+'>Cards on the left, photos together on the right</option><option value="rows"'+(s.layout==='rows'?' selected':'')+'>One row per card, with its photos beside it</option><option value="cols"'+(s.layout==='cols'?' selected':'')+'>Cards across, each with its photos below</option></select></div></div>';
     (s.cards||[]).forEach(function(c,ci){
       var all=pkgsOf(c.code), set=(c.pk||[]);
@@ -10199,15 +10199,22 @@ function dirty(){ RP.dirty=true; saveUi(); hNote(); }
 function edKeep(){ var o=RP.ov||{}, hv=Object.keys(o.v||{}).length||Object.keys(o.l||{}).length; RP.cfg.edits=RP.cfg.edits||{}; if(hv) RP.cfg.edits[RP.cut]={v:JSON.parse(JSON.stringify(o.v||{})),l:JSON.parse(JSON.stringify(o.l||{}))}; else delete RP.cfg.edits[RP.cut];
   var ks=Object.keys(RP.cfg.edits).sort().reverse(); ks.slice(12).forEach(function(k){ delete RP.cfg.edits[k]; }); }
 function edRestore(){ var e=RP.cfg&&RP.cfg.edits&&RP.cfg.edits[RP.cut]; if(!e) return; if(Object.keys(RP.ov.v||{}).length||Object.keys(RP.ov.l||{}).length) return; RP.ov={cut:RP.cut,v:JSON.parse(JSON.stringify(e.v||{})),l:JSON.parse(JSON.stringify(e.l||{}))}; }
+/* V477: the frame label of a slide follows its project (one project: its name; several of one program: the program; otherwise the names joined) until the user types it */
+function frName(s){ var cs=[]; (s&&s.cards||[]).forEach(function(c){ if(c.code&&cs.indexOf(c.code)<0) cs.push(c.code); }); if(!cs.length) return '';
+  var nm=function(c){ return String(pname(c)||c).replace(/\s+/g,' ').trim(); }; if(cs.length===1) return nm(cs[0]);
+  var pg=cs.map(prog); if(pg.every(function(p){ return p&&p!=='Unmapped'&&p===pg[0]; })) return String(pg[0]).trim();
+  return cs.length===2?nm(cs[0])+' & '+nm(cs[1]):nm(cs[0])+' + '+(cs.length-1)+' more'; }
+function frAuto(s){ if(!s) return false; if(s.fa!=null) return !!s.fa; var f=String(s.frame||'').trim(); return !f||/^new slide$/i.test(f)||f===frName(s); }
+function frSync(s, before){ if(!s) return; var auto=s.fa!=null?!!s.fa:(function(){ var f=String(s.frame||'').trim(); return !f||/^new slide$/i.test(f)||f===before; })(); if(!auto) return; s.fa=true; var n=frName(s); if(n) s.frame=n; }
 function onInput(e){
   var t=e.target, ek=t.getAttribute&&t.getAttribute('data-ek'); if(ek){ RP.ov.v[ek]=t.textContent; dirty(); var rs=document.getElementById('rptRst'); if(rs) rs.hidden=false; return; }
   var f=t.getAttribute&&t.getAttribute('data-f'); if(!f||t.type==='checkbox'||t.type==='file') return;
   if(f&&f.indexOf('b.')===0){ RP.cfg.b=RP.cfg.b||{}; RP.cfg.b[f.slice(2)]=t.value; }
   else if(f==='kicker'||f==='title') RP.cfg[f]=t.value;
-  else if(f==='s.title') slideOf(t).title=t.value; else if(f==='s.frame') slideOf(t).frame=t.value;
+  else if(f==='s.title') slideOf(t).title=t.value; else if(f==='s.frame'){ var sf=slideOf(t); sf.frame=t.value; sf.fa=!String(t.value).trim()?true:String(t.value).trim()===frName(sf)?(sf.fa!==false):false; } /* V477: typed by hand */
   else if(f==='c.t') cardOf(t).t=t.value;
   else if(f==='s.layout'){ slideOf(t).layout=t.value; dirty(); return drawSetup(); }
-  else if(f==='c.code'){ var c=cardOf(t); c.code=t.value; c.pk=[]; if(t.value&&(!String(c.t||'').trim()||/^new card$/i.test(String(c.t).trim()))) c.t=String(pname(t.value)||t.value).replace(/\s+/g,' ').trim(); dirty(); return drawSetup(); }
+  else if(f==='c.code'){ var c=cardOf(t), sc=slideOf(t), fb=frName(sc); c.code=t.value; c.pk=[]; frSync(sc,fb); /* V477 */ if(t.value&&(!String(c.t||'').trim()||/^new card$/i.test(String(c.t).trim()))) c.t=String(pname(t.value)||t.value).replace(/\s+/g,' ').trim(); dirty(); return drawSetup(); }
   dirty();
 }
 function onChange(e){
@@ -10262,11 +10269,12 @@ function onClick(e){
   var S=RP.cfg.slides, si=+t.getAttribute('data-s'), ci=+t.getAttribute('data-c'), s=S[si];
   if(a==='reset'){ if(RP.confirm!=='reset'){ RP.confirm='reset'; return drawSetup(); } RP.confirm=''; RP.cfg=defCfg(); dirty(); RP.msg='The standard layout is back. Photos are not attached to it yet.'; return drawSetup(); }
   RP.confirm='';
-  if(a==='sadd') S.push({id:uid(),title:'',frame:'New slide',layout:'side',cards:[],ph:[]});
+  if(a==='sadd') S.push({id:uid(),title:'',frame:'New slide',fa:true,layout:'side',cards:[],ph:[]});
   else if(a==='sup') mv(S,si,-1); else if(a==='sdn') mv(S,si,1); else if(a==='sdel') S.splice(si,1);
-  else if(a==='padd'){ var pc=t.getAttribute('data-p'), ps=t.parentNode.querySelector('select'), ts=S[ps?+ps.value:S.length-1]; if(!ts||!pc) return; ts.cards=ts.cards||[]; ts.cards.push({id:uid(),t:String(pname(pc)||pc).replace(/\s+/g,' ').trim(),code:pc,pk:[],ph:[]}); RP.msg='Added '+String(pname(pc)||pc).trim()+' to slide '+(S.indexOf(ts)+1)+'.'; }
+  else if(a==='padd'){ var pc=t.getAttribute('data-p'), ps=t.parentNode.querySelector('select'), ts=S[ps?+ps.value:S.length-1]; if(!ts||!pc) return; ts.cards=ts.cards||[]; var fb3=frName(ts); ts.cards.push({id:uid(),t:String(pname(pc)||pc).replace(/\s+/g,' ').trim(),code:pc,pk:[],ph:[]}); frSync(ts,fb3); RP.msg='Added '+String(pname(pc)||pc).trim()+' to slide '+(S.indexOf(ts)+1)+'.'; }
   else if(a==='cadd'){ s.cards.push({id:uid(),t:'',code:'',pk:[],ph:[]}); RP.msg='A new card was added at the end of the slide. It stays out of the report until it has a title and a project.'; }
-  else if(a==='cup') mv(s.cards,ci,-1); else if(a==='cdn') mv(s.cards,ci,1); else if(a==='cdel') s.cards.splice(ci,1);
+  else if(a==='cup') mv(s.cards,ci,-1); else if(a==='cdn') mv(s.cards,ci,1); else if(a==='cdel'){ var fb2=frName(s); s.cards.splice(ci,1); frSync(s,fb2); }
+  else if(a==='frauto'){ s.fa=true; s.frame=frName(s)||s.frame; RP.msg='The frame label follows the project again.'; }
   else if(a==='prem'){ var tgt=ci>=0?s.cards[ci]:s, i=+t.getAttribute('data-i'), p=tgt.ph[i]; if(p){ tgt.ph.splice(i,1); phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{id:p.id,data:null},15000).catch(function(){}); } }
   else if(a==='sdup'){ slideDup(s&&s.id); return; }
   else return;
@@ -10899,6 +10907,8 @@ try{ LANG=localStorage.getItem(KEY)==='ar'?'ar':'en'; }catch(e){}
 
 /* English phrase -> Arabic. Matched case-insensitively, longest phrase first, so full sentences win over single words. */
 var D={
+/* V477 */
+'follows the project':'يتبع المشروع','Use project name':'استخدام اسم المشروع','The frame label follows the project again.':'عنوان الإطار يتبع المشروع مرة أخرى.',
 /* V476: rejection reasons and the receipt */
 'Reject this update':'رفض هذا التحديث',
 'Tick what is wrong. The site team sees these reasons and your note.':'حدّد ما هو خاطئ. يرى فريق الموقع هذه الأسباب وملاحظتك.',
