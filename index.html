@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V479</title>
+<title>TEST · KEC Project Controls Dashboard · V480</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -84,6 +84,9 @@ body.acc-lim #dsBtn{display:none!important} body.acc-lim #hcBtn{display:none!imp
 .rjp textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;background:var(--card);color:var(--ink);margin-top:6px}
 .rjf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}.rjf .rjm{margin:0}
 .btn.rjb{background:var(--bad);border-color:var(--bad);color:#fff}
+.rjis{margin:8px 0 2px;border-top:1px solid var(--line);padding-top:8px}.rjis .rjc{align-items:flex-start}.rjis .rjc span b{font-weight:600}.rjis .rjc small{word-break:break-word}
+.rjsv{display:inline-block;font-size:10.5px;font-weight:700;border-radius:8px;padding:0 6px;margin-right:4px;vertical-align:1px}.rjsv.e{background:var(--bad-bg);color:var(--bad)}.rjsv.w{background:var(--warn-bg);color:#8a5a00}
+.rjfix{margin:6px 0 2px;font-size:12px;color:var(--ink)}.rjfix>b{display:block;margin-bottom:2px}.rjfix div{padding:3px 0;border-top:1px dashed var(--line)}.rjfix div:first-of-type{border-top:0}.rjfix small{color:var(--mut);display:block}
 .rjchip{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11.5px;font-weight:600;margin:2px 4px 2px 0;background:var(--bad-bg);border:1px solid var(--bad);color:var(--bad)}
 .rjst{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--card)}.rjst h4{margin:0 0 8px;font-size:14px}.rjst h4 span{font-weight:400;color:var(--mut);font-size:12px}
 .rjst .rjgr{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}@media (max-width:800px){.rjst .rjgr{grid-template-columns:1fr}}
@@ -1636,7 +1639,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V479</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V480</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1877,7 +1880,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V479';
+var APP_VER='V480';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3727,16 +3730,20 @@ var RJ={};
 function rsnList(){ var L=WT.st&&WT.st.cfg&&Array.isArray(WT.st.cfg.rsn)&&WT.st.cfg.rsn.length?WT.st.cfg.rsn:null; if(!L&&!ACC.need){ try{ L=JSON.parse(localStorage.getItem('kec.rsn.v1')||'null'); }catch(e){} } return Array.isArray(L)&&L.length?L:RSN_DEF; }
 function rjOther(t){ return /^other\b/i.test(String(t||'').trim()); }
 function rjSel(id){ var R=RJ[id]||{}, L=rsnList(); return L.filter(function(x,i){ return R.sel&&R.sel[i]; }).map(function(x){ return x.t; }); }
-function rjBtnTxt(id){ var n=rjSel(id).length; return 'Reject'+(n?' · '+n+' reason'+(n>1?'s':''):''); }
-function rjPanel(id){ var R=RJ[id]||(RJ[id]={sel:{},note:''}), L=rsnList(), h=Math.ceil(L.length/2);
+function rjIss(id){ var R=RJ[id]||{}, L=R.L||[]; return L.filter(function(x,i){ return R.iss&&R.iss[i]; }); }
+function rjBtnTxt(id){ var n=rjSel(id).length, k=rjIss(id).length; return 'Reject'+(n?' · '+n+' reason'+(n>1?'s':''):'')+(k?' · '+k+' issue'+(k>1?'s':''):''); }
+function rjPanel(id,M){ var R=RJ[id]||(RJ[id]={sel:{},note:''}), L=rsnList(), h=Math.ceil(L.length/2); /* V480: the failed checks the reviewer chooses to send */
+  var C=chkCfg(), IL=((M&&M.checks)||[]).slice().sort(function(x,y){ return (x.sev==='Error'?0:1)-(y.sev==='Error'?0:1); }).map(function(x){ var Lc=CHK_LIST.filter(function(y){ return y[0]===x.id; })[0]; return {s:x.sev==='Error'?'e':'w',t:chkTitle(Lc,C)||String(x.id||''),w:String(x.where||''),v:String(x.vals||'')}; });
+  R.L=IL; R.iss=R.iss||{};
+  var iss=IL.length?'<div class="rjis"><h4 style="font-size:13px;margin:0 0 2px">Issues to send to the site team</h4><div class="rjm">Tick the failed checks the site team should see and correct. Nothing is ticked until you choose.</div>'+IL.map(function(x,i){ return '<label class="rjc"><input type="checkbox" data-rji="'+esc(id)+'|'+i+'"'+(R.iss[i]?' checked':'')+'><span><span class="rjsv '+x.s+'">'+(x.s==='e'?'Error':'Warning')+'</span><b>'+esc(x.t)+'</b><small>'+esc(x.w)+(x.v?' · '+esc(x.v):'')+'</small></span></label>'; }).join('')+'</div>':'';
   var one=function(x,i){ return '<label class="rjc"><input type="checkbox" data-rjr="'+esc(id)+'|'+i+'"'+(R.sel[i]?' checked':'')+'><span>'+esc(x.t)+(x.h?'<small>'+esc(x.h)+'</small>':'')+'</span></label>'; };
   return '<div class="rjp"><h4>Reject this update</h4><div class="rjm">Tick what is wrong. The site team sees these reasons and your note.</div>'+
     '<div class="rjg2"><div>'+L.slice(0,h).map(function(x,i){ return one(x,i); }).join('')+'</div><div>'+L.slice(h).map(function(x,i){ return one(x,i+h); }).join('')+'</div></div>'+
-    '<textarea id="rjn-'+esc(id)+'" data-rjn="'+esc(id)+'" placeholder="Note to the site team (optional; required when Other is ticked)">'+esc(R.note||'')+'</textarea>'+
+    iss+'<textarea id="rjn-'+esc(id)+'" data-rjn="'+esc(id)+'" placeholder="Note to the site team (optional; required when Other is ticked)">'+esc(R.note||'')+'</textarea>'+
     '<div class="rjf"><button type="button" class="btn rjb" data-ulrej="'+esc(id)+'">'+rjBtnTxt(id)+'</button><span class="rjm">The reasons list is edited in Check settings (web and phone).</span></div></div>'; }
-function rvActions(s,M){ var op=RJ[s.id]&&RJ[s.id].open; return '<div class="ulact">'+(M&&M.nErr?'<label class="rvok"><input type="checkbox" id="rvok-'+esc(s.id)+'"'+(RV.ok[s.id]?' checked':'')+'> I checked the failed checks</label>':'')+'<button type="button" class="btn pri" data-ulapp="'+s.id+'">Approve selected projects</button><button type="button" class="btn" data-rjopen="'+esc(s.id)+'">'+(op?'Cancel reject':'Reject…')+'</button></div>'+(op?rjPanel(s.id):''); }
+function rvActions(s,M){ var op=RJ[s.id]&&RJ[s.id].open; return '<div class="ulact">'+(M&&M.nErr?'<label class="rvok"><input type="checkbox" id="rvok-'+esc(s.id)+'"'+(RV.ok[s.id]?' checked':'')+'> I checked the failed checks</label>':'')+'<button type="button" class="btn pri" data-ulapp="'+s.id+'">Approve selected projects</button><button type="button" class="btn" data-rjopen="'+esc(s.id)+'">'+(op?'Cancel reject':'Reject…')+'</button></div>'+(op?rjPanel(s.id,M):''); }
 document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-rjopen]'); if(!t) return; var id=t.getAttribute('data-rjopen'); RJ[id]=RJ[id]||{sel:{},note:''}; RJ[id].open=!RJ[id].open; if(RJ[id].open&&!WT.loaded&&!WT.busy&&ACC.need) wtLoad(); render(); setTimeout(function(){ var p=document.getElementById('rjn-'+id); if(p&&p.closest) { var c=p.closest('.rjp'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest'}); } },50); });
-document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.getAttribute) return; var k=t.getAttribute('data-rjr'); if(!k) return; var p=k.split('|'), R=RJ[p[0]]=RJ[p[0]]||{sel:{},note:''}; R.sel[+p[1]]=t.checked; var b=document.querySelector('[data-ulrej="'+p[0]+'"]'); if(b) b.textContent=rjBtnTxt(p[0]); });
+document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.getAttribute) return; var ki=t.getAttribute('data-rji'); if(ki){ var pi=ki.split('|'), Ri=RJ[pi[0]]=RJ[pi[0]]||{sel:{},note:''}; (Ri.iss=Ri.iss||{})[+pi[1]]=t.checked; var bi=document.querySelector('[data-ulrej="'+pi[0]+'"]'); if(bi) bi.textContent=rjBtnTxt(pi[0]); return; } var k=t.getAttribute('data-rjr'); if(!k) return; var p=k.split('|'), R=RJ[p[0]]=RJ[p[0]]||{sel:{},note:''}; R.sel[+p[1]]=t.checked; var b=document.querySelector('[data-ulrej="'+p[0]+'"]'); if(b) b.textContent=rjBtnTxt(p[0]); });
 document.addEventListener('input',function(e){ var t=e.target; if(!t||!t.getAttribute) return; var id=t.getAttribute('data-rjn'); if(id){ (RJ[id]=RJ[id]||{sel:{},note:''}).note=t.value; } });
 /* the Rejections card (Review inbox): reasons and site teams over the last 90 days, from the update tracker */
 function rjStats(){ var E=(WT.st&&WT.st.ev)||[]; if(!E.length) return ''; var cut=Date.now()-90*864e5, sent={}, rej={}, team={};
@@ -3983,9 +3990,10 @@ document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.
     t.disabled=true; var t0=t.textContent; t.textContent='Checking the challenges changed in the meeting…';
     mtGate(id,function(meet){ t.textContent='Approving… (writing to the database can take up to '+Math.round(SU_TO.review/60000)+' min)'; accCall('POST','/site-review',{id:id,action:'approve',only:on.length===all.length?undefined:on,meet:meet||undefined},SU_TO.review).then(function(j){ suWriteToast(j,'Approved'+(on.length<all.length?' · '+on.length+' of '+all.length+' projects':'')); suAfterWrite(j); return ulAfterReview(); }).catch(function(er){ t.disabled=false; t.textContent=t0; if(suReviewErr(er,ulAfterReview)) return; toast((er&&er.message)||'Could not approve',true); }); },function(){ t.disabled=false; t.textContent=t0; }); }
   else if(t.hasAttribute('data-ulrej')){ var id2=t.getAttribute('data-ulrej'), rs=String(((RJ[id2]||{}).note)||'').trim(), rl=rjSel(id2); /* V476 */
-    if(!rl.length&&!rs){ toast('Tick at least one reason, or write a note for the site team',true); return; }
+    var il=rjIss(id2).map(function(x){ return {s:x.s,t:x.t.slice(0,160),w:x.w.slice(0,200),v:x.v.slice(0,240)}; }); /* V480 */
+    if(!rl.length&&!rs&&!il.length){ toast('Tick at least one reason or issue, or write a note for the site team',true); return; }
     if(rl.some(rjOther)&&!rs){ toast('You ticked Other: write the reason in the note',true); var nb=document.getElementById('rjn-'+id2); if(nb) nb.focus(); return; }
-    t.disabled=true; accCall('POST','/site-review',{id:id2,action:'reject',reason:rs,reasons:rl},SU_TO.review).then(function(){ delete RJ[id2]; toast('Rejected · the reasons are shown to the site team'); return ulAfterReview(); }).catch(function(er){ t.disabled=false; toast((er&&er.message)||'Could not reject',true); }); }
+    t.disabled=true; accCall('POST','/site-review',{id:id2,action:'reject',reason:rs,reasons:rl,issues:il},SU_TO.review).then(function(){ delete RJ[id2]; toast('Rejected · the reasons are shown to the site team'); return ulAfterReview(); }).catch(function(er){ t.disabled=false; toast((er&&er.message)||'Could not reject',true); }); }
 });
 document.addEventListener('change',function(e){ if(e.target&&e.target.id==='ulSel'){ UL.sel=e.target.value; render(); } });
 /* the private link page: what happened to this team's earlier uploads */
@@ -3996,9 +4004,10 @@ function ulRecent(j){
 /* ===== V476 (Option A): the site team receipt. Shown in the upload window right after sending; the notice at the top of the page and the private link page open it again with the decision added ===== */
 var RCS={};
 var RC_SH=[['prog','Packages - Plots'],['e1','Technical Submittals'],['e2','Material Procurement'],['qa','Quality Statistics'],['mp','Manpower'],['con','Challenges'],['pc','Contracts to be Awarded']];
-function rcNorm(x){ x=Object.assign({},x||{}); if(!x.by) x.by=(SU.link&&SU.link.name)||(ACC.user&&ACC.user.name)||''; if(!x.reviewed&&(x.rby||x.reason||(x.reasons&&x.reasons.length))) x.reviewed={by:x.rby||'',ts:x.rts||0,reason:x.reason||'',reasons:x.reasons||[]}; if(x.id) RCS[x.id]=x; return x; }
+function rcNorm(x){ x=Object.assign({},x||{}); if(!x.by) x.by=(SU.link&&SU.link.name)||(ACC.user&&ACC.user.name)||''; if(!x.reviewed&&(x.rby||x.reason||(x.reasons&&x.reasons.length)||(x.issues&&x.issues.length))) x.reviewed={by:x.rby||'',ts:x.rts||0,reason:x.reason||'',reasons:x.reasons||[],issues:x.issues||[]}; if(x.id) RCS[x.id]=x; return x; }
 function rcRef(x){ var dd=String(x.dd||'').replace(/-/g,''), c=String((x.projects||[])[0]||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7), id=String(x.id||'').slice(-5).toUpperCase(); return 'KEC-'+(dd.length>=8?dd.slice(4,8):'0000')+'-'+(c||'X')+'-'+id; }
-function rjReasonsHtml(x){ var r=x.reviewed||{}; if(x.status!=='rejected') return ''; var L=r.reasons||[]; return (L.length?'<div style="margin:4px 0 2px">'+L.map(function(t){ return '<span class="rjchip">'+esc(t)+'</span>'; }).join('')+'</div>':'')+(r.reason?'<div class="bad" style="font-size:12px">'+(L.length?'<b>Note:</b> ':'Reason: ')+esc(r.reason)+'</div>':''); }
+function rjIssHtml(r){ var I=(r&&r.issues)||[]; if(!I.length) return ''; return '<div class="rjfix"><b>To correct before sending again ('+I.length+')</b>'+I.map(function(x){ return '<div><span class="rjsv '+(x.s==='e'?'e':'w')+'">'+(x.s==='e'?'Error':'Warning')+'</span><b>'+esc(x.t||'')+'</b><small>'+esc(x.w||'')+(x.v?' · '+esc(x.v):'')+'</small></div>'; }).join('')+'</div>'; }
+function rjReasonsHtml(x){ var r=x.reviewed||{}; if(x.status!=='rejected') return ''; var L=r.reasons||[]; return rjIssHtml(r)+(L.length?'<div style="margin:4px 0 2px">'+L.map(function(t){ return '<span class="rjchip">'+esc(t)+'</span>'; }).join('')+'</div>':'')+(r.reason?'<div class="bad" style="font-size:12px">'+(L.length?'<b>Note:</b> ':'Reason: ')+esc(r.reason)+'</div>':''); }
 function rcDdOf(data){ var m=''; ['prog','e1','e2','qa','mp','con'].forEach(function(k){ ((data&&data[k])||[]).forEach(function(r){ var d=toISO(k==='prog'?r.date:r.d); if(d&&d>m) m=d; }); }); return m; }
 function rcHtml(x,o){ o=o||{}; var rc=x.rc||{}, by=rc.by||{}, st=x.status, rv=x.reviewed||{}, auto=rv.by==='auto', sh=x.sheet, pj=(x.projects||[]);
   var nm=pj.map(function(c){ var n=''; try{ n=pname(c); }catch(e){} return esc(c)+(n&&n!==c?' · '+esc(n):''); }).join(', ');
@@ -6246,7 +6255,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V479',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V480',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6298,7 +6307,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V479',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V480',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -10911,6 +10920,8 @@ try{ LANG=localStorage.getItem(KEY)==='ar'?'ar':'en'; }catch(e){}
 
 /* English phrase -> Arabic. Matched case-insensitively, longest phrase first, so full sentences win over single words. */
 var D={
+/* V480 */
+'Issues to send to the site team':'المشكلات المرسلة إلى فريق الموقع','Tick the failed checks the site team should see and correct. Nothing is ticked until you choose.':'حدّد الفحوص غير المجتازة التي يجب أن يراها فريق الموقع ويصححها. لا يُحدَّد شيء حتى تختار.','To correct before sending again':'للتصحيح قبل الإرسال مرة أخرى','Warning':'تنبيه','Error':'خطأ',
 /* V477 */
 'follows the project':'يتبع المشروع','Use project name':'استخدام اسم المشروع','The frame label follows the project again.':'عنوان الإطار يتبع المشروع مرة أخرى.',
 /* V476: rejection reasons and the receipt */
