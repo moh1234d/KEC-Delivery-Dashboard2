@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V481</title>
+<title>TEST · KEC Project Controls Dashboard · V484</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -77,6 +77,22 @@ nav a i{font-style:normal;font-size:10px;opacity:.55;width:16px}
 body.acc-lim #dsBtn{display:none!important} body.acc-lim #hcBtn{display:none!important} body.acc-lim #ofBtn{display:none!important}
 .hchead{font-size:13px;margin:8px 0 2px}.hcrep{font-size:13px;margin:0 0 10px}.hcf{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.hcf.error{border-left:4px solid #b42318}.hcf.warn{border-left:4px solid #b7791f}.hcf.info{border-left:4px solid #8a97ab}
 .hcft{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:600}.hcfd{padding:0 12px 10px;font-size:12.5px;display:grid;gap:6px}.hcpre{white-space:pre-line;color:var(--ink)}.mfd{color:#6b3fa0!important}
+/* V484: floating text-box toolbar (docks at the bottom of the screen on a phone) */
+.rp-tbx{position:fixed;z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:calc(100vw - 16px);background:#0d2148;color:#fff;border-radius:9px;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 13px/1.2 system-ui,'Segoe UI',Arial,sans-serif}
+.rp-tbx[hidden]{display:none!important}
+.rp-tbx button,.rp-tbx select,.rp-tbx input,.rp-tbx label{font:inherit;color:#fff;background:transparent;border:1px solid #4a5f86;border-radius:6px;padding:4px 7px;min-height:30px;box-sizing:border-box;cursor:pointer}
+.rp-tbx button.on{background:#fff;color:#0d2148}
+.rp-tbx select option{color:#000;background:#fff}
+.rp-tbx input[type=number]{width:62px;background:#fff;color:#0d2148;cursor:text}
+.rp-tbx label{display:inline-flex;align-items:center;gap:5px}
+.rp-tbx input[type=color]{width:22px;height:22px;min-height:0;padding:0;border:1px solid #fff;border-radius:4px}
+.rp-tbx .rp-tbxd{color:#ffb3ab}
+.rp-tbxm{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding-top:5px;border-top:1px solid #33496f}
+.rp-tbx.dock{left:0!important;right:0;bottom:0;top:auto!important;max-width:none;border-radius:12px 12px 0 0;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.rp-tbxa{background:#2e7d5b!important;border-color:#2e7d5b!important;color:#fff!important}
+@media print{.rp-tbx{display:none!important}}
+/* V483: the concern text is shown in full, never cut after two or three lines */
+.rp-rsl .rp-cn h5,.rp-xt{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
 /* V476: rejection reasons and the site team receipt */
 .rjp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0 4px;background:var(--card)}.rjp h4{margin:0 0 2px;font-size:14px}.rjp .rjm{color:var(--mut);font-size:12px;margin-bottom:6px}
 .rjg2{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}@media (max-width:700px){.rjg2{grid-template-columns:1fr}}
@@ -1639,7 +1655,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V481</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V484</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1880,7 +1896,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V481';
+var APP_VER='V484';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -6256,7 +6272,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V481',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V484',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6308,7 +6324,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V481',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V484',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -8748,7 +8764,7 @@ function bL(x1,y1,x2,y2,c,w){ return {t:'l',x:Math.min(x1,x2),y:Math.min(y1,y2),
 function bI(x,y,w,h,src,o){ o=o||{}; return {t:'i',x:x,y:y,w:w,h:h,src:src,fit:o.fit||'fill',keep:!!o.keep,pid:o.pid||''}; }
 function bP(x,y,w,h,pts,f){ return {t:'pg',x:x,y:y,w:w,h:h,pts:pts,f:f}; }
 function bT(x,y,w,h,s,o){ o=o||{}; var d=String(s==null?'':s); var v=o.k?String(ov(o.k,d)):d;
-  return {t:'x',x:x,y:y,w:w,h:h,s:v,d:d,fs:o.fs||12,c:o.c||NV,b:!!o.b,al:o.al||'l',va:o.va||'t',ls:o.ls||0,lh:o.lh||1.15,k:o.k||'',up:!!o.up,serif:!!o.serif,it:!!o.it,full:o.full==null?null:String(o.full),rot:o.rot||0}; }
+  return {t:'x',x:x,y:y,w:w,h:h,s:v,d:d,fs:o.fs||12,c:o.c||NV,b:!!o.b,al:o.al||'l',va:o.va||'t',ls:o.ls||0,lh:o.lh||1.15,k:o.k||'',up:!!o.up,serif:!!o.serif,it:!!o.it,full:o.full==null?null:String(o.full),rot:o.rot||0,bg:o.bg||'',bd:o.bd||'',bw:o.bw||0,pad:o.pad||0,ff:o.ff||'',tbx:o.tbx?1:0}; }
 function fit(s,w,h,fs,bold,lh){
   s=String(s==null?'':s).replace(/\s+/g,' ').trim(); var cw=fs*(bold?.56:.5), per=Math.max(3,Math.floor(w/cw)), maxL=Math.max(1,Math.floor(h/(fs*(lh||1.2)))), lines=[], cur='';
   s.split(' ').forEach(function(wd){ var t=cur?cur+' '+wd:wd; if(t.length<=per||!cur) cur=t; else{ lines.push(cur); cur=wd; } }); if(cur) lines.push(cur);
@@ -8787,8 +8803,8 @@ function scHtml(sc){
     if(p.t==='i'&&!p.src&&!p.pid) return '';
     if(p.t==='i') return '<img alt="" referrerpolicy="no-referrer"'+(p.pid?' data-ph="'+esc(p.pid)+'"':'')+(p.src?' src="'+esc(p.src)+'"':'')+' style="'+(p.src?'':'visibility:hidden;')+'position:absolute;'+pos+'display:block;object-fit:'+(p.fit==='cover'?'cover':'fill')+'">';
     var al=p.va==='m'?'center':p.va==='b'?'flex-end':'flex-start';
-    var st='width:100%;text-align:'+(p.al==='r'?'right':p.al==='c'?'center':'left')+';color:'+p.c+';font:'+(p.it?'italic ':'')+(p.b?'700 ':'400 ')+p.fs+'px/'+p.lh+' '+(p.serif?"'Playfair Display',Georgia,serif":"Carlito,Calibri,'Segoe UI',Arial,sans-serif")+';'+(p.ls?'letter-spacing:'+p.ls+'px;':'')+(p.up?'text-transform:uppercase;':'')+'white-space:pre-line;';
-    return '<div style="position:absolute;'+pos+(p.rot?'transform:rotate('+p.rot+'deg);':'')+'display:flex;align-items:'+al+';overflow:'+(RP.ed||p.ovr?'visible':'hidden')+'"'+(p.k&&RP.ed?' data-tk="'+esc(p.k)+'"':'')+'>'+(p.k&&RP.ed?'<i class="rp-gr" data-gk="'+esc(p.k)+'" title="Drag to move this text">✥</i><i class="rp-th" data-th="e" title="Drag to change the width"></i><i class="rp-th" data-th="s" title="Drag to change the height"></i><i class="rp-th" data-th="se" title="Drag to resize"></i>':'')+'<div style="'+st+'">'+(p.k?ed(p.k,p.d):esc(p.s))+'</div></div>';
+    var st='width:100%;text-align:'+(p.al==='r'?'right':p.al==='c'?'center':'left')+';color:'+p.c+';font:'+(p.it?'italic ':'')+(p.b?'700 ':'400 ')+p.fs+'px/'+p.lh+' '+tbxCss(p)+';'+(p.ls?'letter-spacing:'+p.ls+'px;':'')+(p.up?'text-transform:uppercase;':'')+'white-space:pre-line;';
+    return '<div style="position:absolute;'+pos+(p.rot?'transform:rotate('+p.rot+'deg);':'')+'display:flex;align-items:'+al+';'+tbxBox(p)+'overflow:'+(RP.ed||p.ovr||p.tbx?'visible':'hidden')+'"'+(p.k&&RP.ed?' data-tk="'+esc(p.k)+'"':'')+'>'+(p.k&&RP.ed?'<i class="rp-gr" data-gk="'+esc(p.k)+'" title="Drag to move this text">✥</i><i class="rp-th" data-th="e" title="Drag to change the width"></i><i class="rp-th" data-th="s" title="Drag to change the height"></i><i class="rp-th" data-th="se" title="Drag to resize"></i>':'')+'<div style="'+st+'">'+(p.k?ed(p.k,p.d):esc(p.s))+'</div></div>';
   }).join('');
 }
 /* ----- concern card (default for every template) ----- */
@@ -9156,11 +9172,13 @@ function concernCard(sc,o,x,y,w,h,sid,i){
   var x1=o.x, K='n:'+sid+':'+i+':', z=Math.max(1,Math.min(1.3,h/124)), iw=w-34, hd=fit(cnHead(x1,o.lab),iw,14*z,10.5*z,true,1.1);
   sc.push(bR(x,y,w,h,{f:'#fff',rd:12,sh:1})); sc.push(bR(x,y,6,h,{f:cnBar(x1)}));
   if(hd.s) sc.push(bT(x+20,y+10*z,iw,14*z,hd.s,{fs:10.5*z,c:cnTx(x1),b:1,k:K+'h'}));
-  var tf=fit(x1.concern||'',iw,36*z,13*z,true,1.18), th=Math.round(tf.n*13*z*1.18)+1, ty=y+28*z;
-  sc.push(bT(x+20,ty,iw,th,tf.s,{fs:13*z,b:1,lh:1.18,k:K+'t',full:x1.concern||''}));
+  var ty=y+28*z, room=y+h-8-ty-(x1.action?9*z+15*z+2*8*z*1.28:0), tfs=13*z, tf=fit(x1.concern||'',iw,1e4,tfs,true,1.18);
+  while(tf.n*tfs*1.18>room&&tfs>8.5){ tfs=Math.max(8.5,tfs-.5); tf=fit(x1.concern||'',iw,1e4,tfs,true,1.18); } /* V483: whole sentence, smaller type */
+  var th=Math.round(tf.n*tfs*1.18)+1;
+  sc.push(bT(x+20,ty,iw,th,tf.s,{fs:tfs,b:1,lh:1.18,k:K+'t',full:x1.concern||''}));
   if(x1.action){
     var ya=ty+th+9*z; sc.push(bT(x+20,ya,iw,12*z,'Action taken',{fs:9.5*z,c:GD,b:1,ls:1.2,up:1,k:K+'al'}));
-    var ah=y+h-(ya+15*z)-8; if(ah>=11){ var al=cnActLines(x1.action), afs=9.5*z, af=fitL(al,iw,afs,1.28); while(af.n*afs*1.28>ah&&afs>7){ afs-=.5; af=fitL(al,iw,afs,1.28); } sc.push(bT(x+20,ya+15*z,iw,ah,af.s,{fs:afs,c:GR,lh:1.28,k:K+'a'})); }
+    var ah=y+h-(ya+15*z)-8; if(ah>=8){ var al=cnActLines(x1.action), afs=Math.min(9.5*z,tfs*.8), af=fitL(al,iw,afs,1.28); while(af.n*afs*1.28>ah&&afs>6.5){ afs=Math.max(6.5,afs-.5); af=fitL(al,iw,afs,1.28); } sc.push(bT(x+20,ya+15*z,iw,Math.max(ah,af.n*afs*1.28),af.s,{fs:afs,c:GR,lh:1.28,k:K+'a'})); }
   }
 }
 /* ===== V392: sidebar design "Gold skyline": gold angled block with a schematic skyline rising into the navy, warm glow behind the tallest tower ===== */
@@ -9326,6 +9344,7 @@ function bScenes(P,cut){
   out.forEach(function(o){ if(out.length>1){ o.sc.push({t:'pc',k:'pdel',x:PW-292,y:PH-44,w:150,h:26,si:-1,ci:-1,pi:-1,pk:o.pk}); o.sc.push({t:'pc',k:'pmv',x:PW-452,y:PH-44,w:150,h:26,si:-1,ci:-1,pi:-1,pk:o.pk}); } });
   if(RP.noEmp) out=out.filter(function(o){ return !o.emp; });
   var pn=0; out.forEach(function(o,i){ var dark=o.bg===NV; if(!o.emp) pn++; o.sc.push(bT(PW-112,PH-(dark?34:35),80,12,p2(pn||1),{fs:9,c:dark?'#fff':GR,al:'r',k:'pgn:'+i})); });
+  tbxAddAll(out); /* V484 */
   RP.scn=out; return applyLay(out);
 }
 
@@ -9599,7 +9618,7 @@ document.addEventListener('click',function(e){
   toast('Project removed from the company page. Press Save changes to keep this.');
 });
 function tbFind(k){ var r=null; (RP.scn||[]).forEach(function(o){ o.sc.forEach(function(p){ if(p.t==='x'&&p.k===k) r=p; }); }); return r; }
-function tbUpdate(){
+function tbUpdate(){ try{ tbxBar(); }catch(e){}
   var tb=document.getElementById('rptTb'); if(!tb) return; tb.hidden=!(RP.ed&&tplB()); if(tb.hidden) return;
   var p=RP.sel?tbFind(RP.sel):null, has=!!p; tb.querySelector('[data-tbv=name]').textContent=has?'“'+String(p.s).replace(/\s+/g,' ').slice(0,34)+(String(p.s).length>34?'…':'')+'”':'none: click a text on a slide';
   tb.querySelector('[data-tbv=fs]').textContent=has?(Math.round(p.fs*75)/100)+' pt':'–'; [].forEach.call(tb.querySelectorAll('button'),function(b){ b.disabled=!has; }); var rtb=tb.querySelector('[data-tc=rt]'), nth=Object.keys((RP.cfg&&RP.cfg.thide)||{}).length; if(rtb){ rtb.hidden=!nth; rtb.disabled=false; rtb.textContent='Show deleted texts ('+nth+')'; } var pmb=tb.querySelector('[data-tc=pm]'); if(pmb){ pmb.disabled=false; pmb.textContent=pgBlk()?'Moving: project as a block':'Moving: pages separately'; } var gtb=tb.querySelector('[data-tc=rg]'), ngp=Object.keys((RP.cfg&&RP.cfg.pdel)||{}).length; if(gtb){ gtb.hidden=!ngp; gtb.disabled=false; gtb.textContent='Show deleted pages ('+ngp+')'; }
@@ -9648,7 +9667,101 @@ document.addEventListener('pointerdown',function(e){
 document.addEventListener('pointermove',function(e){ if(!TD) return; var dx=(e.clientX-TD.sx)/TD.k2, dy=(e.clientY-TD.sy)/TD.k2; if(Math.abs(dx)+Math.abs(dy)>2) TD.mv=1; TD.box.style.left=(TD.l+dx)+'px'; TD.box.style.top=(TD.t+dy)+'px'; });
 function tdUp(e){ if(!TD) return; var d=TD; TD=null; if(!d.mv) return; var dx=parseFloat(d.box.style.left)-d.l, dy=parseFloat(d.box.style.top)-d.t, l=tbLay(d.k); l.dx=(l.dx||0)+dx; l.dy=(l.dy||0)+dy; dirty(); drawViewB(); }
 document.addEventListener('pointerup',tdUp); document.addEventListener('pointercancel',tdUp);
-function drawViewB(){ if(!RP._v&&hasDraft()){ RP._v=1; var real=RP.cfg; RP.cfg=visCfg(real); try{ return drawViewB0(); }finally{ RP.cfg=real; RP._v=0; } } return drawViewB0(); }
+
+/* ===== V484: text boxes on any page of the report (Template B and ExCom). Each box is kept in the report settings (RP.cfg.tbx), so it stays until deleted.
+   pk = the page it sits on ('*' = every page); x, y, w, h are fractions of the page; fs in px; ff font; c text colour; bg fill; bd border ===== */
+var TBX_FONTS=[['','Calibri'],['arial','Arial'],['georgia','Georgia'],['playfair','Playfair Display'],['courier','Courier New']];
+function tbxCss(p){ var f=p.ff||''; if(f==='arial') return "Arial,Helvetica,sans-serif"; if(f==='georgia') return "Georgia,'Times New Roman',serif"; if(f==='playfair') return "'Playfair Display',Georgia,serif"; if(f==='courier') return "'Courier New',Courier,monospace"; return p.serif?"'Playfair Display',Georgia,serif":"Carlito,Calibri,'Segoe UI',Arial,sans-serif"; }
+function tbxPpt(p){ var f=p.ff||''; if(f==='arial') return 'Arial'; if(f==='georgia') return 'Georgia'; if(f==='playfair') return 'Playfair Display'; if(f==='courier') return 'Courier New'; return p.serif?'Georgia':'Calibri'; }
+function tbxBox(p){ if(!p.tbx) return ''; return 'box-sizing:border-box;padding:'+(p.pad||0)+'px;border-radius:4px;'+(p.bg?'background:'+p.bg+';':'')+(p.bd?'border:'+(p.bw||1.5)+'px solid '+p.bd+';':''); }
+function tbxList(){ return (RP.cfg&&RP.cfg.tbx)||[]; }
+function tbxItem(id){ return tbxList().filter(function(t){ return t.id===id; })[0]||null; }
+function tbxSelId(){ return RP.sel&&/^tb:/.test(RP.sel)?RP.sel.slice(3):null; }
+function tbxLines(s,w,fs,b,lh){ var n=0; String(s==null?'':s).split('\n').forEach(function(l){ n+=l.trim()?fit(l,w,1e4,fs,b,lh).n:1; }); return Math.max(1,n); }
+function tbxAddAll(out){
+  var L=tbxList(); RP.tbxRH={}; if(!L.length) return;
+  out.forEach(function(o){ L.forEach(function(t){ if(t.pk!=='*'&&t.pk!==o.pk) return;
+    var k='tb:'+t.id, pad=t.pad==null?8:t.pad, bw=t.bd?1.5:0, fs=Math.max(6,Math.min(128,t.fs||16)), lh=1.3, b=!!t.b;
+    var w=Math.max(40,Math.min(PW,Math.round(t.w*PW))), x=Math.max(0,Math.min(PW-w,Math.round(t.x*PW))), y=Math.max(0,Math.min(PH-20,Math.round(t.y*PH)));
+    var wf={arial:1.08,georgia:1.15,playfair:1.15,courier:1.4}[t.ff||'']||1; /* the line count is measured in Calibri: wider fonts take more room */
+    var need=Math.ceil(tbxLines(ov(k,t.s),(w-2*pad-2*bw)/wf,fs,b,lh)*fs*lh+2*pad+2*bw+2), h=Math.max(Math.round(t.h*PH),need);
+    RP.tbxRH[t.id]=h;
+    o.sc.push(bT(x,y,w,h,t.s,{fs:fs,c:t.c||'#14304f',b:b?1:0,it:t.it?1:0,al:t.al||'l',lh:lh,k:k,bg:t.bg||'',bd:t.bd||'',bw:bw,pad:pad,ff:t.ff||'',tbx:1}));
+  }); });
+}
+function tbxFold(){
+  var L=tbxList(); if(!L.length||!RP.ov) return; setSize(); var l=RP.ov.l||{}, v=RP.ov.v||{}, r4=function(n){ return Math.round(n*10000)/10000; }, RH=RP.tbxRH||{};
+  L.forEach(function(t){ var k='tb:'+t.id, a=l[k];
+    if(a){ if(a.dx) t.x=r4(Math.max(0,Math.min(.98,t.x+a.dx/PW))); if(a.dy) t.y=r4(Math.max(0,Math.min(.98,t.y+a.dy/PH)));
+      if(a.dw) t.w=r4(Math.max(40/PW,Math.min(1,t.w+a.dw/PW))); if(a.dh) t.h=r4(Math.max(20/PH,Math.min(1,((RH[t.id]||t.h*PH)+a.dh)/PH)));
+      if(a.fs) t.fs=Math.round(a.fs*100)/100; delete l[k]; }
+    if(v[k]!=null){ t.s=String(v[k]); delete v[k]; } });
+}
+function tbxEl(id){ var all=[].slice.call(document.querySelectorAll('#rptBody [data-tk="tb:'+id+'"]')); if(!all.length) return null; if(all.length===1) return all[0];
+  var m=all.filter(function(e){ var rs=e.closest('.rp-rs'); return rs&&rs.getAttribute('data-pk')===RP.tbxPk; })[0]; if(m) return m;
+  var vh=window.innerHeight; return all.filter(function(e){ var r=e.getBoundingClientRect(); return r.bottom>0&&r.top<vh; })[0]||all[0]; }
+function tbxCurPk(){ var best=null, ba=-1, vh=window.innerHeight; [].forEach.call(document.querySelectorAll('#rptBody .rp-rs[data-pk]'),function(e){ var r=e.getBoundingClientRect(), a=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,56)); if(a>ba){ ba=a; best=e.getAttribute('data-pk'); } }); return best||'cover'; }
+function tbxAdd(){
+  if(!tplB()) return toast('Text boxes work in Template B (Delivery Department report) and the ExCom report. Choose Template B in Setup first.',true);
+  if(RP.mode!=='view') setMode('view');
+  setSize(); var pk=tbxCurPk(); RP.cfg.tbx=RP.cfg.tbx||[]; var n=RP.cfg.tbx.filter(function(t){ return t.pk===pk; }).length;
+  var t={id:uid(),pk:pk,x:Math.min(.6,.32+.03*n),y:Math.min(.75,.4+.04*n),w:.34,h:.08,s:'Type your text here',fs:16,b:0,it:0,al:'l',c:'#14304f',bg:'#fffdf6',bd:'#c8963e',ff:''};
+  RP.cfg.tbx.push(t); RP.ed=true; RP.sel='tb:'+t.id; RP.tbxOff=false; RP.tbxPk=pk; dirty(); drawViewB();
+  setTimeout(function(){ var el=tbxEl(t.id); if(!el) return; var sp=el.querySelector('.rp-ed'); if(sp){ try{ sp.focus(); var rg=document.createRange(); rg.selectNodeContents(sp); var se=window.getSelection(); se.removeAllRanges(); se.addRange(rg); }catch(e){} } RP.sel='tb:'+t.id; tbUpdate(); },60);
+  toast('Text box added. Type your text, drag ✥ to move it and the gold handles to resize it. Press Save changes to keep it.');
+}
+function tbxDel(id){ try{ tbxFold(); hCommit(); }catch(x){} RP.cfg.tbx=tbxList().filter(function(t){ return t.id!==id; }); var k='tb:'+id; if(RP.ov.l) delete RP.ov.l[k]; if(RP.ov.v) delete RP.ov.v[k]; RP.sel=null; dirty(); drawViewB(); toast('Text box deleted. Undo brings it back.'); }
+function tbxOpt(v,lab,cur){ return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(lab)+'</option>'; }
+function tbxBar(){
+  var bar=document.getElementById('rpTbxBar'), id=tbxSelId(), t=id&&tbxItem(id), el=(t&&!RP.tbxOff&&RP.ed&&tplB()&&RP.mode==='view')?tbxEl(id):null;
+  if(!el){ if(bar) bar.hidden=true; return; }
+  if(!bar){ bar=document.createElement('div'); bar.id='rpTbxBar'; bar.className='rp-tbx'; document.body.appendChild(bar);
+    bar.addEventListener('mousedown',function(e){ if(!/^(INPUT|SELECT|OPTION|LABEL)$/.test(e.target.tagName)) e.preventDefault(); });
+    bar.addEventListener('click',tbxClick); bar.addEventListener('change',tbxChange); }
+  var mm=25.4/96, pt=Math.round((t.fs||16)*75)/100, rh=(RP.tbxRH&&RP.tbxRH[t.id])||t.h*PH, al=t.al||'l';
+  bar.innerHTML='<select data-tx="ff" title="Font">'+TBX_FONTS.map(function(f){ return tbxOpt(f[0],f[1],t.ff||''); }).join('')+'</select>'+
+    '<button type="button" data-tx="fs-" title="Smaller text">A−</button><input type="number" data-tx="fs" min="6" max="96" step="0.5" value="'+pt+'" title="Font size (pt)"><button type="button" data-tx="fs+" title="Larger text">A+</button>'+
+    '<button type="button" data-tx="b" class="'+(t.b?'on':'')+'" title="Bold"><b>B</b></button><button type="button" data-tx="it" class="'+(t.it?'on':'')+'" title="Italic"><i>I</i></button>'+
+    '<button type="button" data-tx="al" title="Alignment: left, centre, right">'+(al==='c'?'≡ Centre':al==='r'?'≡ Right':'≡ Left')+'</button>'+
+    '<label title="Text colour">Text<input type="color" data-tx="c" value="'+esc(t.c||'#14304f')+'"></label>'+
+    '<label title="Fill colour'+(t.bg?'':' (no fill now)')+'">Fill<input type="color" data-tx="bg" value="'+esc(t.bg||'#ffffff')+'"></label>'+
+    '<label title="Border colour'+(t.bd?'':' (no border now)')+'">Border<input type="color" data-tx="bd" value="'+esc(t.bd||'#c8963e')+'"></label>'+
+    '<button type="button" data-tx="more" class="'+(RP.tbxMore?'on':'')+'" title="More: exact size, show on every page, no fill, no border, duplicate">⋯</button>'+
+    '<button type="button" data-tx="del" class="rp-tbxd" title="Delete this text box">🗑 Delete</button>'+
+    (RP.tbxMore?'<div class="rp-tbxm"><span>Width</span><input type="number" data-tx="wmm" min="10" max="400" step="1" value="'+Math.round(t.w*PW*mm)+'"><span>mm</span><span>Height</span><input type="number" data-tx="hmm" min="5" max="300" step="1" value="'+Math.round(rh*mm)+'" title="The box grows by itself if the text needs more room"><span>mm</span>'+
+      '<select data-tx="pk" title="Where this box shows">'+tbxOpt('pg','This page only',t.pk==='*'?'*':'pg')+tbxOpt('*','Every page',t.pk==='*'?'*':'pg')+'</select>'+
+      '<button type="button" data-tx="nofill"'+(t.bg?'':' class="on"')+'>No fill</button><button type="button" data-tx="nobd"'+(t.bd?'':' class="on"')+'>No border</button><button type="button" data-tx="dup">Duplicate</button></div>':'');
+  bar.hidden=false; tbxPos();
+}
+function tbxPos(){ var bar=document.getElementById('rpTbxBar'); if(!bar||bar.hidden) return; var id=tbxSelId(), el=id&&tbxEl(id); if(!el){ bar.hidden=true; return; }
+  var dock=window.innerWidth<760; bar.classList.toggle('dock',dock); if(dock){ bar.style.left=''; bar.style.top=''; return; }
+  var r=el.getBoundingClientRect(), bw=bar.offsetWidth, bh=bar.offsetHeight, top=r.top-bh-10; if(top<60) top=r.bottom+10; if(top+bh>window.innerHeight-6) top=Math.max(60,window.innerHeight-bh-6);
+  bar.style.left=Math.max(8,Math.min(window.innerWidth-bw-8,r.left))+'px'; bar.style.top=top+'px'; }
+function tbxCommit(){ dirty(); drawViewB(); }
+function tbxClick(e){ var b=e.target.closest&&e.target.closest('button[data-tx]'); if(!b) return; var a=b.getAttribute('data-tx'), id=tbxSelId(), t=id&&tbxItem(id); if(!t) return; try{ tbxFold(); hCommit(); }catch(x){}
+  if(a==='more'){ RP.tbxMore=!RP.tbxMore; return tbxBar(); }
+  if(a==='del') return tbxDel(id);
+  if(a==='fs-'||a==='fs+') t.fs=Math.max(8,Math.min(128,Math.round(((t.fs||16)+(a==='fs+'?1:-1)*(4/3))*100)/100));
+  else if(a==='b') t.b=t.b?0:1; else if(a==='it') t.it=t.it?0:1;
+  else if(a==='al') t.al=(t.al||'l')==='l'?'c':(t.al==='c'?'r':'l');
+  else if(a==='nofill') t.bg=t.bg?'':'#fffdf6'; else if(a==='nobd') t.bd=t.bd?'':'#c8963e';
+  else if(a==='dup'){ var n=JSON.parse(JSON.stringify(t)); n.id=uid(); n.x=Math.min(.9,t.x+.02); n.y=Math.min(.9,t.y+.04); RP.cfg.tbx.push(n); RP.sel='tb:'+n.id; }
+  tbxCommit(); }
+function tbxChange(e){ var f=e.target, a=f.getAttribute&&f.getAttribute('data-tx'); if(!a) return; var id=tbxSelId(), t=id&&tbxItem(id); if(!t) return; try{ tbxFold(); hCommit(); }catch(x){} var v=f.value, n=parseFloat(v), mm=25.4/96; setSize();
+  if(a==='ff') t.ff=v;
+  else if(a==='fs'){ if(!(n>0)) return tbxBar(); t.fs=Math.round(Math.max(6,Math.min(96,n))/0.75*100)/100; }
+  else if(a==='c'||a==='bg'||a==='bd') t[a]=v;
+  else if(a==='wmm'){ if(!(n>0)) return tbxBar(); t.w=Math.round(Math.max(40/PW,Math.min(1,n/mm/PW))*10000)/10000; }
+  else if(a==='hmm'){ if(!(n>0)) return tbxBar(); t.h=Math.round(Math.max(20/PH,Math.min(1,n/mm/PH))*10000)/10000; }
+  else if(a==='pk'){ if(v==='*'){ if(t.pk!=='*') t.pg0=t.pk; t.pk='*'; } else { t.pk=t.pg0||RP.tbxPk||tbxCurPk(); } }
+  else return;
+  tbxCommit(); }
+document.addEventListener('pointerdown',function(e){ var t=e.target; if(!t||!t.closest||t.closest('#rpTbxBar')) return; var bx=t.closest('[data-tk^="tb:"]');
+  if(bx){ RP.tbxOff=false; var rs=bx.closest('.rp-rs'); RP.tbxPk=rs?rs.getAttribute('data-pk'):null; RP.sel=bx.getAttribute('data-tk'); setTimeout(function(){ try{ tbUpdate(); }catch(x){} },0); return; }
+  if(t.closest('#rptBody')){ RP.tbxOff=true; var b=document.getElementById('rpTbxBar'); if(b) b.hidden=true; } },true);
+document.addEventListener('scroll',function(){ try{ tbxPos(); }catch(e){} },true);
+window.addEventListener('resize',function(){ try{ tbxPos(); }catch(e){} });
+function drawViewB(){ try{ tbxFold(); }catch(e){} if(!RP._v&&hasDraft()){ RP._v=1; var real=RP.cfg; RP.cfg=visCfg(real); try{ return drawViewB0(); }finally{ RP.cfg=real; RP._v=0; } } return drawViewB0(); }
 function drawViewB0(){
   var body=document.getElementById('rptBody'), cut=RP.cut, P=pool(cut), SC=bScenes(P,cut), w=Math.min(PW,Math.max(320,body.clientWidth-24)), sc=w/PW;
   body.innerHTML=SC.map(function(s){ return '<div class="rp-rs'+(s.emp?' rp-emp':'')+'" data-pk="'+esc(s.pk||'')+'" style="width:'+w+'px;height:'+(PH*sc)+'px"><div class="rp-rsl rp-b" style="width:'+PW+'px;height:'+PH+'px;transform:scale('+sc+');background:'+s.bg+'">'+scHtml(s.sc)+'</div></div>'; }).join('');
@@ -9656,7 +9769,7 @@ function drawViewB0(){
   saveUi();
   var rr=document.getElementById('rptRoot'), tb=document.getElementById('rptTb');
   if(rr&&!tb){ tb=document.createElement('div'); tb.id='rptTb'; tb.className='rp-tb'; tb.hidden=true; tb.innerHTML='<span>Selected text: <b data-tbv="name"></b></span><span>Size <button data-tb="fs-" title="Smaller">A−</button><b data-tbv="fs">–</b><button data-tb="fs+" title="Larger">A+</button></span><span>Box width <button data-tb="w-">−</button><button data-tb="w+">+</button></span><span>Box height <button data-tb="h-">−</button><button data-tb="h+">+</button></span><button data-tb="rs">Reset this text</button><button data-tc="cp">Copy text</button><button data-tc="dt" title="Delete the selected text from the report (Undo delete brings it back)">Delete text</button><button data-tc="rt" hidden>Show deleted texts</button><button data-tc="rg" hidden>Show deleted pages</button><button data-tc="pm" title="Choose what moves when you drag a page: only that page, or all pages of its project">Moving: pages separately</button><span class="rp-tbh">Click a text to select and edit it. Drag its gold grip ✥ to move it, and the gold handles on its edges to resize it.</span>'; var bd=document.getElementById('rptBody'); bd.parentNode.insertBefore(tb,bd); }
-  var apb=document.getElementById('rptPg'); if(apb) apb.hidden=!tplB();
+  var apb=document.getElementById('rptPg'); if(apb) apb.hidden=!tplB(); var tba=document.getElementById('rptTbxAdd'); if(tba) tba.hidden=!tplB();
   paBar();
   tbUpdate();
   var rt=document.getElementById('rptRoot'); if(rt&&!rt._pv){ rt._pv=1; rt.addEventListener('click',pvClick); rt.addEventListener('change',pvChange); rt.addEventListener('pointerdown',pvDown); rt.addEventListener('pointermove',pvMove); rt.addEventListener('pointerup',pvUp); rt.addEventListener('pointercancel',pvUp); }
@@ -9767,7 +9880,7 @@ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.
 /* ----- duplicate a slide: cards, photos (stored as new copies), texts and the moved positions are copied ----- */
 async function slideDup(sid){
   var S=RP.cfg.slides||[], ix=S.findIndex(function(x){ return x.id===sid; }); if(ix<0) return;
-  var n=JSON.parse(JSON.stringify(S[ix])), map={}; n.id=uid(); n.frame=String(n.frame||'').replace(/ \(copy\)$/,'')+' (copy)';
+  var n=JSON.parse(JSON.stringify(S[ix])), map={}; n.id=uid(); n.frame=String(n.frame||'').replace(/ \(copy\)$/,''); /* V482: no "(copy)" on the report */
   try{
     for(var i=0;i<(n.cards||[]).length;i++){ var c=n.cards[i], oid0=c.id, ph=[]; c.id=uid(); map[oid0]=c.id; for(var j=0;j<(c.ph||[]).length;j++) ph.push(await pvClone(c.ph[j])); c.ph=ph; }
     var sph=[]; for(var k=0;k<(n.ph||[]).length;k++) sph.push(await pvClone(n.ph[k])); n.ph=sph;
@@ -9806,7 +9919,7 @@ async function clipPaste(sid){
   var c=RP.clip; if(!c) return toast('Nothing copied yet. Use a Copy tab or button first.',true);
   var s=(RP.cfg.slides||[]).filter(function(x){ return x.id===sid; })[0]; if(!s) return toast('Scroll to the slide where it should go, then paste.',true);
   try{
-    if(c.kind==='card'){ var n=JSON.parse(JSON.stringify(c.card)); n.id=uid(); n.t=String(n.t||'').replace(/ \(copy\)$/,'')+' (copy)'; var ph=[]; for(var i=0;i<(n.ph||[]).length;i++) ph.push(await pvClone(n.ph[i])); n.ph=ph; s.cards=s.cards||[]; s.cards.push(n); }
+    if(c.kind==='card'){ var n=JSON.parse(JSON.stringify(c.card)); n.id=uid(); n.t=String(n.t||'').replace(/ \(copy\)$/,''); /* V482 */ var ph=[]; for(var i=0;i<(n.ph||[]).length;i++) ph.push(await pvClone(n.ph[i])); n.ph=ph; s.cards=s.cards||[]; s.cards.push(n); }
     else if(c.kind==='concern'){ s.xcn=s.xcn||[]; if(s.xcn.indexOf(c.key)>=0) return toast('This concern card is already on this slide.',true); s.xcn.push(c.key); }
     else if(c.kind==='photo'){ s.ph=s.ph||[]; if(s.ph.length>=pvCap(-1)) return toast('This slide already holds the most photos it can ('+pvCap(-1)+'). Raise "Photos per page" in Setup.',true); s.ph.push(await pvClone(c.q)); }
     else if(c.kind==='text'){ s.tx=s.tx||[]; var k=s.tx.length; s.tx.push({id:uid(),s:c.s,fs:Math.max(9,Math.min(40,c.fs||13)),b:c.b?1:0,w:Math.max(120,Math.min(520,c.w||260)),x:Math.min(.7,.3+.03*k),y:Math.min(.8,.4+.03*k)}); }
@@ -9824,7 +9937,8 @@ document.addEventListener('click',function(e){
     mn.innerHTML='<button data-pgk="*">Show all deleted pages</button>'+ks.map(function(k){ return '<button data-pgk="'+esc(k)+'">'+esc((RP.plab&&RP.plab[k])||'Page (removed from the report)')+'</button>'; }).join(''); document.body.appendChild(mn); return; }
   if(a==='cp') clipCopyText();
   else if(a==='rt'){ RP.cfg.thide={}; dirty(); drawViewB(); toast('All deleted texts are shown again.'); }
-  else if(a==='dt'&&RP.sel&&!/^tx:/.test(RP.sel)){ var tk=RP.sel; RP.cfg.thide=RP.cfg.thide||{}; RP.cfg.thide[tk]=1; RP.undo=RP.undo||[]; RP.undo.push({t:'t',key:tk}); RP.sel=null; dirty(); drawViewB(); toast('Text deleted. Use Undo delete or Show deleted texts to bring it back, and Save changes to keep the change.'); }
+  else if(a==='dt'&&RP.sel&&/^tb:/.test(RP.sel)){ tbxDel(RP.sel.slice(3)); }
+  else if(a==='dt'&&RP.sel&&!/^t[xb]:/.test(RP.sel)){ var tk=RP.sel; RP.cfg.thide=RP.cfg.thide||{}; RP.cfg.thide[tk]=1; RP.undo=RP.undo||[]; RP.undo.push({t:'t',key:tk}); RP.sel=null; dirty(); drawViewB(); toast('Text deleted. Use Undo delete or Show deleted texts to bring it back, and Save changes to keep the change.'); }
   else if(a==='dt'&&RP.sel&&/^tx:/.test(RP.sel)){ var id=RP.sel.slice(3); (RP.cfg.slides||[]).forEach(function(sl){ sl.tx=(sl.tx||[]).filter(function(t){ return t.id!==id; }); }); if(RP.ov.l) delete RP.ov.l[RP.sel]; delete RP.ov.v[RP.sel]; RP.sel=null; dirty(); drawViewB(); toast('Pasted text deleted.'); }
 });
 document.addEventListener('pointerdown',function(e){ var t=e.target; if(!t||!t.closest) return; var cardTab=t.closest('.rp-mg,.rp-ch,.rp-dg,.rp-cg,.rp-bg'); if(cardTab){ var bx=cardTab.parentNode, k=bx.getAttribute('data-cmk')||bx.getAttribute('data-cnk'); if(k){ if(/^[pn]:/.test(k)===false&&bx.getAttribute('data-cnk')) k='n:'+k; RP.lastSel={t:'card',k:k,at:Date.now()}; } return; }
@@ -10001,7 +10115,7 @@ async function pptPrim(pp,sl,p){
     var d=p.src?await pptImage(p):null; if(d) sl.addImage({data:d,x:q(p.x),y:q(p.y),w:q(p.w),h:q(p.h)}); else if(p.src&&p.fit==='cover') RP.skipImg=(RP.skipImg||0)+1;
   }else if(p.t==='x'){
     var s=String(p.up?String(p.s).toUpperCase():p.s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,''); if(!s.trim()) return; /* characters that are not allowed in a PowerPoint file are removed */
-    sl.addText(s,{x:q(p.x),y:q(p.y),w:q(p.w),h:q(p.h),fontFace:p.serif?'Georgia':'Calibri',fontSize:Math.round(p.fs*75)/100,color:hx(p.c),bold:p.b,italic:p.it,align:p.al==='c'?'center':p.al==='r'?'right':'left',valign:p.va==='m'?'middle':p.va==='b'?'bottom':'top',margin:0,charSpacing:p.ls?Math.round(p.ls*75)/100:undefined,lineSpacingMultiple:Math.max(.8,Math.round(p.lh/1.2*20)/20),fit:'none',wrap:true,rotate:p.rot||undefined});
+    sl.addText(s,{x:q(p.x),y:q(p.y),w:q(p.w),h:q(p.h),fontFace:tbxPpt(p),fontSize:Math.round(p.fs*75)/100,color:hx(p.c),bold:p.b,italic:p.it,align:p.al==='c'?'center':p.al==='r'?'right':'left',valign:p.va==='m'?'middle':p.va==='b'?'bottom':'top',margin:p.pad?Math.round(p.pad*75)/100:0,fill:p.bg?{color:hx(p.bg)}:undefined,line:p.bd?{color:hx(p.bd),width:Math.round((p.bw||1.5)*75)/100}:undefined,charSpacing:p.ls?Math.round(p.ls*75)/100:undefined,lineSpacingMultiple:Math.max(.8,Math.round(p.lh/1.2*20)/20),fit:'none',wrap:true,rotate:p.rot||undefined});
   }
 }
 async function pptx(){
@@ -10011,7 +10125,7 @@ async function pptx(){
   try{
     if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); RP.ed=false;
     if(!(await loadPptx())) throw new Error('The PowerPoint library could not be loaded. Check the internet connection and try again.');
-    var cut=RP.cut, real0=RP.cfg; RP.cfg=visCfg(real0); var S; RP.noEmp=1; try{ S=bScenes(pool(cut),cut); }finally{ RP.cfg=real0; RP.noEmp=0; } var pp=new window.PptxGenJS(), my=monthYear(cut);
+    try{ tbxFold(); }catch(e){} var cut=RP.cut, real0=RP.cfg; RP.cfg=visCfg(real0); var S; RP.noEmp=1; try{ S=bScenes(pool(cut),cut); }finally{ RP.cfg=real0; RP.noEmp=0; } var pp=new window.PptxGenJS(), my=monthYear(cut);
     pp.defineLayout({name:'KEC_PG',width:PW/96,height:PH/96}); pp.layout='KEC_PG'; pp.title='Monthly Construction Progress Report'; pp.company='KEC Delivery Department'; pp.author='KEC Delivery Department';
     for(var i=0;i<S.length;i++){ var sl=pp.addSlide(); sl.background={color:hx(S[i].bg)}; for(var j=0;j<S[i].sc.length;j++) await pptPrim(pp,sl,S[i].sc[j]); }
     var blob=await pp.write({outputType:'blob'}), a=document.createElement('a'), nm=(tplX()?'KEC_ExCom_Construction_Progress_Report_':'KEC_Monthly_Construction_Progress_Report_')+(my.m.charAt(0)+my.m.slice(1).toLowerCase())+'_'+my.y+'.pptx';
@@ -10026,7 +10140,7 @@ async function pptx(){
 function ensure(){
   var r=document.getElementById('rptRoot'); if(r) return r;
   r=document.createElement('div'); r.id='rptRoot';
-  r.innerHTML='<div class="rp-rbar"><b>Progress report<small id="rptSub"></small></b><button class="rp-rb" data-r="edit" id="rptEdit">Edit text</button><button class="rp-rb" id="rptPg" data-pgx="open" hidden>Arrange pages</button><button class="rp-rb" data-r="rst" id="rptRst" hidden>Reset edits</button><button class="rp-rb" data-r="undo" id="rptUndo" title="Undo the last change (Ctrl+Z)" disabled>↶ Undo</button><button class="rp-rb" data-r="redo" id="rptRedo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button><button class="rp-rb" data-r="mode" id="rptMode">Setup</button><button class="rp-rb" data-r="save" id="rptSave" title="Save the report: layout, cards, text edits and photos">Save changes</button><button class="rp-rb" data-pv="cleanglobal" id="rptClean" title="Remove the burned-in date, time and location stamps from every photo in the report">Remove all stamps</button><button class="rp-rb" data-r="pptx" id="rptPptx" title="Editable PowerPoint slides in the Template B layout, at the chosen page size">Export PPTX</button><button class="rp-rb rp-p" data-r="pdf" id="rptPdf">Download PDF</button><button class="rp-rb" data-r="close">Close</button></div><div class="rp-hint" id="rptHint" hidden>Click any text on a slide to change it, then press Download PDF. Press Save changes to keep your edits for this data date; the dashboard data is never changed. In Template B, hover a photo to drag it, resize it with the gold handles (corner keeps the shape, the side handles change width or height, and Crop / Stretch chooses how the picture fills a changed shape), change it or remove it, or use Add photos. Titles and cards are changed in Setup.</div><div class="rp-rbody" id="rptBody"></div><div class="rp-rsetup" id="rptSetup" hidden></div>';
+  r.innerHTML='<div class="rp-rbar"><b>Progress report<small id="rptSub"></small></b><button class="rp-rb rp-tbxa" data-r="tbxadd" id="rptTbxAdd" title="Add a text box to the page you are looking at" hidden>＋ Text box</button><button class="rp-rb" data-r="edit" id="rptEdit">Edit text</button><button class="rp-rb" id="rptPg" data-pgx="open" hidden>Arrange pages</button><button class="rp-rb" data-r="rst" id="rptRst" hidden>Reset edits</button><button class="rp-rb" data-r="undo" id="rptUndo" title="Undo the last change (Ctrl+Z)" disabled>↶ Undo</button><button class="rp-rb" data-r="redo" id="rptRedo" title="Redo (Ctrl+Y)" disabled>↷ Redo</button><button class="rp-rb" data-r="mode" id="rptMode">Setup</button><button class="rp-rb" data-r="save" id="rptSave" title="Save the report: layout, cards, text edits and photos">Save changes</button><button class="rp-rb" data-pv="cleanglobal" id="rptClean" title="Remove the burned-in date, time and location stamps from every photo in the report">Remove all stamps</button><button class="rp-rb" data-r="pptx" id="rptPptx" title="Editable PowerPoint slides in the Template B layout, at the chosen page size">Export PPTX</button><button class="rp-rb rp-p" data-r="pdf" id="rptPdf">Download PDF</button><button class="rp-rb" data-r="close">Close</button></div><div class="rp-hint" id="rptHint" hidden>Click any text on a slide to change it, then press Download PDF. Press Save changes to keep your edits for this data date; the dashboard data is never changed. In Template B, hover a photo to drag it, resize it with the gold handles (corner keeps the shape, the side handles change width or height, and Crop / Stretch chooses how the picture fills a changed shape), change it or remove it, or use Add photos. Titles and cards are changed in Setup.</div><div class="rp-rbody" id="rptBody"></div><div class="rp-rsetup" id="rptSetup" hidden></div>';
   document.body.appendChild(r);
   r.addEventListener('click',onClick); r.addEventListener('input',onInput); r.addEventListener('change',onChange);
   window.addEventListener('resize',function(){ if(r.classList.contains('on')&&RP.mode==='view') drawView(); });
@@ -10039,7 +10153,7 @@ function ensure(){
   return r;
 }
 function drawView(){
-  var body=document.getElementById('rptBody'); if(!RP.cfg) return; if(!RP._v&&hasDraft()){ RP._v=1; var real=RP.cfg; RP.cfg=visCfg(real); try{ return drawView(); }finally{ RP.cfg=real; RP._v=0; } } if(tplB()) return drawViewB();
+  var body=document.getElementById('rptBody'); if(!RP.cfg) return; var tba0=document.getElementById('rptTbxAdd'); if(tba0) tba0.hidden=!tplB(); if(!RP._v&&hasDraft()){ RP._v=1; var real=RP.cfg; RP.cfg=visCfg(real); try{ return drawView(); }finally{ RP.cfg=real; RP._v=0; } } if(tplB()) return drawViewB();
   var cut=RP.cut, P=pool(cut), sl=RP.cfg.slides||[], w=Math.min(1122,Math.max(320,body.clientWidth-24)), sc=w/1122;
   var wrap=function(h,extra){ return '<div class="rp-rs" style="width:'+w+'px;height:'+(793*sc)+'px"><div class="rp-rsl'+(extra||'')+'" style="transform:scale('+sc+')">'+h+'</div></div>'; };
   var pg=buildPages(P,cut), NN=pg.length; body.innerHTML=wrap(cover())+pg.map(function(f,i){ var r=f(i,NN); return wrap(r.h,r.nt?' rp-nt':''); }).join('');
@@ -10134,7 +10248,7 @@ function pdf(){
 }
 async function save(){
   var b=document.getElementById('rptSave'), ok=false; b.disabled=true; b.textContent='Saving…';
-  try{ edKeep(); await accCall('PUT','/report',{cfg:xcOut()},30000); phcSync(); RP.dirty=false; ok=true; try{ hCommit(); RP.hsv=RP.hi; }catch(e){} RP.msg='Saved. The report layout, text edits and photos stay in the dashboard for the next time.'; }
+  try{ try{ tbxFold(); }catch(e){} edKeep(); await accCall('PUT','/report',{cfg:xcOut()},30000); phcSync(); RP.dirty=false; ok=true; try{ hCommit(); RP.hsv=RP.hi; }catch(e){} RP.msg='Saved. The report layout, text edits and photos stay in the dashboard for the next time.'; }
   catch(e){ RP.msg=(e&&e.message)||'Could not save.'; }
   b.disabled=false; b.textContent=RP.mode==='view'?'Save changes':'Save settings';
   if(RP.mode==='setup') drawSetup(); else{ try{ toast(RP.msg,!ok); }catch(x){} if(tplB()) drawViewB(); else drawView(); saveUi(); }
@@ -10145,7 +10259,7 @@ function thumbs(list,s,c){
   return (list||[]).map(function(p,i){ return '<div class="rp-th">'+(RP.ph[p.id]?'<img alt="" src="'+RP.ph[p.id]+'">':'')+'<button data-r="prem" data-s="'+s+'" data-c="'+c+'" data-i="'+i+'" title="Remove">✕</button></div>'; }).join('')+
     ((list||[]).length<pvCap(+c)?'<label class="rp-sb" style="margin:0">+ Add photos<input type="file" accept="image/*" multiple hidden data-r="file" data-s="'+s+'" data-c="'+c+'"></label>':'<small style="color:#5b6784">'+pvCap(+c)+' photos (maximum)</small>');
 }
-function frSyncAll(){ var n=0; ((RP.cfg&&RP.cfg.slides)||[]).forEach(function(s){ if(!frAuto(s)) return; var nm=frName(s); if(nm&&s.frame!==nm){ s.frame=nm; s.fa=true; n++; } }); return n; }
+function frSyncAll(){ var n=0; ((RP.cfg&&RP.cfg.slides)||[]).forEach(function(s){ var f0=String(s.frame||''); if(/ \(copy\)$/.test(f0)){ s.frame=f0.replace(/( \(copy\))+$/,''); n++; } (s.cards||[]).forEach(function(c){ var t0=String(c.t||''); if(/ \(copy\)$/.test(t0)){ c.t=t0.replace(/( \(copy\))+$/,''); n++; } }); /* V482 */ if(!frAuto(s)) return; var nm=frName(s); if(nm&&s.frame!==nm){ s.frame=nm; s.fa=true; n++; } }); return n; }
 function drawSetup(){
   if(frSyncAll()&&RP.loaded) dirty(); /* V479: labels that follow the project are brought up to date */
   var el=document.getElementById('rptSetup'), c0=RP.cfg, projs=Array.from(model.projects.keys()).sort();
@@ -10277,6 +10391,7 @@ function onClick(e){
   if(a==='pdf') return pdf();
   if(a==='phcclr'){ phcClear().then(function(){ toast('Photo cache cleared. Photos will be downloaded again next time.'); }); return; }
   if(a==='pptx') return pptx();
+  if(a==='tbxadd') return tbxAdd();
   if(a==='edit'){ RP.ed=!RP.ed; return drawView(); }
   if(a==='rst'){ RP.ov={cut:RP.cut,v:{}}; dirty(); return drawView(); }
   if(a==='save') return save();
