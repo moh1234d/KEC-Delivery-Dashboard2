@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V486</title>
+<title>TEST · KEC Project Controls Dashboard · V487</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -77,6 +77,18 @@ nav a i{font-style:normal;font-size:10px;opacity:.55;width:16px}
 body.acc-lim #dsBtn{display:none!important} body.acc-lim #hcBtn{display:none!important} body.acc-lim #ofBtn{display:none!important}
 .hchead{font-size:13px;margin:8px 0 2px}.hcrep{font-size:13px;margin:0 0 10px}.hcf{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.hcf.error{border-left:4px solid #b42318}.hcf.warn{border-left:4px solid #b7791f}.hcf.info{border-left:4px solid #8a97ab}
 .hcft{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px;cursor:pointer;font-size:13px;font-weight:600}.hcfd{padding:0 12px 10px;font-size:12.5px;display:grid;gap:6px}.hcpre{white-space:pre-line;color:var(--ink)}.mfd{color:#6b3fa0!important}
+/* V487: progress photos tracker */
+.ptk{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.ptkpi{flex:1 1 150px;background:var(--card,#fff);border:1px solid var(--line,#e6e2d9);border-radius:12px;padding:12px 14px;font-size:13px}
+.ptkpi span{display:block;font-size:11px;letter-spacing:.6px;opacity:.7}.ptkpi b{display:block;font-size:26px;font-family:Georgia,serif;margin:2px 0}.ptkpi b.g,.ptt td.r b,.ptkpi .g{color:#1f7a45}.ptkpi b.r{color:#b3372a}.ptkpi b.a{color:#a35b00}.ptt td.r b{color:#b3372a}
+.ptc .pth{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.ptc .pth h3{margin:0;font-family:Georgia,serif;font-weight:400}.ptc .pth h3 small{display:block;font-family:inherit;font-size:12px;opacity:.7}
+.ptb{display:flex;flex-wrap:wrap;gap:6px}.ptw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ptt{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}.ptt th{font-size:11px;letter-spacing:.6px;text-transform:uppercase;opacity:.75;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line,#e6e2d9);vertical-align:bottom}
+.ptt td{padding:8px 6px;border-bottom:1px solid var(--line,#f0ede6);vertical-align:middle}.ptt tr.ptex{opacity:.6}.ptt .ptcur{background:rgba(20,48,106,.05)}
+.ptn{display:inline-block;min-width:44px;text-align:center;border-radius:6px;padding:5px 4px;font-weight:700;font-size:12px;border:0;font-family:inherit}button.ptn{cursor:pointer}
+.ptn.p2{background:#c9e8d4;color:#145c34}.ptn.p1{background:#e1f2e7;color:#1f7a45}.ptn.pf{background:#fff4d6;color:#a35b00}.ptn.p0{background:#fbe4e0;color:#b3372a}.ptn.pd{background:#fff4d6;color:#a35b00;outline:2px solid #14306a}.ptn.px{background:#eceff3;color:#5b6470}
+.ptp{display:inline-block;border-radius:10px;padding:3px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}.ptp.g{background:#e1f2e7;color:#1f7a45}.ptp.a{background:#fff4d6;color:#a35b00}.ptp.r{background:#fbe4e0;color:#b3372a}.ptp.x{background:#eceff3;color:#5b6470}
+#ptModal{position:fixed;inset:0;z-index:2147483500;background:rgba(5,10,20,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.ptmb{width:min(1100px,96vw);background:var(--card,#fff);color:var(--ink,#142c3b);border-radius:12px;padding:16px;position:relative}.ptmb h3{margin:0 30px 4px 0;font-family:Georgia,serif;font-weight:400}
 .rvjs{background:#f6f2e7;border-left:3px solid #c8963e;padding:4px 8px;font-style:italic;color:#3b3020;max-width:420px;white-space:pre-wrap}
 /* V484: floating text-box toolbar (docks at the bottom of the screen on a phone) */
 .rp-tbx{position:fixed;z-index:100000;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:calc(100vw - 16px);background:#0d2148;color:#fff;border-radius:9px;padding:5px;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 13px/1.2 system-ui,'Segoe UI',Arial,sans-serif}
@@ -1656,7 +1668,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V486</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V487</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1897,7 +1909,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V486';
+var APP_VER='V487';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3827,10 +3839,10 @@ function ulReview(){
 }
 function ulPage(){
   if(!UL.loaded) ulLoad();
-  var adm=ulAdmin(), tabs=(adm?[['review','Review inbox'],['week','Weekly tracker'],['hist','Weekly history']]:[]).concat([['log','Update log'],['cov','Coverage']]);
+  var adm=ulAdmin(), tabs=(adm?[['review','Review inbox'],['week','Weekly tracker'],['hist','Weekly history'],['ph','Progress photos']]:[]).concat([['log','Update log'],['cov','Coverage']]);
   if(!UL.tab||!tabs.some(function(t){ return t[0]===UL.tab; })) UL.tab=tabs[0][0];
   var pend=adm&&SU.admin?(SU.admin.subs||[]).filter(function(s){ return s.status==='pending'; }).length:0;
-  var body=UL.tab==='week'?wtWeekTab():UL.tab==='hist'?wtHistTab():!UL.loaded?'<div class="ulsub">Loading…</div>':UL.tab==='review'?ulReview():UL.tab==='log'?ulLog():ulCoverage();
+  var body=UL.tab==='week'?wtWeekTab():UL.tab==='hist'?wtHistTab():UL.tab==='ph'?ptTab():!UL.loaded?'<div class="ulsub">Loading…</div>':UL.tab==='review'?ulReview():UL.tab==='log'?ulLog():ulCoverage();
   return '<h2 class="pgtitle sm">Updates</h2><p class="pgsub">What changed, who changed it, and what is waiting for review · cut-off '+d2(state.cutoff)+'</p>'+
     '<div class="ultabs">'+tabs.map(function(t){ return '<button type="button" class="ultab'+(UL.tab===t[0]?' on':'')+'" data-ultab="'+t[0]+'">'+t[1]+(t[0]==='review'&&pend?' <span class="dcn">'+pend+'</span>':'')+'</button>'; }).join('')+'<span class="sp"></span>'+(adm&&ACC.need?suToSel('suToUl')+' ':'')+(adm&&ACC.need?'<label class="pnbset">Check for approvals <select id="pnbSel">'+[['1','every minute'],['2','every 2 min'],['5','every 5 min'],['10','every 10 min'],['0','off']].map(function(o){ return '<option value="'+o[0]+'"'+(String(pnbMin())===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label>':'')+'<button type="button" class="btn" data-ulrefresh="1">Refresh</button></div>'+
     (UL.err?'<div class="sepnote"><span class="ni">i</span><div>'+esc(UL.err)+'</div></div>':'')+dbCard()+body;
@@ -3850,6 +3862,90 @@ function wtLoad(){ if(WT.busy) return; WT.busy=true;
     .then(function(){ WT.busy=false; WT.loaded=true; if(state.page==='updates'&&(UL.tab==='week'||UL.tab==='hist'||UL.tab==='review')){ RV.cache={}; render(); } });
   if(!SU.admin&&typeof suAdminLoad==='function'){ try{ suAdminLoad(); }catch(e){} } }
 function wtPost(b,ok){ return accCall('POST','/ulog',b,30000).then(function(j){ if(j&&j.cfg&&WT.st) WT.st.cfg=j.cfg; if(ok) WT.msg={t:ok}; }).catch(function(e){ WT.msg={er:true,t:(e&&e.message)||'Could not save'}; }).then(function(){ if(state.page==='updates') render(); }); }
+
+/* ===== V487: Progress photos tracker (Updates ▸ Progress photos, administrators). Which project uploaded its weekly progress photos and which did not.
+   A week ends on the data date of the Weekly tracker; a photo counts in the week its photo date falls in. Settings (minimum photos a week, projects that
+   do not need photos) are shared by all administrators and kept with the Weekly tracker settings on the relay (V94). ===== */
+var PT={list:null,busy:false,err:'',on:true,set:false,msg:null};
+function ptCfg(){ var c=wtCfg().ph||{}; return {min:Math.max(1,+c.min||1),skip:c.skip||{},by:c.by||'',at:c.at||0}; }
+function ptLoad(force){ if(PT.busy||(PT.list&&!force)) return; PT.busy=true;
+  accCall('GET','/photos',null,60000).then(function(j){ PT.list=(j&&j.photos)||[]; PT.on=!(j&&j.on===false); PT.err=''; PH.list['pt:all']={items:PT.list}; })
+    .catch(function(e){ PT.err=(e&&e.message)||'The photos could not be loaded'; if(!PT.list) PT.list=[]; })
+    .then(function(){ PT.busy=false; if(state.page==='updates'&&UL.tab==='ph') render(); }); }
+function ptKeyOf(iso){ var c=wtCfg(), d=new Date(String(iso).slice(0,10)+'T00:00:00'); if(isNaN(d)) return ''; d.setDate(d.getDate()+((c.dataDow-d.getDay()+7)%7)); return wtIso(d); }
+function ptKeys(){ var ks=wtKeys(6), d=new Date(ks[ks.length-1]+'T00:00:00'); d.setDate(d.getDate()+7); return {done:ks,open:wtIso(d)}; }
+function ptCount(){ var M={}; (PT.list||[]).forEach(function(x){ if(!x||!x.c||!x.d) return; var k=ptKeyOf(x.d), c=String(x.c).toLowerCase(); if(!k) return; var o=M[c]||(M[c]={w:{},last:'',lastBy:'',n:0}); o.w[k]=(o.w[k]||0)+1; o.n++; if(x.d>o.last){ o.last=x.d; o.lastBy=String(x.by||'').replace(/^Link:\s*/,''); } }); return M; }
+function ptStat(code){ var K=ptKeys(), C=ptCfg(), M=PT._m||{}, o=M[String(code).toLowerCase()]||{w:{},last:'',lastBy:''}, n=o.w[K.open]||0, wk=wtWeek(K.open), now=Date.now();
+  var miss=K.done.slice(-5).filter(function(k){ return (o.w[k]||0)<C.min; }).length;
+  var k=C.skip[code]?'exc':n>=C.min?'ok':n>0?'few':now>wk.dueMs?'miss':'due';
+  return {o:o,n:n,k:k,miss:miss,wk:wk}; }
+function ptMail(codes,key){ var to=[], cc=[], names=[], seen={};
+  codes.forEach(function(code){ var k=wtContacts(code); k.to.forEach(function(x){ var e=x.email.toLowerCase(); if(!seen[e]){ seen[e]=1; to.push(x.email); if(x.name) names.push(x.name.split(/\s+/)[0]); } }); k.cc.forEach(function(x){ var e=x.email.toLowerCase(); if(!seen[e]){ seen[e]=1; cc.push(x.email); } }); });
+  var wk=wtWeek(key), C=ptCfg(), from=new Date(key+'T00:00:00'); from.setDate(from.getDate()-6);
+  var subj='Reminder: weekly progress photos'+(codes.length===1?' – '+pname(codes[0])+' ('+codes[0]+')':'')+' – week ending '+wtDay(key);
+  var lines=['Dear '+(names.length&&names.length<=3?names.join(', '):'Team')+',','',
+    'The progress photos for the week '+wtDay(wtIso(from))+' to '+wtDay(key)+' have not been uploaded yet'+(codes.length>1?' for:':' for '+pname(codes[0])+' ('+codes[0]+').')];
+  if(codes.length>1) codes.forEach(function(c){ lines.push('  • '+pname(c)+' ('+c+')'); });
+  lines.push('','Please upload at least '+C.min+' photo'+(C.min>1?'s':'')+' for each project with "Add photos" in the dashboard (choose the package / plot and the photo date) by '+wtFmt(wk.dueMs,true)+'.','','Regards,',wtMe());
+  return {to:to,href:'mailto:'+to.join(',')+'?'+(cc.length?'cc='+encodeURIComponent(cc.join(','))+'&':'')+'subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\r\n'))}; }
+function ptTab(){ var hd=wtHead(); if(hd) return hd;
+  if(!phOn()) return '<div class="sepnote"><span class="ni">i</span><div>Progress photos need the relay with Google Drive (sign in as an administrator).</div></div>';
+  if(!PT.list){ ptLoad(); return '<div class="ulsub">Loading the progress photos…</div>'; }
+  PT._m=ptCount(); var K=ptKeys(), C=ptCfg(), codes=wtCodes().req, req=codes.filter(function(c){ return !C.skip[c]; }), S={}; codes.forEach(function(c){ S[c]=ptStat(c); });
+  var openWk=wtWeek(K.open), lastK=K.done[K.done.length-1], from=function(k){ var d=new Date(k+'T00:00:00'); d.setDate(d.getDate()-6); return wtIso(d); };
+  var upNow=req.filter(function(c){ return S[c].k==='ok'; }).length, upLast=req.filter(function(c){ return ((S[c].o.w[lastK])||0)>=C.min; }).length;
+  var phNow=req.reduce(function(a,c){ return a+S[c].n; },0), fromNow=req.filter(function(c){ return S[c].n>0; }).length, bad=req.filter(function(c){ return S[c].miss>=2; }).length;
+  var missing=req.filter(function(c){ return S[c].k!=='ok'; }), rem=(wtCfg().phrem||{})[K.open]||{};
+  var cls=function(n){ return n>=Math.max(10,C.min)?'p2':n>=C.min?'p1':n>0?'pf':'p0'; };
+  var h=PT.msg?'<div class="dsnote wtmsg'+(PT.msg.er?' er':'')+'">'+esc(PT.msg.t)+'</div>':'';
+  if(PT.err) h+='<div class="sepnote"><span class="ni">i</span><div>'+esc(PT.err)+'</div></div>';
+  h+='<div class="ptk"><div class="ptkpi"><span>THIS WEEK ('+esc(d2(from(K.open)))+' – '+esc(d2(K.open))+')</span><b class="'+(upNow>=req.length?'g':'a')+'">'+upNow+' of '+req.length+'</b>projects uploaded · due '+esc(wtFmt(openWk.dueMs,true))+'</div>'+
+    '<div class="ptkpi"><span>LAST WEEK ('+esc(d2(from(lastK)))+' – '+esc(d2(lastK))+')</span><b class="'+(upLast>=req.length?'g':'r')+'">'+upLast+' of '+req.length+'</b>projects uploaded</div>'+
+    '<div class="ptkpi"><span>PHOTOS THIS WEEK</span><b>'+phNow+'</b>from '+fromNow+' project'+(fromNow===1?'':'s')+'</div>'+
+    '<div class="ptkpi"><span>MISSED 2+ OF LAST 5 WEEKS</span><b class="'+(bad?'r':'g')+'">'+bad+'</b>project'+(bad===1?'':'s')+'</div></div>';
+  var all=missing.filter(function(c){ return wtContacts(c).to.length; });
+  h+='<div class="card plain ptc"><div class="pth"><h3>Photos uploaded per project, by week <small>weeks end on the data date ('+esc(WT_DOW[wtCfg().dataDow])+') · minimum '+C.min+' a week</small></h3><div class="ptb">'+
+    (all.length?'<a class="wtbtn pri" href="'+esc(ptMail(all,K.open).href)+'" data-ptremall="'+esc(all.join('|'))+'">✉ Remind all missing ('+all.length+')</a>':'')+
+    '<button type="button" class="wtbtn" data-ptx="1">Export to Excel</button><button type="button" class="wtbtn" data-ptset="1">⚙ Settings</button><button type="button" class="wtbtn" data-ptref="1" title="Load the photos again">⟳</button></div></div>';
+  if(PT.set) h+=ptSettings(codes);
+  h+='<div class="ptw"><table class="ptt"><thead><tr><th>Project</th>'+K.done.map(function(k){ return '<th>'+esc(d2(k))+'</th>'; }).join('')+'<th class="ptcur">'+esc(d2(K.open))+'<br><small>this week</small></th><th>This week</th><th>Last upload</th><th>Missed<br><small>last 5 wks</small></th><th></th></tr></thead><tbody>';
+  codes.forEach(function(c){ var s=S[c], o=s.o, ex=s.k==='exc';
+    var cell=function(k,cur){ var n=o.w[k]||0; if(ex) return '<td'+(cur?' class="ptcur"':'')+'><span class="ptn px">'+(n||'—')+'</span></td>'; if(cur&&!n) return '<td class="ptcur"><span class="ptn pd">'+(s.k==='miss'?'0':'due')+'</span></td>';
+      return '<td'+(cur?' class="ptcur"':'')+'>'+(n?'<button type="button" class="ptn '+cls(n)+'" data-ptopen="'+esc(c)+'|'+k+'" title="Open these photos">'+n+'</button>':'<span class="ptn p0">0</span>')+'</td>'; };
+    var st={ok:'<span class="ptp g">Uploaded</span>',few:'<span class="ptp a">Too few ('+s.n+' of '+C.min+')</span>',due:'<span class="ptp a">Due '+esc(wtFmt(s.wk.dueMs,true))+'</span>',miss:'<span class="ptp r">Missing</span>',exc:'<span class="ptp x">Not required</span>'}[s.k];
+    var r=rem[c], k=wtContacts(c), btn=(!ex&&s.k!=='ok')?(k.to.length?'<a class="wtbtn" href="'+esc(ptMail([c],K.open).href)+'" data-ptrem="'+esc(c)+'">✉ Remind</a>':'<span class="rvmut" title="Add the project in the contacts Google Sheet">no contact</span>')+(r?'<div class="rvmut">reminded '+esc(wtFmt(r.at,true))+'</div>':''):'';
+    h+='<tr'+(ex?' class="ptex"':'')+'><td><b>'+esc(pname(c))+'</b><div class="rvmut">'+esc(c)+(o.lastBy?' · uploads by '+esc(o.lastBy):'')+'</div></td>'+K.done.map(function(k){ return cell(k,false); }).join('')+cell(K.open,true)+
+      '<td>'+st+'</td><td>'+(o.last?esc(d2(o.last)):'—')+'</td><td'+(!ex&&s.miss>=2?' class="r"':'')+'><b>'+(ex?'—':s.miss)+'</b>'+(ex?'':' of 5')+'</td><td>'+btn+'</td></tr>'; });
+  h+='</tbody></table></div><p class="rvmut" style="margin-top:8px">A cell is the number of photos whose photo date is inside that week; click it to open them. <span class="ptn p2">10+</span> <span class="ptn p1">'+C.min+'+</span> <span class="ptn pf">below '+C.min+'</span> <span class="ptn p0">0</span> <span class="ptn pd">due</span></p></div>';
+  return h; }
+function ptSettings(codes){ var C=ptCfg();
+  return '<div class="card plain wtset"><h3>Progress photos settings <small>shared by all administrators'+(C.by?' · last changed by '+esc(C.by)+' '+esc(wtFmt(C.at,true)):'')+'</small></h3>'+
+    '<div class="wtrow"><label class="wtf"><span>Minimum photos per project each week</span><input type="number" id="ptMin" min="1" max="200" step="1" value="'+C.min+'" style="width:90px"></label><button type="button" class="wtbtn pri" data-ptmin="1">Save</button></div>'+
+    '<p class="wts">The week and the last date to upload follow the Weekly tracker rule (data date and last date to update).</p>'+
+    '<h4>Projects that must upload progress photos every week</h4><div class="wtreq">'+codes.map(function(c){ return '<label><input type="checkbox" data-ptskip="'+esc(c)+'"'+(C.skip[c]?'':' checked')+'> '+esc(c)+' <span class="wtn">'+esc(pname(c))+'</span></label>'; }).join('')+'</div></div>'; }
+function ptPost(b,ok){ return accCall('POST','/ulog',b,30000).then(function(j){ if(j&&j.cfg&&WT.st) WT.st.cfg=j.cfg; if(ok) PT.msg={t:ok}; })
+  .catch(function(e){ var m=(e&&e.message)||'Could not save'; PT.msg={er:true,t:/unknown action/i.test(m)?'The relay is older than V94: deploy relay V94 to save the photo settings and reminders.':m}; }).then(function(){ if(state.page==='updates') render(); }); }
+function ptOpen(code,key){ var L=(PT.list||[]).filter(function(x){ return String(x.c).toLowerCase()===String(code).toLowerCase()&&ptKeyOf(x.d)===key; }).sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:String(a.pk||'').localeCompare(String(b.pk||'')); });
+  var by={}; L.forEach(function(x){ var p=x.pk||'No package / plot'; (by[p]=by[p]||[]).push(x); });
+  var m=document.getElementById('ptModal'); if(m) m.remove(); m=document.createElement('div'); m.id='ptModal'; m.setAttribute('data-ptclose','1');
+  m.innerHTML='<div class="ptmb"><button type="button" class="phx" data-ptclose="1" aria-label="Close">×</button><h3>'+esc(pname(code))+' · week ending '+esc(wtDay(key))+'</h3><p class="rvmut">'+L.length+' photo'+(L.length===1?'':'s')+' · click a photo to open it</p>'+
+    Object.keys(by).sort().map(function(p){ return '<div class="phpk"><b>'+esc(p)+' ('+by[p].length+')</b><div class="phgrid">'+by[p].map(function(x){ return '<figure><button type="button" class="phth" data-phimg="'+esc(x.id)+'" title="'+esc(x.cp||x.nm||'')+'"><img alt="'+esc(x.cp||'Progress photo')+'" data-phid="'+esc(x.id)+'"></button><figcaption>'+esc(d2(x.d))+(x.ct?' · '+esc(x.ct):'')+(x.cp?' · '+esc(x.cp):'')+'</figcaption></figure>'; }).join('')+'</div></div>'; }).join('')+'</div>';
+  document.body.appendChild(m); try{ phThumbs(m); }catch(e){} }
+function ptExport(){ var K=ptKeys(), C=ptCfg(), M=ptCount(), codes=wtCodes().req, ks=K.done.concat([K.open]);
+  var aoa=[['Project Code','Project'].concat(ks.map(function(k){ return 'Week ending '+k; })).concat(['Required','Last upload','Missed (last 5 weeks, below '+C.min+')'])];
+  codes.forEach(function(c){ var o=M[String(c).toLowerCase()]||{w:{},last:''}; aoa.push([c,pname(c)].concat(ks.map(function(k){ return o.w[k]||0; })).concat([C.skip[c]?'No':'Yes',o.last||'',C.skip[c]?'':K.done.slice(-5).filter(function(k){ return (o.w[k]||0)<C.min; }).length])); });
+  var wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Progress photos'); XLSX.writeFile(wb,'KEC_progress_photos_'+K.open+'.xlsx'); }
+document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest) return; var b;
+  if((b=t.closest('[data-ptopen]'))){ var v=b.getAttribute('data-ptopen').split('|'); ptOpen(v[0],v[1]); return; }
+  if((b=t.closest('[data-ptclose]'))){ if(e.target===b||(e.target.classList&&e.target.classList.contains('phx'))){ var m=document.getElementById('ptModal'); if(m) m.remove(); } return; }
+  if(t.closest('[data-ptset]')){ PT.set=!PT.set; render(); return; }
+  if(t.closest('[data-ptref]')){ PT.msg=null; ptLoad(true); return; }
+  if(t.closest('[data-ptx]')){ try{ ptExport(); }catch(x){ toast('Export failed: '+x.message,true); } return; }
+  if(t.closest('[data-ptmin]')){ var n=Math.round(+((document.getElementById('ptMin')||{}).value)); if(!(n>=1&&n<=200)){ PT.msg={er:true,t:'The minimum must be 1 to 200 photos'}; render(); return; } ptPost({action:'photos',min:n},'Minimum set to '+n+' photo'+(n>1?'s':'')+' a week'); return; }
+  if((b=t.closest('[data-ptrem]'))){ var c=b.getAttribute('data-ptrem'); accCall('POST','/ulog',{action:'phrem',key:ptKeys().open,code:c,to:wtContacts(c).to.map(function(x){ return x.email; }).join(',')},30000).then(function(j){ if(j&&j.cfg&&WT.st) WT.st.cfg=j.cfg; if(state.page==='updates') render(); }).catch(function(){}); return; }
+  if((b=t.closest('[data-ptremall]'))){ b.getAttribute('data-ptremall').split('|').forEach(function(c,i){ setTimeout(function(){ accCall('POST','/ulog',{action:'phrem',key:ptKeys().open,code:c,to:wtContacts(c).to.map(function(x){ return x.email; }).join(',')},30000).then(function(j){ if(j&&j.cfg&&WT.st) WT.st.cfg=j.cfg; if(state.page==='updates') render(); }).catch(function(){}); },i*400); }); return; }
+});
+document.addEventListener('change',function(e){ var t=e.target; if(t&&t.hasAttribute&&t.hasAttribute('data-ptskip')){ var c=t.getAttribute('data-ptskip'); ptPost({action:'photos',code:c,skip:!t.checked},c+(t.checked?' must upload progress photos every week':' does not need to upload progress photos')); } });
 function wtCfg(){ return (WT.st&&WT.st.cfg)||{dataDow:4,dueDow:0,dueTime:'09:00',weeks:{},skip:{},rem:{}}; }
 function wtKeys(n){ var c=wtCfg(), t=new Date(); t.setHours(0,0,0,0); var d=new Date(t); d.setDate(d.getDate()-((t.getDay()-c.dataDow+7)%7)); var out=[]; for(var i=0;i<n;i++){ out.unshift(wtIso(d)); d.setDate(d.getDate()-7); } return out; }
 function wtWeek(key){ var c=wtCfg(), w=c.weeks[key]||{}, d=new Date(key+'T00:00:00'), add=(c.dueDow-c.dataDow+7)%7; d.setDate(d.getDate()+add); var def=wtIso(d)+'T'+c.dueTime, due=w.due||def;
@@ -6279,7 +6375,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V486',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V487',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6331,7 +6427,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V486',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V487',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
