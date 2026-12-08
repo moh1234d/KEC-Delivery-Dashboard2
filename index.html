@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V493</title>
+<title>TEST · KEC Project Controls Dashboard · V495</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1668,7 +1668,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V493</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V495</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1909,7 +1909,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V493';
+var APP_VER='V495';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -6375,7 +6375,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V493',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V495',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6427,7 +6427,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V493',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V495',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -9464,18 +9464,20 @@ function photoRects(n,L,X,Y,W,H,g){
 }
 /* V403: a photo keeps one permanent key (p.k) for its renamed caption, so the name survives Remove stamps, Restore original and Rotate. Photos saved before V403 take the key their saved edit was stored under. */
 function phKey(p){ if(!p.k){ var v=(RP.ov&&RP.ov.v)||{}; p.k=(v['p:'+p.id+':cap']===undefined&&p.oid&&v['p:'+p.oid+':cap']!==undefined)?p.oid:p.id; } return p.k; }
-function photoList(s){ var o=[]; (s.cards||[]).forEach(function(c,ci){ (c.ph||[]).forEach(function(p,pi){ o.push({p:p,cap:c.t||'',ci:ci,pi:pi}); }); }); (s.ph||[]).forEach(function(p,pi){ o.push({p:p,cap:s.frame||'',ci:-1,pi:pi}); }); return o.slice(0,24); }
+function photoList(s){ var o=[]; (s.cards||[]).forEach(function(c,ci){ (c.ph||[]).forEach(function(p,pi){ o.push({p:p,cap:c.t||'',ci:ci,pi:pi}); }); }); (s.ph||[]).forEach(function(p,pi){ o.push({p:p,cap:s.frame||'',ci:-1,pi:pi}); }); return o.slice(0,96); }
 function scenePhotos(s,part){
-  var L=photoList(s), n=L.length, sc=[], BAR=26, kick=(s.title?s.title+'  /  ':'')+(s.frame||''), si=(RP.cfg.slides||[]).indexOf(s), K='s:'+s.id+(part===2?'b':(typeof part==='string'?part:''))+':', XN=(s.xp||[]).length, ORD=part===1?1:(part===2?2:2+xpIdx(s,part)+1);
-  if(part){ phAssign(s); L=L.filter(function(x){ return x.p.pg===part; }); n=L.length; }
+  var L=photoList(s), n=L.length, sc=[], BAR=26, kick=(s.title?s.title+'  /  ':'')+(s.frame||''), si=(RP.cfg.slides||[]).indexOf(s), K='s:'+s.id+(part===2?'b':(typeof part==='string'?part:''))+':', XN=(s.xp||[]).length, XB=!tplX(), ORD=XB?(part?2+xpIdx(s,part):1):(part===1?1:(part===2?2:2+xpIdx(s,part)+1)), TOT=(XB?1:2)+XN;
+  if(XB){ L=L.filter(function(x){ return part?x.p.pg===part:!xOn(s,x.p.pg); }); n=L.length; }
+  else if(part){ phAssign(s); L=L.filter(function(x){ return x.p.pg===part; }); n=L.length; }
   sc.push(bR(0,0,PW,86,{f:NV}));
   sc.push(bT(40,17,780,14,kick,{fs:10.5,c:GD,b:1,ls:1.6,up:1,k:K+'pk'}));
-  sc.push(bT(40,36,820,34,'Construction progress  |  Site photographs'+(part?'  ·  '+ORD+' of '+(2+XN):''),{fs:22,c:'#fff',b:1,up:1,ls:.6,k:K+'pt'}));
+  sc.push(bT(40,36,820,34,'Construction progress  |  Site photographs'+((part||(XB&&XN))?'  ·  '+ORD+' of '+TOT:''),{fs:22,c:'#fff',b:1,up:1,ls:.6,k:K+'pt'}));
   var nl3=sc.length; sc.push(bI(PW-40-150,14,150,150/RB_IMG.logoR,RB_IMG.logoW)); objBox(sc,nl3,'o:ph:'+s.id+':logo',PW-40-150,14,150,150/RB_IMG.logoR,{uni:1,nodel:1});
-  if(n) sc.push({t:'pc',k:'clean',x:PW-40-150-160-176,y:26,w:166,h:34,si:si,ci:-1,pi:-1});
-  if(n<pMax()) sc.push({t:'pc',k:'add',x:PW-40-150-160,y:26,w:146,h:34,si:si,ci:-1,pi:-1,pg:part||0});
-  if(L.some(function(x){ return x.p.box; })) sc.push({t:'pc',k:'reset',x:PW-40-150-160-176-146,y:26,w:136,h:34,si:si,ci:-1,pi:-1});
-  if(tplX()&&part){ if(XN<XPMAX) sc.push({t:'pc',k:'xadd',x:PW-662,y:PH-44,w:200,h:26,si:si,ci:-1,pi:-1}); if(typeof part==='string') sc.push({t:'pc',k:'xrm',x:PW-662-132,y:PH-44,w:122,h:26,si:si,ci:-1,pi:-1,xid:part.slice(1)}); if(typeof part==='string'&&!n) sc.push({t:'pc',k:'emptyx',x:48,y:110,w:PW-96,h:PH-230,si:-1,ci:-1,pi:-1}); }
+  var XR=!!(part||XB), BY=XR?10:26, BH=XR?30:34; /* V495: with the photo-slide row, the photo buttons sit higher in the top bar */
+  if(n) sc.push({t:'pc',k:'clean',x:PW-40-150-160-176,y:BY,w:166,h:BH,si:si,ci:-1,pi:-1});
+  if(n<pMax()) sc.push({t:'pc',k:'add',x:PW-40-150-160,y:BY,w:146,h:BH,si:si,ci:-1,pi:-1,pg:part||0});
+  if(L.some(function(x){ return x.p.box; })) sc.push({t:'pc',k:'reset',x:PW-40-150-160-176-146,y:BY,w:136,h:BH,si:si,ci:-1,pi:-1});
+  if(part||XB){ if(XN<XPMAX) sc.push({t:'pc',k:'xadd',x:PW-40-150-14-200,y:48,w:200,h:28,si:si,ci:-1,pi:-1}); if(typeof part==='string') sc.push({t:'pc',k:'xrm',x:PW-40-150-14-200-132,y:48,w:122,h:28,si:si,ci:-1,pi:-1,xid:part.slice(1)}); if(typeof part==='string'&&!n) sc.push({t:'pc',k:'emptyx',x:48,y:110,w:PW-96,h:PH-230,si:-1,ci:-1,pi:-1}); }
   var R=photoRects(n,L,20,104,PW-40,PH-144,16);
   L.forEach(function(x,i){
     var r=R[i], d=RP.ph[x.p.id], PD=5, ah=r[3]-BAR-2*PD, nw=x.p.w||4, nh=x.p.h||3, k=Math.min((r[2]-2*PD)/nw,ah/nh), iw=nw*k, ih=nh*k, cx=r[0]+(r[2]-iw)/2, cy=r[1]+(r[3]-(ih+BAR))/2, bx=x.p.box;
@@ -9487,7 +9489,7 @@ function scenePhotos(s,part){
     sc.push(bT(cx+10,cy+ih,iw-20,BAR,x.cap||'',{fs:10,c:'#fff',b:1,ls:.8,up:1,va:'m',k:'p:'+phKey(x.p)+':cap'}));
     sc.push({t:'pc',k:'ph',x:cx,y:cy,w:iw,h:ih+BAR,si:si,ci:x.ci,pi:x.pi,nw:nw,nh:nh,cl:!!x.p.oid,cov:cov,free:!!(bx&&isFinite(bx.h)),pid:x.p.id});
   });
-  return {sc:sc,bg:CRM,sid:s.id,emp:(typeof part==='string'&&!n)?1:0};
+  return {sc:sc,bg:CRM,sid:s.id,emp:((typeof part==='string'||XB)&&!n)?1:0};
 }
 function sceneEnd(){
   var b=bc(), sc=[];
@@ -9520,7 +9522,7 @@ function bScenes(P,cut){
   if(tplX()&&cmpOn()){ var cmT=cmpStyle()==='tree'; add(affine(cmT?sceneCompanyTree(P,cut):sceneCompanyX(P,cut)),'cmp',cmT?'Companies & projects':'Progress by company'); pg++; }
   if(tplX()&&pcOn()){ add(affine(scenePrjX(P,cut)),'pc','Projects by company'); pg++; }
   if(ovOn()){ add(affine(sceneOverview(P,cut)),'ov','Projects overview'); pg++; }
-  (RP.cfg.slides||[]).forEach(function(s){ var c0=(s.cards||[])[0], nm=(c0&&c0.t)||s.frame||s.title||'Slide'; add(sceneProgress(s,P,cut,pg),'s:'+s.id+':pg',nm+(tplX()?' · Summary':' · Progress')); pg++; if(tplX()){ var tN=2+(s.xp||[]).length; add(scenePhotos(s,1),'s:'+s.id+':ph1',nm+' · Photos 1 of '+tN); add(scenePhotos(s,2),'s:'+s.id+':ph2',nm+' · Photos 2 of '+tN); (s.xp||[]).forEach(function(x,i){ add(scenePhotos(s,'x'+x.id),'s:'+s.id+':x'+x.id,nm+' · Photos '+(i+3)+' of '+tN); }); pg+=tN; } else if(slidePhotos(s).length){ add(scenePhotos(s),'s:'+s.id+':ph',nm+' · Photos'); pg++; } });
+  (RP.cfg.slides||[]).forEach(function(s){ var c0=(s.cards||[])[0], nm=(c0&&c0.t)||s.frame||s.title||'Slide'; add(sceneProgress(s,P,cut,pg),'s:'+s.id+':pg',nm+(tplX()?' · Summary':' · Progress')); pg++; if(tplX()){ var tN=2+(s.xp||[]).length; add(scenePhotos(s,1),'s:'+s.id+':ph1',nm+' · Photos 1 of '+tN); add(scenePhotos(s,2),'s:'+s.id+':ph2',nm+' · Photos 2 of '+tN); (s.xp||[]).forEach(function(x,i){ add(scenePhotos(s,'x'+x.id),'s:'+s.id+':x'+x.id,nm+' · Photos '+(i+3)+' of '+tN); }); pg+=tN; } else if(slidePhotos(s).length||(s.xp||[]).length){ var bN=1+(s.xp||[]).length; add(scenePhotos(s),'s:'+s.id+':ph',nm+(bN>1?' · Photos 1 of '+bN:' · Photos')); (s.xp||[]).forEach(function(x,i){ add(scenePhotos(s,'x'+x.id),'s:'+s.id+':x'+x.id,nm+' · Photos '+(i+2)+' of '+bN); }); pg+=bN; } });
   if(b.end) add(affine(sceneEnd()),'end','Closing page');
   var NAT=out.map(function(o){ return o.pk; }), PO=(RP.cfg&&RP.cfg.porder)||null;
   if(PO&&PO.length){ var res=[]; PO.forEach(function(k){ if(NAT.indexOf(k)>=0&&res.indexOf(k)<0) res.push(k); }); NAT.forEach(function(k,i){ if(res.indexOf(k)<0){ var q=i>0?res.indexOf(NAT[i-1]):-1; res.splice(q+1,0,k); } }); var byk={}; out.forEach(function(o){ byk[o.pk]=o; }); out=res.map(function(k){ return byk[k]; }); NAT=res; }
@@ -9744,7 +9746,10 @@ function xpIdx(s,tok){ var i=-1; (s.xp||[]).forEach(function(x,j){ if('x'+x.id==
 function pgValid(s,v){ return v===1||v===2||(typeof v==='string'&&xpIdx(s,v)>=0); }
 function vcOn(){ return !!(RP.cfg&&RP.cfg.vchip==='on'); }
 function pMax(){ var v=RP.cfg&&RP.cfg.pmax; return (v>=2&&v<=12)?+v:6; }
-function pvCap(ci){ return ci>=0?4:pMax()*(tplX()?2:1); }
+function pvCap(ci,s){ return ci>=0?4:pMax()*((tplX()?2:1)+((s&&s.xp)||[]).length); }
+/* V494: Template B extra photo slides. A photo whose pg is an extra-slide token sits on that slide; every other photo sits on the main photos page */
+function xOn(s,v){ return typeof v==='string'&&xpIdx(s,v)>=0; }
+function bPgCnt(s,pg){ return photoList(s).filter(function(x){ return pg?x.p.pg===pg:!xOn(s,x.p.pg); }).length; }
 function phAssign(s){
   var L=photoList(s), un=L.filter(function(x){ return !pgValid(s,x.p.pg); }); if(!un.length) return;
   if(un.length===L.length){ var hf=Math.ceil(L.length/2); L.forEach(function(x,i){ x.p.pg=i<hf?1:2; }); return; }
@@ -9771,24 +9776,24 @@ function pvDragEnd(){ var g=document.getElementById('rpGhost'); if(g) g.remove()
 function pvMoveTo(d,e){
   var o=pvOwner(+d.o.getAttribute('data-si'),+d.o.getAttribute('data-ci')), i=+d.o.getAttribute('data-pi'), q=o&&o.ph[i], tk=d.xt.getAttribute('data-pk'), m=tk.match(/^s:(.+):(ph1|ph2|ph|x\w+)$/);
   if(!q||!m) return drawViewB(); var T=(RP.cfg.slides||[]).filter(function(x){ return x.id===m[1]; })[0]; if(!T) return drawViewB();
-  var tpg=m[2]==='ph2'?2:(m[2]==='ph1'?1:(m[2]==='ph'?0:m[2])), cnt=tpg?photoList(T).filter(function(x){ return x.p.pg===tpg; }).length:photoList(T).length;
+  var tpg=m[2]==='ph2'?2:(m[2]==='ph1'?1:(m[2]==='ph'?0:m[2])), cnt=tplX()?(tpg?photoList(T).filter(function(x){ return x.p.pg===tpg; }).length:photoList(T).length):bPgCnt(T,tpg);
   if(cnt>=pMax()){ toast('That page already holds '+pMax()+' photos. Remove one, or raise "Photos per page" in Setup.',true); return drawViewB(); }
   var b=d.xt.getBoundingClientRect(), k=b.width/PW, iw=parseFloat(d.o.style.width), hh=parseFloat(d.o.style.height), ih=hh-26, r4=function(v){ return Math.round(v*10000)/10000; };
   var x=Math.max(0,Math.min(PW-iw,(e.clientX-b.left)/k-d.gx)), y=Math.max(0,Math.min(PH-hh,(e.clientY-b.top)/k-d.gy));
   var free=q.box&&isFinite(q.box.h), nb={x:r4(x/PW),y:r4(y/PH),w:r4(iw/PW)}; if(free){ nb.h=r4(ih/PH); nb.fit=q.box.fit||'cover'; }
-  o.ph.splice(i,1); T.ph=T.ph||[]; if(tplX()) q.pg=tpg||1; q.box=nb; T.ph.push(q); RP.psel={}; RP.pbar=0; dirty(); drawViewB();
+  o.ph.splice(i,1); T.ph=T.ph||[]; if(tplX()) q.pg=tpg||1; else if(tpg) q.pg=tpg; else delete q.pg; q.box=nb; T.ph.push(q); RP.psel={}; RP.pbar=0; dirty(); drawViewB();
   toast('Photo moved to "'+((RP.plab&&RP.plab[tk])||'the other page')+'". Press Save changes to keep it.');
 }
 
 /* ===== V396: add / remove extra site-photo slides (ExCom) ===== */
 document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('[data-pv="xadd"],[data-pv="xrm"]'); if(!a||!tplX()) return; e.preventDefault();
+  var a=e.target.closest&&e.target.closest('[data-pv="xadd"],[data-pv="xrm"]'); if(!a||!tplB()) return; e.preventDefault();
   var s=(RP.cfg.slides||[])[+a.getAttribute('data-si')]; if(!s) return; s.xp=s.xp||[];
   if(a.getAttribute('data-pv')==='xadd'){
     if(s.xp.length>=XPMAX) return toast('A project can have up to '+XPMAX+' extra photo slides.',true);
     var x={id:uid()}; s.xp.push(x); RP.psel={}; RP.pbar=0; dirty(); drawViewB();
     var nr=document.querySelector('#rptBody .rp-rs[data-pk="s:'+s.id+':x'+x.id+'"]'); if(nr) nr.scrollIntoView({block:'center'});
-    toast('Photo slide '+(2+s.xp.length)+' of '+(2+s.xp.length)+' added. Press ＋ Add photos on it, or drag photos onto it. Press Save changes to keep it.'); return; }
+    var tN=(tplX()?2:1)+s.xp.length; toast('Photo slide '+tN+' of '+tN+' added. Press ＋ Add photos on it, or drag photos onto it. Press Save changes to keep it.'); return; }
   var id=a.getAttribute('data-xid'), tok='x'+id, ph=photoList(s).filter(function(q){ return q.p.pg===tok; });
   if(ph.length&&!confirm('This slide has '+ph.length+' photo'+(ph.length>1?'s':'')+'. Remove the slide and delete its photos from the report?')) return;
   ph.forEach(function(q){ var o=pvOwner(+a.getAttribute('data-si'),q.ci), i=o?o.ph.indexOf(q.p):-1; if(i>=0){ o.ph.splice(i,1); pvDrop(q.p); } });
@@ -10106,7 +10111,7 @@ async function clipPaste(sid){
   try{
     if(c.kind==='card'){ var n=JSON.parse(JSON.stringify(c.card)); n.id=uid(); n.t=String(n.t||'').replace(/ \(copy\)$/,''); /* V482 */ var ph=[]; for(var i=0;i<(n.ph||[]).length;i++) ph.push(await pvClone(n.ph[i])); n.ph=ph; s.cards=s.cards||[]; s.cards.push(n); }
     else if(c.kind==='concern'){ s.xcn=s.xcn||[]; if(s.xcn.indexOf(c.key)>=0) return toast('This concern card is already on this slide.',true); s.xcn.push(c.key); }
-    else if(c.kind==='photo'){ s.ph=s.ph||[]; if(s.ph.length>=pvCap(-1)) return toast('This slide already holds the most photos it can ('+pvCap(-1)+'). Raise "Photos per page" in Setup.',true); s.ph.push(await pvClone(c.q)); }
+    else if(c.kind==='photo'){ s.ph=s.ph||[]; if(s.ph.length>=pvCap(-1,s)) return toast('This slide already holds the most photos it can ('+pvCap(-1,s)+'). Raise "Photos per page" in Setup.',true); s.ph.push(await pvClone(c.q)); }
     else if(c.kind==='text'){ s.tx=s.tx||[]; var k=s.tx.length; s.tx.push({id:uid(),s:c.s,fs:Math.max(9,Math.min(40,c.fs||13)),b:c.b?1:0,w:Math.max(120,Math.min(520,c.w||260)),x:Math.min(.7,.3+.03*k),y:Math.min(.8,.4+.03*k)}); }
   }catch(x){ return toast((x&&x.message)||'Could not paste.',true); }
   dirty(); drawViewB(); toast('Pasted. Press Save changes to keep it.'+(RP.pvLocal?' (A photo is kept only until this page is closed: the dashboard could not store it.)':''));
@@ -10252,7 +10257,7 @@ async function pvChange(e){
   var cia=t.getAttribute('data-ci'), ci0=(cia===null||cia==='')?-1:+cia; if(isNaN(ci0)) ci0=-1; var o=pvOwner(+t.getAttribute('data-si'),ci0); if(!o) return; var files=[].slice.call(t.files); t.value=''; RP.pvLocal=0;
   try{
     if(a==='rep'){ var i=+t.getAttribute('data-pi'), old=o.ph[i]; if(!old) return; toast('Replacing photo…'); var n=await pvStore(files[0]); if(old.pg) n.pg=old.pg; o.ph[i]=n; pvDrop(old); }
-    else{ var pgA=t.getAttribute('data-pg'), pg0=(pgA==='1'||pgA==='2')?+pgA:((pgA&&pgA!=='0')?pgA:0), room=ci0>=0?(4-o.ph.length):(pMax()-(tplX()&&pg0?photoList(o).filter(function(x){ return x.p.pg===pg0; }).length:photoList(o).length)); var n0=files.length; files=files.slice(0,Math.max(0,room)); RP.pvNote=(files.length&&files.length<n0)?'Only '+files.length+' of '+n0+' photos were added: this photo page holds up to '+pMax()+'. Press Save settings to keep this arrangement.':''; if(!files.length) return toast(ci0>=0?'A card can hold up to 4 photos.':'This photo page already holds '+pMax()+' photos (the limit in Setup). Remove one, or raise "Photos per page" in Setup.',true); toast('Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'); for(var k=0;k<files.length;k++){ var nn=await pvStore(files[k]); if(tplX()&&ci0<0) nn.pg=pg0||1; o.ph.push(nn); } }
+    else{ var pgA=t.getAttribute('data-pg'), pg0=(pgA==='1'||pgA==='2')?+pgA:((pgA&&pgA!=='0')?pgA:0), room=ci0>=0?(4-o.ph.length):(pMax()-(tplX()?(pg0?photoList(o).filter(function(x){ return x.p.pg===pg0; }).length:photoList(o).length):bPgCnt(o,pg0))); var n0=files.length; files=files.slice(0,Math.max(0,room)); RP.pvNote=(files.length&&files.length<n0)?'Only '+files.length+' of '+n0+' photos were added: this photo page holds up to '+pMax()+'. Press Save settings to keep this arrangement.':''; if(!files.length) return toast(ci0>=0?'A card can hold up to 4 photos.':'This photo page already holds '+pMax()+' photos (the limit in Setup). Remove one, or raise "Photos per page" in Setup.',true); toast('Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'); for(var k=0;k<files.length;k++){ var nn=await pvStore(files[k]); if(tplX()&&ci0<0) nn.pg=pg0||1; else if(ci0<0&&typeof pg0==='string') nn.pg=pg0; o.ph.push(nn); } }
     dirty(); drawViewB(); toast(RP.pvLocal?'Photo kept only until this page is closed: the dashboard could not store it.':(RP.pvNote||'Done. Press Save settings to keep this arrangement.'),!!RP.pvLocal||!!RP.pvNote); RP.pvNote='';
   }catch(x){ toast((x&&x.message)||'Could not read the picture.',true); }
 }
@@ -10563,7 +10568,7 @@ function shrink(file){
 }
 async function addPhotos(inp){
   var s=slideOf(inp), ci=+inp.getAttribute('data-c'), tgt=ci>=0?s.cards[ci]:s; tgt.ph=tgt.ph||[];
-  var files=[].slice.call(inp.files||[]).slice(0,pvCap(ci)-tgt.ph.length); if(!files.length) return;
+  var files=[].slice.call(inp.files||[]).slice(0,pvCap(ci,s)-tgt.ph.length); if(!files.length) return;
   RP.msg='Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'; drawSetup(); var bad=0, local=0;
   for(var i=0;i<files.length;i++){
     try{ var o=await shrink(files[i]), id=uid(); RP.ph[id]=o.data; tgt.ph.push({id:id,w:o.w,h:o.h}); dirty();
