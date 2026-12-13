@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V500</title>
+<title>TEST · KEC Project Controls Dashboard · V502</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V500</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V502</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1912,7 +1912,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V500';
+var APP_VER='V502';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -6378,7 +6378,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V500',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V502',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6430,7 +6430,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V500',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V502',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -6745,7 +6745,10 @@ async function suTplBuild(){
     return await z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
   }catch(e){ console.warn('template build',e&&e.message); (SU.trunc=SU.trunc||[]).push('the project data could not be filled in, so this is the blank template'); return u.buffer; } }
 /* V345: the template is pre-filled for the project selected when "Site update" was pressed, from the last saved data. The example rows are removed. */
-function suSelCodes(){ var c=state.project?[state.project]:((state.mP||[]).slice()); return c.filter(function(x){ return !!x; }); }
+function suSelCodes(){ var c=state.project?[state.project]:((state.mP||[]).slice()); c=c.filter(function(x){ return !!x; });
+  /* V502: a site user (not an administrator) with "All projects" in the filter gets the template pre-filled for every project they may see (usually just one) */
+  if(!c.length&&ACC.need&&ACC.user&&!ACC.user.admin){ var vis=[]; try{ (model&&model.projects||new Map()).forEach(function(p,k){ vis.push(k); }); }catch(e){} var L=ACC.user.projects; if(Array.isArray(L)&&L.length){ var s={}; L.forEach(function(x){ s[String(x).toLowerCase()]=1; }); vis=vis.filter(function(k){ return s[String(k).toLowerCase()]; }); } c=vis; }
+  return c; }
 function suSer(iso){ return iso?Math.round(Date.parse(iso+'T00:00:00Z')/864e5)+25569:''; }
 /* V431: the Trade drop-down = the standard trades, then every other trade already used in the database or an approved update (typed once by a site team, offered to everyone next time) */
 function suTradeList(){ var L=TR_STD.slice(), seen={}, ex=[]; L.forEach(function(t){ seen[svN(t)]=1; });
@@ -8942,7 +8945,13 @@ function tplB(){ return !!(RP.cfg&&(RP.cfg.tpl==='b'||RP.cfg.tpl==='x')); }
 function bc(){ var b=(RP.cfg&&RP.cfg.b)||{}, x=!!(RP.cfg&&RP.cfg.tpl==='x'); return {dept:b.dept!=null?b.dept:(x?'Delivery Department  ·  ExCom':'Delivery Department'),l1:b.l1!=null?b.l1:'Monthly',title:b.title!=null?b.title:(x?'Construction Progress Report':'Construction\nProgress Report'),sub:b.sub!=null?b.sub:(x?'Executive Committee Progress Update':'Executive Progress Update'),end:b.end!==false}; }
 function p2(n){ return (n<10?'0':'')+n; }
 function fd4(iso){ if(!iso) return '—'; var p=String(iso).split('-'); return p2(+p[2])+' '+MON[+p[1]-1].toUpperCase()+' '+p[0]; }
-function monthYear(cut){ var p=String(cut).split('-'); return {m:MONF[+p[1]-1]||'',y:p[0]||''}; }
+/* V501: the report month on the covers comes from Setup: the data date's month (auto), the month before it (prev), or a chosen month (pick) */
+function rmonMode(){ var v=RP&&RP.cfg&&RP.cfg.rmon; return v==='prev'||v==='pick'?v:'auto'; }
+function rmonPick(){ var v=/^\d{4}-\d{2}$/.test(RP.cfg.rmonv||'')?RP.cfg.rmonv:String(RP.cut||'').slice(0,7), y=+v.slice(0,4)||new Date().getFullYear(), m=+v.slice(5,7)||1, o='<div class="rp-g2" style="margin-top:8px"><div><label>Month</label><select data-f="rmonm">';
+  for(var i=1;i<=12;i++) o+='<option value="'+i+'"'+(i===m?' selected':'')+'>'+MONF[i-1].charAt(0)+MONF[i-1].slice(1).toLowerCase()+'</option>';
+  o+='</select></div><div><label>Year</label><select data-f="rmony">'; var y0=(+String(RP.cut||'').slice(0,4)||y); for(var k=y0-2;k<=y0+1;k++) o+='<option value="'+k+'"'+(k===y?' selected':'')+'>'+k+'</option>'; if(y<y0-2||y>y0+1) o+='<option value="'+y+'" selected>'+y+'</option>';
+  return o+'</select></div></div>'; }
+function monthYear(cut){ var p=String(cut).split('-'), md=rmonMode(); if(md==='prev'&&p.length>1){ var mo=+p[1]-1, yr=+p[0]; if(mo<1){ mo=12; yr--; } p=[String(yr),String(mo)]; } else if(md==='pick'&&/^\d{4}-\d{2}$/.test(RP.cfg.rmonv||'')) p=RP.cfg.rmonv.split('-'); return {m:MONF[+p[1]-1]||'',y:p[0]||''}; }
 function rgba(hex,a){ if(a==null||a>=1) return hex; var n=parseInt(hex.slice(1),16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; }
 /* ----- drawing primitives: one scene is drawn as HTML in the preview and as PowerPoint shapes in the export ----- */
 function bR(x,y,w,h,o){ o=o||{}; return {t:'r',x:x,y:y,w:w,h:h,f:o.f||null,a:o.a==null?1:o.a,bd:o.bd||null,rd:o.rd||0,sh:o.sh===2?2:!!o.sh}; }
@@ -10312,6 +10321,7 @@ function tplBox(){
   var h='<div class="rp-bx"><h5>Report template</h5><select data-f="tpl"><option value="a"'+(!tplB()?' selected':'')+'>Template A: the current layout</option><option value="b"'+(tplB()?' selected':'')+'>Template B: Delivery Department monthly report (A4 landscape)</option></select><p style="'+tx+'">Both templates take the Area of concern from the Google Sheet below. Export PPTX always builds the Template B layout as editable PowerPoint slides.</p><p style="'+tx+'">'+aocNote()+'</p><p style="'+tx+'">Photos are never changed when added or replaced. Press Remove stamps on a photo (or Remove all stamps) and Claude will find any burned-in date, time or location text and remove only that. Restore original undoes it.</p></div>';
   h+='<div class="rp-bx"><h5>Separate concerns by building</h5><select data-f="cnsep"><option value="on"'+(RP.cfg.cnsep!=='off'?' selected':'')+'>On: one column per building, with a separator</option><option value="off"'+(RP.cfg.cnsep==='off'?' selected':'')+'>Off: one mixed list</option></select><p style="'+tx+'">On slides that show two projects, each project gets its own labelled column of concerns, with a gold separator between them.</p></div>';
   h+='<div class="rp-bx"><h5>Concern card layout</h5><select data-f="cnauto"><option value="on"'+(cnAuto()?' selected':'')+'>Equal cards that fill the space, one font size</option><option value="off"'+(!cnAuto()?' selected':'')+'>Fixed card height, font fitted per card</option></select><p style="'+tx+'">Equal cards: on each slide the concern cards share the free height down to the legend, and every concern uses the same font size (the largest that lets every sentence fit). Cards you resize or move by hand keep your size; Auto-arrange concerns in the top bar clears those.</p></div>';
+  h+='<div class="rp-bx"><h5>Report month on the covers</h5><select data-f="rmon"><option value="auto"'+(rmonMode()==='auto'?' selected':'')+'>Automatic: the month of the data date</option><option value="prev"'+(rmonMode()==='prev'?' selected':'')+'>The month before the data date</option><option value="pick"'+(rmonMode()==='pick'?' selected':'')+'>Choose the month from the list</option></select>'+(rmonMode()==='pick'?rmonPick():'')+'<p style="'+tx+'">Now showing: <b>'+esc(monthYear(RP.cut||'').m+' '+monthYear(RP.cut||'').y)+'</b> (data date '+esc(dd(RP.cut||''))+'). Used on the progress and ExCom covers, the PDF and the PowerPoint, and kept for every data date until you change it.</p></div>';
   h+='<div class="rp-bx"><h5>Concern texts edited on a slide</h5><select data-f="aocsync"><option value="on"'+(aocSyncOn()?' selected':'')+'>Save them to the CEO concerns file (Google Drive)</option><option value="off"'+(!aocSyncOn()?' selected':'')+'>Keep them in this report only</option></select><p style="'+tx+'">Save to the file: when you change a concern or its Action taken on a slide and click away, the same row of the CEO concerns file is updated, and the slides always show what the file says, so a change made in the file shows in the report too.</p></div>';
   h+='<div class="rp-bx"><h5>Concerns shown per project</h5><select data-f="cnmax">'+['2','3','4','5','all'].map(function(v){ var cur=(RP.cfg.cnmax>=1&&RP.cfg.cnmax<=20)?String(RP.cfg.cnmax):'all'; return '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+(v==='all'?'All concerns':v+' concerns')+'</option>'; }).join('')+'</select><p style="'+tx+'">How many areas of concern each project shows on the slide. Any concern can still be deleted on the slide (Edit text), and a note tells you when some do not fit.</p></div>';
   if(tplB()) h+='<div class="rp-bx"><h5>Photo cache</h5><p style="margin:0 0 8px;font-size:12px;color:#5b6784">Photos are kept on this device after the first load, so the report opens faster next time. They are removed when you sign out.</p><button class="rp-rb" style="background:#0b1f4d" data-r="phcclr">Clear photo cache</button></div>';
@@ -10607,6 +10617,8 @@ function onChange(e){
   else if(f==='pages'){ RP.cfg.pages=t.value; dirty(); }
   else if(f==='tpl'){ RP.cfg.tpl=t.value; dirty(); drawSetup(); }
   else if(f==='size'){ RP.cfg.size=t.value; dirty(); }   else if(f==='cnsep'){ RP.cfg.cnsep=t.value==='off'?'off':'on'; dirty(); }   else if(f==='cnauto'){ RP.cfg.cnauto=t.value==='off'?'off':'on'; dirty(); }
+  else if(f==='rmon'){ RP.cfg.rmon=t.value; if(t.value==='pick'&&!RP.cfg.rmonv) RP.cfg.rmonv=String(RP.cut||'').slice(0,7); dirty(); drawSetup(); }
+  else if(f==='rmonm'||f==='rmony'){ var cv=/^\d{4}-\d{2}$/.test(RP.cfg.rmonv||'')?RP.cfg.rmonv:String(RP.cut||'').slice(0,7); var yy=f==='rmony'?t.value:cv.slice(0,4), mm=f==='rmonm'?('0'+t.value).slice(-2):cv.slice(5,7); RP.cfg.rmonv=yy+'-'+mm; dirty(); drawSetup(); }
   else if(f==='aocsync'){ RP.cfg.aocsync=t.value==='off'?'off':'on'; dirty(); }   else if(f==='spi'){ RP.cfg.spi=t.value==='off'?'off':'on'; dirty(); }
   else if(f==='spic'){ RP.cfg.spic=t.value==='tone'?'tone':'plain'; dirty(); try{ drawSetup(); }catch(e){} }   else if(f==='spig'||f==='spia'){ var sv=Math.round(parseFloat(t.value)*100)/100; if(sv>0&&sv<=2){ RP.cfg[f]=sv; var L0=spiLim(); t.value=(f==='spig'?L0.g:L0.a).toFixed(2); dirty(); } else { toast('Enter an SPI between 0.50 and 2.00',true); t.value=(f==='spig'?spiLim().g:spiLim().a).toFixed(2); } }   else if(f==='vchip'){ RP.cfg.vchip=t.value==='on'?'on':'off'; dirty(); }   else if(f==='pmax'){ RP.cfg.pmax=+t.value; dirty(); }   else if(f==='cnmax'){ RP.cfg.cnmax=t.value==='all'?'all':+t.value; dirty(); }
   else if(f==='clean'){ RP.cfg.clean=!!t.checked; dirty(); }
