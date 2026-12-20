@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V503</title>
+<title>TEST · KEC Project Controls Dashboard · V506</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V503</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V506</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1704,6 +1704,7 @@ body.printsite>*:not(.app){display:none!important}
     </div>
     <div class="sfg"><div class="sfh">Print &amp; export</div>
       <button id="printAllBtn" type="button">Print all pages (A3)</button>
+      <button id="spBtn2" type="button">Summary print by program</button>
       <label class="sfl" style="display:flex;gap:8px;align-items:center;padding:6px 12px;font-size:12.5px">Print page direction <select id="printOri2" aria-label="Print page direction"><option value="l">Landscape</option><option value="p">Portrait</option></select></label>
       <button id="xpBtn1" type="button" data-xp="1" title="Excel file, dark scorecard, with the cut-off date">Excel dashboard &middot; dark scorecard</button>
       <button id="xpBtn2" type="button" data-xp="2" title="Excel file, light project cards, with the cut-off date">Excel dashboard &middot; light cards</button>
@@ -1738,7 +1739,7 @@ body.printsite>*:not(.app){display:none!important}
         </div>
         <span class="vsep"></span>
         <div class="ag">
-          <button class="btn ghost" id="printBtn" type="button">Print (A3)</button><select class="btn ghost" id="printOri" title="Page direction for printing" aria-label="Print page direction"><option value="l">Landscape</option><option value="p">Portrait</option></select>
+          <button class="btn ghost" id="spBtn" type="button" title="Summary by program: choose the information, A3 or slides, then print">Summary print</button><button class="btn ghost" id="printBtn" type="button">Print (A3)</button><select class="btn ghost" id="printOri" title="Page direction for printing" aria-label="Print page direction"><option value="l">Landscape</option><option value="p">Portrait</option></select>
         </div>
         <span class="vsep"></span>
         <button class="btn ghost" id="alertBtn" type="button">Alerts <span class="n" id="alertN">0</span></button>
@@ -1912,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V503';
+var APP_VER='V506';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3592,6 +3593,7 @@ function ulCoverage(){
    "Changes since the last update". A change is a cell of this upload that differs from the row already in the database for the same data date or,
    when there is none, from the last report of the same package. "In the database" uses the values the relay read from the Google Sheet when it has them. */
 var RV={tab:{},cache:{},pk:{},ok:{}};
+(function(){ var s=document.createElement('style'); s.textContent='.rvt tr.rvfl td{background:rgba(200,60,50,.10)}.rvt tr.rvfl td.n.ch{background:rgba(200,60,50,.22)}'; document.head.appendChild(s); })();
 var CHK_LIST=[
   ['p_ac_drop','Actual progress lower than the last report','Error','Progress'],
   ['p_pl_drop','Planned progress lower than the last report','Error','Progress'],
@@ -3608,7 +3610,13 @@ var CHK_LIST=[
   ['s_notrade','A submittal row with no Trade next to rows with a Trade (a total row, counted twice)','Error','Submittals and quality'],
   ['s_total','A trade row as large as all the other trades of its type together (looks like a total row)','Warning','Submittals and quality'],
   ['mp_zero','Actual progress went up but actual manpower is 0','Warning','Manpower and dates'],
-  ['d_date','Data date in the future, or older than the latest report of the project','Error','Manpower and dates']];
+  ['d_date','Data date in the future, or older than the latest report of the project','Error','Manpower and dates'],
+  ['d_slip','Forecast finish later than the last report by more days than the reporting period (the days between the two data dates)','Error','Finish dates'],
+  ['d_rec','Forecast finish earlier than the last report by more days than the reporting period','Error','Finish dates'],
+  ['d_pslip','Project forecast finish (the latest of its packages) later by more days than the reporting period','Error','Finish dates'],
+  ['d_prec','Project forecast finish (the latest of its packages) earlier by more days than the reporting period','Error','Finish dates'],
+  ['d_rf','Revised finish changed since the last report (a change needs approval)','Warning','Finish dates'],
+  ['d_mf','Monitoring planned finish changed since the last report (a change needs approval)','Warning','Finish dates']];
 var CHK_DEF={off:{},drop:0,jump:10,gcEv:10,attMoney:25,attDays:30,minTpl:2.8};
 function chkCfg(){ var c=(typeof WT!=='undefined'&&WT.st&&WT.st.cfg&&WT.st.cfg.chk)||null; if(!c){ try{ c=JSON.parse(localStorage.getItem('kec.chk.v1')||'null'); }catch(e){} }
   var o=Object.assign({},CHK_DEF,c||{}); o.off=Object.assign({},(c&&c.off)||{}); return o; }
@@ -3641,9 +3649,9 @@ var RV_TRK=[['e1','sq','Technical submittals',['tot','sub','app','rev','rvw','ns
 function rvBuild(s){
   var d=s.data||{}, C=chkCfg(), M={prog:[],con:[],sq:[],mp:[],rows:[],checks:[],flat:[],cnt:{prog:0,con:0,sq:0,mp:0},nNew:0,nDb:0,nSame:0,nAtt:0,nErr:0,nWarn:0,codes:{}};
   var add=function(tab,c){ M.flat.push(c); M.cnt[tab]++; if(M.codes[c.c]!=null) M.codes[c.c]++; else M.codes[c.c]=1; };
-  var cj='', fail=function(id,code,where,vals){ if(C.off[id]) return; var L=CHK_LIST.filter(function(x){ return x[0]===id; })[0]; if(!L) return; M.checks.push({id:id,sev:L[2],code:code,where:where,vals:vals,js:cj||''}); if(L[2]==='Error') M.nErr++; else M.nWarn++; };
+  var cj='', fail=function(id,code,where,vals){ if(C.off[id]) return; var L=CHK_LIST.filter(function(x){ return x[0]===id; })[0]; if(!L) return; M.checks.push({id:id,sev:L[2],code:code,where:where,vals:vals,js:cj||'',nj:/^d_(slip|rec|pslip|prec|rf|mf)$/.test(id)&&!cj}); if(L[2]==='Error') M.nErr++; else M.nWarn++; };
   var rel={}; (s.mods||[]).forEach(function(m){ if(!m||m.kind!=='prog') return; var k=String(m.code).toLowerCase()+'|'+svN(m.pkg)+'|'+m.date; (rel[k]=rel[k]||{})[m.f]=m.b; });
-  var P=cur.prog||[], today=new Date().toISOString().slice(0,10), dated={}, up={};
+  var P=cur.prog||[], today=new Date().toISOString().slice(0,10), dated={}, up={}, PJ={};
   (d.prog||[]).forEach(function(u){
     var code=String(u.code), lc=code.toLowerCase(), du=toISO(u.date)||'', pk=svN(u.pkg), db=null, last=null, lastD='', latest='';
     P.forEach(function(r){ if(String(r.code).toLowerCase()!==lc) return; var rd=toISO(r.date)||''; if(rd>latest) latest=rd; if(svN(r.pkg)!==pk) return; if(rd===du) db=r; else if(rd<du&&rd>lastD){ last=r; lastD=rd; } });
@@ -3666,6 +3674,15 @@ function rvBuild(s){
     /* checks */
     cj=String(u.rm==null?'':u.rm).trim(); if(cj==='-') cj='';
     var w=pname(code)+' · '+row.pkg;
+    /* V506: finish dates. The reporting period is the number of days between the two data dates of the package; no tolerance. A change of the revised or monitoring planned finish always needs approval. */
+    var pj0=PJ[lc]||(PJ[lc]={code:code,du:'',pk:{},rm:[]}); if(du>pj0.du) pj0.du=du; pj0.pk[pk]=U; if(cj&&pj0.rm.indexOf(cj)<0) pj0.rm.push(cj);
+    var mark=function(f,txt){ var c0=row.cells.filter(function(x){ return x.f===f; })[0]; if(c0) c0.cf=txt; };
+    if(L&&du&&lastD){ var per=dayDiff(lastD,du);
+      if(per>0&&L.ff&&U.ff){ var dff=dayDiff(L.ff,U.ff), ptx=' in a '+per+'-day reporting period', rng=d2(L.ff)+' → '+d2(U.ff);
+        if(dff>per){ fail('d_slip',code,w,rng+' (+'+dff+' days'+ptx+')'); mark('ff','slipped '+dff+' d'+ptx); }
+        else if(-dff>per){ fail('d_rec',code,w,rng+' (−'+(-dff)+' days'+ptx+')'); mark('ff','recovered '+(-dff)+' d'+ptx); } }
+      if(!rvSame('d',L.rf,U.rf)){ fail('d_rf',code,w,rvFmt('d',L.rf)+' → '+rvFmt('d',U.rf)); mark('rf','needs approval'); }
+      if(!rvSame('d',L.mf,U.mf)){ fail('d_mf',code,w,rvFmt('d',L.mf)+' → '+rvFmt('d',U.mf)); mark('mf','needs approval'); } }
     if(L&&U.ac!=null&&L.ac!=null&&U.ac<L.ac-C.drop/100-1e-6) fail('p_ac_drop',code,w,rvFmt('p',L.ac)+' → '+rvFmt('p',U.ac)+' ('+rvDelta('p',L.ac,U.ac)[0]+')');
     if(L&&U.pl!=null&&L.pl!=null&&U.pl<L.pl-C.drop/100-1e-6) fail('p_pl_drop',code,w,rvFmt('p',L.pl)+' → '+rvFmt('p',U.pl)+' ('+rvDelta('p',L.pl,U.pl)[0]+')');
     [['ac','Actual'],['pl','Planned']].forEach(function(x){ var v=U[x[0]]; if(v!=null&&(v<-1e-6||v>1.0005)) fail('p_range',code,w,x[1]+' '+rvFmt('p',v)); });
@@ -3678,6 +3695,15 @@ function rvBuild(s){
     if(L&&L.cv!=null&&U.cv!=null&&!rvSame('m',L.cv,U.cv)&&rvSame('m',L.vo||0,U.vo||0)) fail('m_cv_novo',code,w,rvMoney(L.cv)+' → '+rvMoney(U.cv)+' · VOs '+rvMoney(U.vo||0));
     if(du&&!dated[lc+'|'+du]){ dated[lc+'|'+du]=1; if(du>today) fail('d_date',code,pname(code),'data date '+d2(du)+' is in the future'); else if(latest>du) fail('d_date',code,pname(code),'data date '+d2(du)+' is older than the latest report ('+d2(latest)+')'); }
   });
+  /* V506: overall check of each project: its forecast finish is the latest forecast finish of its packages (packages added by this upload are left out) */
+  Object.keys(PJ).forEach(function(lc){ var J=PJ[lc], du=J.du; if(!du) return; var prev={}, lastP='';
+    P.forEach(function(r){ if(String(r.code).toLowerCase()!==lc) return; var rd=toISO(r.date)||''; if(!rd||rd>=du) return; var skip=false; try{ skip=isSep(r)||isNoInfo(r); }catch(e){} if(skip) return; var v=rvVals(r); if(!v||!v.ff) return; var k=svN(r.pkg); if(!prev[k]||rd>prev[k].d) prev[k]={d:rd,ff:v.ff}; if(rd>lastP) lastP=rd; });
+    if(!lastP) return; var per=dayDiff(lastP,du); if(per<=0) return; var bef='', aft='';
+    Object.keys(prev).forEach(function(k){ if(prev[k].ff>bef) bef=prev[k].ff; var nf=J.pk[k]&&J.pk[k].ff?J.pk[k].ff:prev[k].ff; if(nf>aft) aft=nf; });
+    if(!bef||!aft) return; var dd=dayDiff(bef,aft); cj=J.rm.slice(0,3).join(' · ');
+    var tx=d2(bef)+' → '+d2(aft)+' ('+(dd>0?'+':'−')+Math.abs(dd)+' days in a '+per+'-day reporting period since '+d2(lastP)+')';
+    if(dd>per) fail('d_pslip',J.code,pname(J.code)+' · whole project',tx); else if(-dd>per) fail('d_prec',J.code,pname(J.code)+' · whole project',tx); });
+  cj='';
   /* concerns, submittals, quality, manpower: compared with the dashboard before the upload */
   var S=rvSnaps(d), b=S.b, a=S.a, chK={};
   ulDiff(b,a).filter(function(c){ return c.sec==='concern'; }).forEach(function(c){ add('con',Object.assign({},c,{flag:c.flag||''})); M.con.push(c); });
@@ -3730,7 +3756,7 @@ function rvProgTab(M){
   var h='<div class="rvtw"><table class="rvt"><thead><tr><th>Item</th><th class="n c">Last report</th><th class="n">In the database</th><th class="n">This upload</th><th class="n">Change</th></tr></thead><tbody>';
   ch.forEach(function(r){
     h+='<tr class="rvpk"><td colspan="5"><b>'+esc(r.pkg)+'</b>'+(mp?' · '+esc(pname(r.code)):'')+' <span class="rvmut">· last report '+(r.ld?d2(r.ld):'none')+' · data date '+d2(r.du)+'</span>'+(r.isNew?' <span class="rvtg g">new package</span>':'')+(r.db&&r.nch?' <span class="rvtg r">replaces the database row</span>':'')+'</td></tr>';
-    r.cells.forEach(function(c){ h+='<tr><td>'+esc(c.lab)+(c.att?' <span class="rvtg w">'+esc(c.att)+'</span>':'')+'</td><td class="n c">'+rvFmt(c.t,c.last)+'</td><td class="n rvmut">'+(r.db?rvFmt(c.t,c.dbv):'—')+'</td><td class="n'+(c.ch||r.isNew?' ch':'')+'">'+rvFmt(c.t,c.up)+'</td><td class="n '+(c.dl[1]||'')+'">'+(r.isNew?'new':c.ch?esc(c.dl[0]):'<span class="rvmut">same</span>')+'</td></tr>'; }); });
+    r.cells.forEach(function(c){ h+='<tr'+(c.cf?' class="rvfl"':'')+'><td>'+esc(c.lab)+(c.cf?' <span class="rvtg r">'+esc(c.cf)+'</span>':'')+(c.att?' <span class="rvtg w">'+esc(c.att)+'</span>':'')+'</td><td class="n c">'+rvFmt(c.t,c.last)+'</td><td class="n rvmut">'+(r.db?rvFmt(c.t,c.dbv):'—')+'</td><td class="n'+(c.ch||r.isNew?' ch':'')+'">'+rvFmt(c.t,c.up)+'</td><td class="n '+(c.dl[1]||'')+'">'+(r.isNew?'new':c.ch?esc(c.dl[0]):'<span class="rvmut">same</span>')+'</td></tr>'; }); });
   if(same.length) h+='<tr><td colspan="5" class="rvmut">'+same.length+' package'+(same.length>1?'s':'')+' unchanged: '+esc(same.map(function(r){ return r.pkg; }).slice(0,12).join(', '))+(same.length>12?' …':'')+'</td></tr>';
   return h+'</tbody></table></div><p class="rvnote">Yellow = changed by this upload. “In the database” is the row already saved for the same data date (approving replaces it); “—” means there is none yet. The change is measured against the database row when there is one, otherwise against the last report.</p>';
 }
@@ -3740,9 +3766,9 @@ function rvTrkTab(L,empty){ if(!L.length) return '<div class="ulnone">'+empty+'<
   return '<div class="rvtw"><table class="rvt"><thead><tr><th>Item</th><th class="n c">Last report / database</th><th class="n">This upload</th><th class="n">Change</th></tr></thead><tbody>'+L.map(function(r){
     return '<tr class="rvpk"><td colspan="4"><b>'+esc(r.item)+'</b> <span class="rvmut">· '+esc(r.grp)+(r.code?' · '+esc(pname(r.code)):'')+'</span>'+(r.isNew?' <span class="rvtg g">new</span>':'')+'</td></tr>'+r.cells.map(function(c){ var dd=c.from==null?null:c.to-c.from; return '<tr><td>'+esc(c.lab)+'</td><td class="n c">'+(c.from==null?'—':c.from)+'</td><td class="n'+(c.ch||r.isNew?' ch':'')+'">'+c.to+'</td><td class="n">'+(r.isNew?'new':c.ch?(dd>=0?'+':'−')+Math.abs(dd):'<span class="rvmut">same</span>')+'</td></tr>'; }).join(''); }).join('')+'</tbody></table></div>'; }
 function rvAllTab(M){ return '<div class="rvtw"><table class="rvt"><thead><tr><th>Sheet</th><th>Project</th><th>Package / item</th><th>Data date</th><th>Result</th></tr></thead><tbody>'+M.rows.map(function(r){ return '<tr><td>'+esc(r.sh)+'</td><td>'+esc(pname(r.code))+'</td><td>'+esc(r.item)+'</td><td>'+(r.d?d2(r.d):'')+'</td><td class="'+(r.res==='unchanged'||r.res==='listed'?'rvmut':'')+'">'+esc(r.res)+'</td></tr>'; }).join('')+'</tbody></table></div>'; }
-function rvChkTab(s,M){ var C=chkCfg(), F=M.checks.slice().sort(function(x,y){ return (x.sev==='Error'?0:1)-(y.sev==='Error'?0:1); }), byId={}, hasJ=M.checks.some(function(x){ return x.js; }); F.forEach(function(x){ byId[x.id]=1; });
+function rvChkTab(s,M){ var C=chkCfg(), F=M.checks.slice().sort(function(x,y){ return (x.sev==='Error'?0:1)-(y.sev==='Error'?0:1); }), byId={}, hasJ=M.checks.some(function(x){ return x.js||x.nj; }); F.forEach(function(x){ byId[x.id]=1; });
   var h='<div class="rvtw"><table class="rvt"><thead><tr><th style="width:84px">Result</th><th>Check</th><th>Where</th><th>Values</th>'+(hasJ?'<th>Site justification (from the file)</th>':'')+'</tr></thead><tbody>';
-  F.forEach(function(x){ var L=CHK_LIST.filter(function(y){ return y[0]===x.id; })[0]; h+='<tr><td><span class="rvsv '+(x.sev==='Error'?'e':'w')+'">'+x.sev+'</span>'+(x.js?'<div style="margin-top:4px"><span class="rvsv g">Justified</span></div>':'')+'</td><td><b>'+esc(chkTitle(L,C))+'</b></td><td>'+esc(x.where)+'</td><td class="rvnum">'+esc(x.vals)+'</td>'+(hasJ?'<td>'+(x.js?'<div class="rvjs">'+esc(String(x.js).slice(0,600))+'</div>':'<span class="rvmut">—</span>')+'</td>':'')+'</tr>'; });
+  F.forEach(function(x){ var L=CHK_LIST.filter(function(y){ return y[0]===x.id; })[0]; h+='<tr><td><span class="rvsv '+(x.sev==='Error'?'e':'w')+'">'+x.sev+'</span>'+(x.js?'<div style="margin-top:4px"><span class="rvsv g">Justified</span></div>':x.nj?'<div style="margin-top:4px"><span class="rvsv n">No justification</span></div>':'')+'</td><td><b>'+esc(chkTitle(L,C))+'</b></td><td>'+esc(x.where)+'</td><td class="rvnum">'+esc(x.vals)+'</td>'+(hasJ?'<td>'+(x.js?'<div class="rvjs">'+esc(String(x.js).slice(0,600))+'</div>':'<span class="rvmut">—</span>')+'</td>':'')+'</tr>'; });
   var ok=CHK_LIST.filter(function(L){ return !byId[L[0]]; });
   h+='</tbody></table></div>';
   if(!F.length) h='<div class="rvallok">✓ All '+CHK_LIST.filter(function(L){ return !C.off[L[0]]; }).length+' checks passed.</div>';
@@ -4461,7 +4487,10 @@ function phThumbs(box){
   box.querySelectorAll('img[data-phid]').forEach(function(im){ if(PH.thumbs[im.getAttribute('data-phid')]){ im.src=PH.thumbs[im.getAttribute('data-phid')]; } else if(PH.io) PH.io.observe(im); else phThumb(im); });
 }
 async function phThumb(im){
-  var id=im.getAttribute('data-phid'); try{ var u=await phBlob(id,true); im.src=u; }catch(e){ im.alt='Could not load'; }
+  var id=im.getAttribute('data-phid'); try{ var u=await phBlob(id,true); im.src=u; }catch(e){
+    /* V504: a photo deleted from Google Drive (the relay answers 410) leaves the gallery instead of showing "Could not load" */
+    if(/\b410\b/.test((e&&e.message)||'')){ var f=im.closest('figure'); if(f) f.remove(); Object.keys(PH.list).forEach(function(k){ if(PH.list[k]&&PH.list[k].items) PH.list[k].items=PH.list[k].items.filter(function(x){ return x.id!==id; }); }); return; }
+    im.alt='Could not load'; }
 }
 async function phBlob(id,thumb){
   var k=id+(thumb?'':'~full'); if(PH.thumbs[k]) return PH.thumbs[k];
@@ -6379,7 +6408,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V503',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V506',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6431,7 +6460,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V503',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V506',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -8242,6 +8271,173 @@ function applyPori(){
 }
 ['printOri','printOri2'].forEach(function(i){ var e=document.getElementById(i); if(e) e.addEventListener('change',function(){ PORI=e.value==='p'?'p':'l'; try{ localStorage.setItem('kec.pori.v1',PORI); }catch(x){} applyPori(); }); });
 applyPori();
+/* ===== V505: Summary print by program (design A1: program bands). A3 table or presentation slides. The choices are remembered on this device and can be saved as named sets; the same window works on phone and web. ===== */
+var SPK='kec.sp.v1', SPS='kec.sp.sets.v1';
+var SPF=[['cv','Budget cost'],['vo','VOs'],['rv','Revised budget'],['pot','Potential values'],['etc','Estimate to complete'],['pl','Plan %'],['ac','Progress %'],['ps','Plan start'],['pf','Plan finish'],['ff','Expected finish']];
+var SPD={fmt:'a3',f:{cv:1,vo:1,rv:1,pot:1,etc:1,pl:1,ac:1,ps:1,pf:1,ff:1},tot:1,pkg:0,late:1,unit:'m',pj:null};
+var SP={cfg:null,sets:{},B:null,css:false};
+function spLoad(){
+  var o=null; try{ o=JSON.parse(localStorage.getItem(SPK)||'null'); }catch(e){}
+  SP.cfg=Object.assign({},SPD,o||{}); SP.cfg.f=Object.assign({},SPD.f,(o&&o.f)||{});
+  if(SP.cfg.pj&&!Array.isArray(SP.cfg.pj)) SP.cfg.pj=null;
+  try{ SP.sets=JSON.parse(localStorage.getItem(SPS)||'{}')||{}; }catch(e){ SP.sets={}; }
+}
+function spSave(){ try{ localStorage.setItem(SPK,JSON.stringify(SP.cfg)); }catch(e){} }
+function spSaveSets(){ try{ localStorage.setItem(SPS,JSON.stringify(SP.sets)); }catch(e){} }
+var SP_CSS='#spOv{position:fixed;inset:0;z-index:1500;background:#e9edf3;display:none;flex-direction:column;font-family:Inter,Arial,sans-serif;color:#17202b}#spOv.on{display:flex}'
++'.spbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f2a4a;color:#fff;flex-wrap:wrap}.spbar b{font-size:15px}.spbar .spfl{flex:1}'
++'.spbar button{min-height:40px;padding:0 18px;font:600 14px Inter,Arial,sans-serif;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}.spbar button.sppri{background:#c8963e;border-color:#c8963e;color:#0f2a4a}'
++'.spmain{flex:1;display:flex;min-height:0}.spset{width:340px;flex:none;overflow:auto;background:#fff;padding:12px 16px 24px;border-right:1px solid #d3d9e0;font-size:14px}'
++'.spset h4{margin:16px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#566170}.spset label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}'
++'.spset input[type=checkbox],.spset input[type=radio]{width:18px;height:18px;accent-color:#1d3b5c;flex:none}.spset .spgl{font-weight:700;margin-top:4px}.spset .sppj{padding-left:26px}'
++'.spset select,.spset input[type=text]{min-height:38px;border:1px solid #b9c2cd;padding:0 8px;font:14px Inter,Arial,sans-serif;max-width:100%;box-sizing:border-box}.spset .sprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}'
++'.spset .sprow button{min-height:38px;padding:0 14px;border:1px solid #1d3b5c;background:#fff;color:#1d3b5c;font:600 13px Inter,Arial,sans-serif;cursor:pointer}.spset .spnt{margin-top:14px;font-size:12.5px;color:#566170;line-height:1.5}'
++'.spview{flex:1;overflow:auto;padding:16px;min-width:0}'
++'.sppage{background:#fff;margin:0 auto 16px;box-shadow:0 2px 10px rgba(0,0,0,.25);box-sizing:border-box;padding:48px 56px 36px;display:flex;flex-direction:column;overflow:hidden;color:#17202b;font-family:Inter,Arial,sans-serif;font-size:16px}'
++'.sppage.spsl{padding:28px 36px 20px;font-size:13px}'
++'.sphd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1d3b5c;padding-bottom:12px;margin-bottom:12px}.sphd h1{margin:0;font-size:2.3em;color:#1d3b5c;line-height:1.1;font-weight:700}.sphd .spsb{margin-top:4px;color:#566170;font-size:1.1em}.sphd .sprt{text-align:right;color:#566170;font-size:.95em;line-height:1.4}'
++'table.sptb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sptb th{white-space:normal;font-size:.92em;text-align:right;padding:6px 10px;border-bottom:2px solid #1d3b5c;vertical-align:bottom}.sptb th.spl{text-align:left}'
++'.sptb td{padding:6px 10px;border-bottom:1px solid #d3d9e0;vertical-align:middle}.sptb td.spn,.sptb td.spq{text-align:right}.sptb td.spd{text-align:left;white-space:nowrap}.sptb td.spn{white-space:nowrap}'
++'.sptb tr.spb td{background:#e4eaf1;font-weight:700;border-top:2px solid #1d3b5c;border-bottom:1px solid #b9c4d1}.sptb tr.spb td:first-child{color:#1d3b5c;font-size:1.08em;text-transform:uppercase}.sptb tr.spb small{font-weight:400;text-transform:none;color:#566170;font-size:.8em}'
++'.sptb tr.spp td{font-weight:600}.sptb tr.spp td:first-child{padding-left:26px}.sptb tr.spk td{background:#f3f5f8;font-size:.92em}.sptb tr.spk td:first-child{padding-left:46px}'
++'.sptb tr.spg td{background:#1d3b5c;color:#fff;font-weight:700;border:0;padding-top:10px;padding-bottom:10px}.sptb td.splt{color:#a33a2a;font-weight:700}'
++'.spbr{height:6px;background:#e3e8ee;margin-top:4px}.spbr i{display:block;height:6px}.spbr i.spbp{background:#7b8da3}.spbr i.spba{background:#17705f}'
++'.spft{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:20px;font-size:.88em;color:#566170;flex-wrap:wrap}.spft .splg{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.spft .spsw{display:inline-block;width:24px;height:6px;margin-right:6px;vertical-align:middle}'
++'.sppage.spsl .sptb td,.sppage.spsl .sptb th{padding:5px 6px}@media (max-width:820px){.spmain{flex-direction:column}.spset{width:auto;max-height:48%;border-right:0;border-bottom:1px solid #d3d9e0}}'
++'@media print{body.printsp>*:not(#spOv){display:none!important}body.printsp #spOv{position:static!important;display:block!important;background:#fff!important}body.printsp .spbar,body.printsp .spset{display:none!important}body.printsp .spmain{display:block!important}body.printsp .spview{overflow:visible!important;padding:0!important}body.printsp #spPages{zoom:1!important}body.printsp .sppage{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}body.printsp .sppage:last-child{break-after:auto;page-break-after:auto}}';
+/* ---- data: one entry per program (company order, then name), each with its projects; costs come from the same functions as the Overview and the site view ---- */
+function spBase(){
+  var cut=state.cutoff||model.snaps[model.snaps.length-1];
+  var rows=rowsAt(state.cutoff).filter(inScope).map(function(r){ return derive(r,state.cutoff); }).filter(function(r){ return HIDE_PROJ.indexOf(r.code)<0; });
+  var pg=groupBy(rows,function(r){ return prog(r.code); },true);
+  pg.sort(function(x,y){ var a=CO_ORDER.indexOf(coOf(x.rows[0].code)), b=CO_ORDER.indexOf(coOf(y.rows[0].code)); a=a<0?99:a; b=b<0?99:b; return a-b||(x.name<y.name?-1:x.name>y.name?1:0); });
+  var anyX=false;
+  var progs=pg.map(function(g){
+    var projs=groupBy(g.rows,function(r){ return r.code; }).map(function(p){
+      var a=p.a, pv=null, eac=null, ax=false;
+      try{ var FV=finOf(p.rows,cut,true); if(FV&&FV.lines.length) FV.lines.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) ax=true; pv=(pv||0)+(l.pvoS||0); eac=(eac||0)+(l.eacS||0); }); }catch(e){}
+      if(ax) anyX=true;
+      var base=(ax&&eac>0)?eac:a.rv;
+      var pk=p.rows.slice().sort(function(x,y){ return (y.rv||0)-(x.rv||0); }).map(function(r){ return {name:r.pkg,cv:r.cv,vo:r.vo,rv:r.rv,pot:null,etc:null,pl:r.rv>0?r.pv/r.rv:null,ac:r.rv>0?r.ev/r.rv:null,ps:r.ps,pf:r.pf,ff:r.ff}; });
+      return {code:p.name,name:pname(p.name),rows:p.rows,pk:pk,cv:a.cv,vo:a.vo,rv:a.rv,gc:a.gc,pot:ax?pv:null,etc:base-a.gc,pl:a.plan,ac:a.act,ps:a.start,pf:a.pf,ff:a.ff};
+    });
+    return {name:g.name,projs:projs};
+  });
+  return {cut:cut,cutTxt:xpLong(cut),progs:progs,anyX:anyX};
+}
+function spSum(ps,a){
+  var o={cv:0,vo:0,rv:0,etc:0,pot:null,pl:a.plan,ac:a.act,ps:a.start,pf:a.pf,ff:a.ff};
+  ps.forEach(function(p){ o.cv+=p.cv||0; o.vo+=p.vo||0; o.rv+=p.rv||0; o.etc+=p.etc||0; if(p.pot!=null) o.pot=(o.pot||0)+p.pot; });
+  return o;
+}
+function spBuild(B,c){
+  var sel=null; if(c.pj){ sel={}; c.pj.forEach(function(k){ sel[k]=1; }); }
+  var progs=[], all=[], ps0=[];
+  B.progs.forEach(function(g){
+    var ps=g.projs.filter(function(p){ return !sel||sel[p.code]; }); if(!ps.length) return;
+    var rows=[]; ps.forEach(function(p){ rows=rows.concat(p.rows); ps0.push(p); });
+    all=all.concat(rows); progs.push({name:g.name,projs:ps,tot:spSum(ps,agg(rows,B.cut,true))});
+  });
+  return {progs:progs,grand:all.length?spSum(ps0,agg(all,B.cut,true)):null,n:ps0.length};
+}
+/* ---- rendering ---- */
+function spM(n,u){ if(typeof accNoMoney==='function'&&accNoMoney()) return '•••'; if(n==null||isNaN(n)) return 'n/a'; return u==='f'?Math.round(n).toLocaleString('en-US'):(n/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+function spTd(f,o,c,lvl){
+  if(f==='cv'||f==='vo'||f==='rv'||f==='pot'||f==='etc'){ var v=o[f]; return '<td class="spn">'+(v==null?(lvl==='pkg'?'–':'n/a'):spM(v,c.unit))+'</td>'; }
+  if(f==='pl'||f==='ac'){ var x=o[f]; if(x==null||isNaN(x)) return '<td class="spq">–</td>'; return '<td class="spq">'+pct(x)+((lvl==='proj')?'<div class="spbr"><i class="'+(f==='pl'?'spbp':'spba')+'" style="width:'+Math.max(0,Math.min(100,x*100))+'%"></i></div>':'')+'</td>'; }
+  var dt=o[f], late=(f==='ff'&&c.late&&o.ff&&o.pf&&o.ff>o.pf);
+  return '<td class="spd'+(late?' splt':'')+'">'+(dt?d2(dt):'–')+'</td>';
+}
+function spPages(D,c,B,capIn,fs){
+  var sl=c.fmt==='sl', W=sl?1280:1587, H=sl?720:1122, on=SPF.filter(function(f){ return c.f[f[0]]; }), nc=on.length+1;
+  if(!D.n) return '<p style="padding:30px;font:15px Inter,Arial,sans-serif">No project is selected.</p>';
+  var items=[];
+  D.progs.forEach(function(g){
+    items.push({k:'band',g:g,w:.85,need:1.85});
+    g.projs.forEach(function(p){ items.push({k:'proj',p:p,w:1,need:1}); if(c.pkg) p.pk.forEach(function(r){ items.push({k:'pkg',r:r,w:.75,need:.75}); }); });
+  });
+  if(c.tot) items.push({k:'grand',w:1.2,need:1.2});
+  var cap=capIn||(sl?13:22), pages=[], cur=[], used=0, curG=null;
+  items.forEach(function(it){
+    if(it.k==='band') curG=it.g;
+    if(used+it.need>cap&&cur.length){ pages.push(cur); cur=[]; used=0; if(it.k!=='band'&&it.k!=='grand'&&curG){ cur.push({k:'cont',g:curG}); used+=.85; } }
+    cur.push(it); used+=it.w;
+  });
+  if(cur.length) pages.push(cur);
+  var head='<tr><th class="spl">Program / Project</th>'+on.map(function(f){ return '<th'+(f[0]==='ps'||f[0]==='pf'||f[0]==='ff'?' class="spl"':'')+'>'+f[1]+'</th>'; }).join('')+'</tr>';
+  var potNote=(c.f.pot&&!B.anyX)?'Potential values: not in the contracts file yet (shown as n/a).':'';
+  var unitTxt=c.unit==='f'?'SAR':'SAR millions';
+  return pages.map(function(pg,i){
+    var body=pg.map(function(it){
+      if(it.k==='cont') return '<tr class="spb"><td colspan="'+nc+'">'+esc(it.g.name)+' <small>· continued</small></td></tr>';
+      if(it.k==='band'){ var g=it.g, multi=g.projs.length>1; return '<tr class="spb"><td>'+esc(g.name)+' <small>· '+g.projs.length+(multi?' projects':' project')+'</small></td>'+(multi?on.map(function(f){ return spTd(f[0],g.tot,c,'band'); }).join(''):'<td colspan="'+on.length+'"></td>')+'</tr>'; }
+      if(it.k==='proj') return '<tr class="spp"><td>'+esc(it.p.name)+'</td>'+on.map(function(f){ return spTd(f[0],it.p,c,'proj'); }).join('')+'</tr>';
+      if(it.k==='pkg') return '<tr class="spk"><td>'+esc(it.r.name)+'</td>'+on.map(function(f){ return spTd(f[0],it.r,c,'pkg'); }).join('')+'</tr>';
+      var G=D.grand; return '<tr class="spg"><td>Grand total'+(D.progs.length>1?' (all programs)':'')+'</td>'+on.map(function(f){ var k=f[0]; if(k==='ps'||k==='pf'||k==='ff') return '<td class="spd">–</td>'; return spTd(k,G,{unit:c.unit,late:0},'grand'); }).join('')+'</tr>';
+    }).join('');
+    return '<section class="sppage'+(sl?' spsl':'')+'" style="width:'+W+'px;height:'+H+'px'+(fs?';font-size:'+fs+'px':'')+'"><div class="sphd"><div><h1>Project summary by program</h1><div class="spsb">KEC Project Controls · Data date: '+esc(B.cutTxt)+' · Values in '+unitTxt+'</div></div><div class="sprt">Dashboard '+esc(APP_VER)+' TEST<br>Page '+(i+1)+' of '+pages.length+'</div></div>'
+      +'<table class="sptb"><thead>'+head+'</thead><tbody>'+body+'</tbody></table>'
+      +'<div class="spft"><div class="splg"><span><i class="spsw" style="background:#7b8da3"></i>Plan %</span><span><i class="spsw" style="background:#17705f"></i>Progress %</span>'+(c.late?'<span style="color:#a33a2a;font-weight:700">Red date = expected finish later than plan finish</span>':'')+'</div><div>Program % weighted by value · program dates: earliest start, latest finish'+(potNote?' · '+esc(potNote):'')+'</div></div></section>';
+  }).join('');
+}
+function spSet(B,c){
+  var h='<h4>Format</h4><label><input type="radio" name="spfmt" value="a3"'+(c.fmt!=='sl'?' checked':'')+'>A3 table (landscape)</label><label><input type="radio" name="spfmt" value="sl"'+(c.fmt==='sl'?' checked':'')+'>Presentation slides (16:9)</label>';
+  h+='<h4>Information to include</h4>'+SPF.map(function(f){ return '<label><input type="checkbox" data-spf="'+f[0]+'"'+(c.f[f[0]]?' checked':'')+'>'+f[1]+'</label>'; }).join('');
+  h+='<h4>Options</h4><label><input type="checkbox" data-spo="tot"'+(c.tot?' checked':'')+'>Total row</label><label><input type="checkbox" data-spo="pkg"'+(c.pkg?' checked':'')+'>Package level</label><label><input type="checkbox" data-spo="late"'+(c.late?' checked':'')+'>Highlight late finish</label>';
+  h+='<h4>Values</h4><label><input type="radio" name="spun" value="m"'+(c.unit!=='f'?' checked':'')+'>Millions (SAR M)</label><label><input type="radio" name="spun" value="f"'+(c.unit==='f'?' checked':'')+'>Full amount (SAR)</label>';
+  h+='<h4>Projects</h4><label><input type="radio" name="sppj" value="all"'+(!c.pj?' checked':'')+'>All projects (as filtered on the dashboard)</label><label><input type="radio" name="sppj" value="pick"'+(c.pj?' checked':'')+'>Choose projects</label>';
+  if(c.pj){ var sel={}; c.pj.forEach(function(k){ sel[k]=1; });
+    h+=B.progs.map(function(g,gi){ var n=g.projs.filter(function(p){ return sel[p.code]; }).length; return '<label class="spgl"><input type="checkbox" data-spjp="'+gi+'"'+(n===g.projs.length?' checked':'')+'>'+esc(g.name)+'</label>'+g.projs.map(function(p){ return '<label class="sppj"><input type="checkbox" data-spj="'+esc(p.code)+'"'+(sel[p.code]?' checked':'')+'>'+esc(p.name)+'</label>'; }).join(''); }).join(''); }
+  var names=Object.keys(SP.sets).sort();
+  h+='<h4>Saved sets</h4><div class="sprow"><select id="spSel"><option value="">Choose a set…</option>'+names.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join('')+'</select><button type="button" data-spdl="1">Delete</button></div><div class="sprow"><input type="text" id="spNm" placeholder="Name for this selection" maxlength="40"><button type="button" data-spsv="1">Save</button></div>';
+  h+='<div class="spnt"><b>How the figures are taken</b><br>Budget cost = awarded contract value; VOs = approved variation orders; Revised budget = awarded value + VOs (contracts database, as on the Site view). Potential values = potential VOs (contracts file). Estimate to complete = expected at completion − certified to date (revised value when the file has no expected-at-completion column). Plan %, Progress % and dates are the dashboard figures at the data date.</div>';
+  return h;
+}
+function spRender(){
+  var ov=document.getElementById('spOv'); if(!ov||!SP.B) return; var c=SP.cfg, D=spBuild(SP.B,c);
+  var set=ov.querySelector('#spSet'), st=set.scrollTop; set.innerHTML=spSet(SP.B,c); set.scrollTop=st;
+  var pg=ov.querySelector('#spPages'), sl=c.fmt==='sl', cap=sl?13:22, fs=sl?13:16; pg.style.zoom='1';
+  /* the page capacity and the type size adapt until no page overflows (the same pages are printed) */
+  for(var g=0;g<60;g++){ pg.innerHTML=spPages(D,c,SP.B,cap,fs); var ps=[].slice.call(pg.querySelectorAll('.sppage')), hO=ps.some(function(p){ return p.scrollWidth>p.clientWidth+1; }), vO=ps.some(function(p){ return p.scrollHeight>p.clientHeight+1; }); if(!hO&&!vO) break; if(hO&&fs>9) fs-=.5; else if(vO&&cap>4) cap-=.5; else break; }
+  var W=c.fmt==='sl'?1280:1587, vw=ov.querySelector('#spView').clientWidth-32; pg.style.zoom=String(Math.max(.2,Math.min(1,vw/W)));
+}
+function spOpen(){
+  if(!model||!model.rows&&!model.snaps){ toast('Load the progress data first.',true); return; }
+  spLoad(); SP.B=spBase();
+  if(!SP.css){ var s=document.createElement('style'); s.id='spCss'; s.textContent=SP_CSS; document.head.appendChild(s); SP.css=true; }
+  var ov=document.getElementById('spOv');
+  if(!ov){ ov=document.createElement('div'); ov.id='spOv'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','Summary print by program');
+    ov.innerHTML='<div class="spbar"><b>Summary print by program</b><span class="spfl"></span><button type="button" class="sppri" data-spp="1">Print</button><button type="button" data-spx="1">Close</button></div><div class="spmain"><div class="spset" id="spSet"></div><div class="spview" id="spView"><div id="spPages"></div></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('button'):null; if(!t) return;
+      if(t.hasAttribute('data-spx')){ ov.classList.remove('on'); return; }
+      if(t.hasAttribute('data-spp')){ spPrint(); return; }
+      if(t.hasAttribute('data-spsv')){ var nm=(ov.querySelector('#spNm').value||'').trim(); if(!nm){ toast('Type a name for this selection first.',true); return; } SP.sets[nm]=JSON.parse(JSON.stringify(SP.cfg)); spSaveSets(); spRender(); var sel=ov.querySelector('#spSel'); if(sel) sel.value=nm; toast('Saved “'+nm+'”.'); return; }
+      if(t.hasAttribute('data-spdl')){ var sv=ov.querySelector('#spSel').value; if(!sv||!SP.sets[sv]){ toast('Choose a saved set first.',true); return; } delete SP.sets[sv]; spSaveSets(); spRender(); toast('Deleted “'+sv+'”.'); return; } });
+    ov.addEventListener('change',function(e){ var t=e.target, c=SP.cfg; if(!t||!t.matches) return;
+      if(t.name==='spfmt') c.fmt=t.value==='sl'?'sl':'a3';
+      else if(t.name==='spun') c.unit=t.value==='f'?'f':'m';
+      else if(t.name==='sppj'){ if(t.value==='pick'){ var all=[]; SP.B.progs.forEach(function(g){ g.projs.forEach(function(p){ all.push(p.code); }); }); c.pj=all; } else c.pj=null; }
+      else if(t.hasAttribute('data-spf')) c.f[t.getAttribute('data-spf')]=t.checked?1:0;
+      else if(t.hasAttribute('data-spo')) c[t.getAttribute('data-spo')]=t.checked?1:0;
+      else if(t.hasAttribute('data-spj')){ var k=t.getAttribute('data-spj'), i=c.pj.indexOf(k); if(t.checked&&i<0) c.pj.push(k); else if(!t.checked&&i>=0) c.pj.splice(i,1); }
+      else if(t.hasAttribute('data-spjp')){ var g=SP.B.progs[+t.getAttribute('data-spjp')]; g.projs.forEach(function(p){ var i=c.pj.indexOf(p.code); if(t.checked&&i<0) c.pj.push(p.code); else if(!t.checked&&i>=0) c.pj.splice(i,1); }); }
+      else if(t.id==='spSel'){ if(t.value&&SP.sets[t.value]){ var s=JSON.parse(JSON.stringify(SP.sets[t.value])); SP.cfg=Object.assign({},SPD,s); SP.cfg.f=Object.assign({},SPD.f,s.f||{}); spSave(); spRender(); var se=ov.querySelector('#spSel'); if(se) se.value=t.value; } return; }
+      else return;
+      spSave(); spRender(); });
+    window.addEventListener('resize',function(){ if(ov.classList.contains('on')) spRender(); });
+  }
+  ov.classList.add('on'); spRender();
+}
+function spPrint(){
+  var c=SP.cfg, st=document.getElementById('spPageCss'); if(!st){ st=document.createElement('style'); st.id='spPageCss'; document.head.appendChild(st); }
+  st.textContent='@page{size:'+(c.fmt==='sl'?'1280px 720px':'A3 landscape')+';margin:0}';
+  document.body.classList.add('printsp');
+  var done=function(){ document.body.classList.remove('printsp'); st.textContent=''; window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done); setTimeout(function(){ window.print(); },80);
+}
+['spBtn','spBtn2'].forEach(function(i){ var e=document.getElementById(i); if(e) e.addEventListener('click',function(){ try{ spOpen(); }catch(x){ appErr('Summary print',x); toast('The summary could not be built: '+((x&&x.message)||x),true); } }); });
+
 $('#printBtn').addEventListener('click',function(){ applyPori(); window.print(); });
 $('#printAllBtn').addEventListener('click',function(){ if(state.all){ state.all=false; render(); window.scrollTo({top:0}); return; } state.all=true; render(); setTimeout(function(){ window.print(); },80); });
 var prevTheme, themeSwapped=false;
@@ -10086,7 +10282,9 @@ async function pvRotate(q,dir){
 /* ----- photo controls in the preview ----- */
 function pvOwner(si,ci){ var s=(RP.cfg.slides||[])[si]; if(!s) return null; var t=ci>=0?(s.cards||[]).filter(cardOk)[ci]:s; if(t) t.ph=t.ph||[]; return t; }
 async function pvStore(file){ var o=await shrink(file), id=uid(); RP.ph[id]=o.data; try{ await accCall('PUT','/report-photo',{id:id,data:o.data},30000); }catch(e){ RP.pvLocal=1; } return {id:id,w:o.w,h:o.h}; }
-function pvDrop(p){ if(!p) return; phTomb(p.oid); phTomb(p.id); if(p.oid){ delete RP.ph[p.oid]; accCall('PUT','/report-photo',{id:p.oid,data:null},15000).catch(function(){}); } delete RP.ph[p.id]; accCall('PUT','/report-photo',{id:p.id,data:null},15000).catch(function(){}); }
+/* V504: a stored report photo is deleted only when no other slide of the progress report or the ExCom report still uses it (the ExCom report was created sharing the progress report's photos) */
+function pvRefN(key,skip){ if(!key) return 0; var root=RP.xm?RP.full:RP.cfg, n=0, seen=function(list){ (list||[]).forEach(function(q){ if(q&&q!==skip&&(q.id===key||q.k===key||q.oid===key)) n++; }); }, walk=function(c){ ((c&&c.slides)||[]).forEach(function(s){ seen(s.ph); (s.cards||[]).forEach(function(cd){ seen(cd.ph); }); }); }; walk(root); if(root&&root.excom&&root.excom!==root) walk(root.excom); return n; }
+function pvDrop(p){ if(!p) return; if(p.oid&&!pvRefN(p.oid,p)){ phTomb(p.oid); delete RP.ph[p.oid]; accCall('PUT','/report-photo',{id:p.oid,data:null},15000).catch(function(){}); } if(!pvRefN(p.id,p)){ phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{id:p.id,data:null},15000).catch(function(){}); } }
 async function pvCleanRun(btn){
   var si=+btn.getAttribute('data-si'), all=btn.getAttribute('data-pv')==='cleanall', list=[];
   if(all) return pvCleanGlobal(btn);
