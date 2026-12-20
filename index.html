@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V506</title>
+<title>TEST · KEC Project Controls Dashboard · V508</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V506</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V508</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V506';
+var APP_VER='V508';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3376,6 +3376,10 @@ var UL={entries:[],subs:[],snap:null,loaded:false,loading:false,tab:'',sel:'',bu
 var UL_KEY='kec.ulog.v1', UL_SEC=['p','c','e1','e2','q','m'];
 function ulRelay(){ return !!(ACC.need&&ACC.token&&LIVE&&LIVE.relay); }
 function ulAdmin(){ return ACC.need?!!(ACC.user&&ACC.user.admin):true; }
+/* V508: a user with update access can be given the Review inbox, Weekly tracker, Weekly history and Progress photos for the projects set for him: view, or view + approve/reject (User access) */
+function ulUp(){ if(!ACC.need) return 'act'; var u=ACC.user; if(!u) return 'off'; if(u.admin) return 'act'; return u.up==='act'||u.up==='view'?u.up:'off'; }
+function ulView(){ return ulUp()!=='off'; }
+function ulAct(){ return ulUp()==='act'; }
 function ulIso(v){ return toISO(v)||''; }
 function ulK(){ return Array.prototype.slice.call(arguments).map(function(x){ return String(x==null?'':x).trim().toLowerCase(); }).join('|'); }
 function ulHash(o){ var s=JSON.stringify(o), h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(16)+'-'+s.length; }
@@ -3430,7 +3434,7 @@ async function ulLoad(force){
   try{
     if(ulRelay()){
       var j=await accCall('GET','/update-log',null,25000); UL.entries=j.entries||[]; UL.subs=j.subs||[]; UL.snap=j.snap||null; UL.err='';
-      if(ulAdmin()){ try{ SU.admin=await accCall('GET','/site-admin',null,30000); setTimeout(function(){ ulSiteDiffs().then(function(n){ if(n&&(state.page==='updates'||state.page==='notes')) render(); }).catch(function(){}); },50); }catch(e){} } /* V469: not waited for */
+      if(ulView()){ try{ SU.admin=await accCall('GET','/site-admin',null,30000); setTimeout(function(){ ulSiteDiffs().then(function(n){ if(n&&(state.page==='updates'||state.page==='notes')) render(); }).catch(function(){}); },50); }catch(e){} } /* V469: not waited for */
     } else { var l=ulLocal(); UL.entries=l.entries; UL.subs=[]; UL.snap=l.snap; UL.err=''; }
   }catch(e){ UL.err=(e&&e.status===404)?'The relay does not keep an update log yet. Deploy relay V24. Master updates are recorded in this browser only.':((e&&e.message)||'Could not load the update log'); var l2=ulLocal(); UL.entries=l2.entries; UL.snap=l2.snap; }
   UL.loaded=true; UL.loading=false;
@@ -3806,7 +3810,7 @@ function rjPanel(id,M){ var R=RJ[id]||(RJ[id]={sel:{},note:''}), L=rsnList(), h=
     '<div class="rjg2"><div>'+L.slice(0,h).map(function(x,i){ return one(x,i); }).join('')+'</div><div>'+L.slice(h).map(function(x,i){ return one(x,i+h); }).join('')+'</div></div>'+
     iss+'<textarea id="rjn-'+esc(id)+'" data-rjn="'+esc(id)+'" placeholder="Note to the site team (optional; required when Other is ticked)">'+esc(R.note||'')+'</textarea>'+
     '<div class="rjf"><button type="button" class="btn rjb" data-ulrej="'+esc(id)+'">'+rjBtnTxt(id)+'</button><span class="rjm">The reasons list is edited in Check settings (web and phone).</span></div></div>'; }
-function rvActions(s,M){ var op=RJ[s.id]&&RJ[s.id].open; return '<div class="ulact">'+(M&&M.nErr?'<label class="rvok"><input type="checkbox" id="rvok-'+esc(s.id)+'"'+(RV.ok[s.id]?' checked':'')+'> I checked the failed checks</label>':'')+'<button type="button" class="btn pri" data-ulapp="'+s.id+'">Approve selected projects</button><button type="button" class="btn" data-rjopen="'+esc(s.id)+'">'+(op?'Cancel reject':'Reject…')+'</button></div>'+(op?rjPanel(s.id,M):''); }
+function rvActions(s,M){ if(!ulAct()||s.noAct) return '<div class="ulact"><span class="rvmut">'+(s.noAct?'This update also covers projects outside your access. An administrator decides it.':'View only: an administrator approves or rejects.')+'</span></div>'; var op=RJ[s.id]&&RJ[s.id].open; return '<div class="ulact">'+(M&&M.nErr?'<label class="rvok"><input type="checkbox" id="rvok-'+esc(s.id)+'"'+(RV.ok[s.id]?' checked':'')+'> I checked the failed checks</label>':'')+'<button type="button" class="btn pri" data-ulapp="'+s.id+'">Approve selected projects</button><button type="button" class="btn" data-rjopen="'+esc(s.id)+'">'+(op?'Cancel reject':'Reject…')+'</button></div>'+(op?rjPanel(s.id,M):''); }
 document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-rjopen]'); if(!t) return; var id=t.getAttribute('data-rjopen'); RJ[id]=RJ[id]||{sel:{},note:''}; RJ[id].open=!RJ[id].open; if(RJ[id].open&&!WT.loaded&&!WT.busy&&ACC.need) wtLoad(); render(); setTimeout(function(){ var p=document.getElementById('rjn-'+id); if(p&&p.closest) { var c=p.closest('.rjp'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest'}); } },50); });
 document.addEventListener('change',function(e){ var t=e.target; if(!t||!t.getAttribute) return; var ki=t.getAttribute('data-rji'); if(ki){ var pi=ki.split('|'), Ri=RJ[pi[0]]=RJ[pi[0]]||{sel:{},note:''}; (Ri.iss=Ri.iss||{})[+pi[1]]=t.checked; var bi=document.querySelector('[data-ulrej="'+pi[0]+'"]'); if(bi) bi.textContent=rjBtnTxt(pi[0]); return; } var k=t.getAttribute('data-rjr'); if(!k) return; var p=k.split('|'), R=RJ[p[0]]=RJ[p[0]]||{sel:{},note:''}; R.sel[+p[1]]=t.checked; var b=document.querySelector('[data-ulrej="'+p[0]+'"]'); if(b) b.textContent=rjBtnTxt(p[0]); });
 document.addEventListener('input',function(e){ var t=e.target; if(!t||!t.getAttribute) return; var id=t.getAttribute('data-rjn'); if(id){ (RJ[id]=RJ[id]||{sel:{},note:''}).note=t.value; } });
@@ -3860,7 +3864,7 @@ document.addEventListener('change',function(e){ var t=e.target; if(!t) return;
   if(t.id&&t.id.indexOf('rvok-')===0) RV.ok[t.id.slice(5)]=t.checked; });
 
 function ulReview(){
-  if(!ulAdmin()) return '';
+  if(!ulView()) return '';
   var subs=((SU.admin&&SU.admin.subs)||[]).filter(function(s){ return s.status==='pending'; });
   if(!ulRelay()) return '<div class="ulsub">Without sign-in there is no approval step: uploads are applied directly in this browser.</div>';
   if(!WT.loaded&&!WT.busy&&ACC.need) wtLoad();
@@ -3869,9 +3873,9 @@ function ulReview(){
 }
 function ulPage(){
   if(!UL.loaded) ulLoad();
-  var adm=ulAdmin(), tabs=(adm?[['review','Review inbox'],['week','Weekly tracker'],['hist','Weekly history'],['ph','Progress photos']]:[]).concat([['log','Update log'],['cov','Coverage']]);
+  var adm=ulAdmin(), vw=ulView(), tabs=(vw?[['review','Review inbox'],['week','Weekly tracker'],['hist','Weekly history'],['ph','Progress photos']]:[]).concat([['log','Update log'],['cov','Coverage']]);
   if(!UL.tab||!tabs.some(function(t){ return t[0]===UL.tab; })) UL.tab=tabs[0][0];
-  var pend=adm&&SU.admin?(SU.admin.subs||[]).filter(function(s){ return s.status==='pending'; }).length:0;
+  var pend=vw&&SU.admin?(SU.admin.subs||[]).filter(function(s){ return s.status==='pending'; }).length:0;
   var body=UL.tab==='week'?wtWeekTab():UL.tab==='hist'?wtHistTab():UL.tab==='ph'?ptTab():!UL.loaded?'<div class="ulsub">Loading…</div>':UL.tab==='review'?ulReview():UL.tab==='log'?ulLog():ulCoverage();
   return '<h2 class="pgtitle sm">Updates</h2><p class="pgsub">What changed, who changed it, and what is waiting for review · cut-off '+d2(state.cutoff)+'</p>'+
     '<div class="ultabs">'+tabs.map(function(t){ return '<button type="button" class="ultab'+(UL.tab===t[0]?' on':'')+'" data-ultab="'+t[0]+'">'+t[1]+(t[0]==='review'&&pend?' <span class="dcn">'+pend+'</span>':'')+'</button>'; }).join('')+'<span class="sp"></span>'+(adm&&ACC.need?suToSel('suToUl')+' ':'')+(adm&&ACC.need?'<label class="pnbset">Check for approvals <select id="pnbSel">'+[['1','every minute'],['2','every 2 min'],['5','every 5 min'],['10','every 10 min'],['0','off']].map(function(o){ return '<option value="'+o[0]+'"'+(String(pnbMin())===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label>':'')+'<button type="button" class="btn" data-ulrefresh="1">Refresh</button></div>'+
@@ -3935,15 +3939,15 @@ function ptTab(){ var hd=wtHead(); if(hd) return hd;
     '<div class="ptkpi"><span>MISSED 2+ OF LAST 5 WEEKS</span><b class="'+(bad?'r':'g')+'">'+bad+'</b>project'+(bad===1?'':'s')+'</div></div>';
   var all=missing.filter(function(c){ return wtContacts(c).to.length; });
   h+='<div class="card plain ptc"><div class="pth"><h3>Photos uploaded per project, by week <small>weeks end on the data date ('+esc(WT_DOW[wtCfg().dataDow])+') · minimum '+C.min+' a week</small></h3><div class="ptb">'+
-    (all.length?'<a class="wtbtn pri" href="'+esc(ptMail(all,K.open).href)+'" data-ptremall="'+esc(all.join('|'))+'">✉ Remind all missing ('+all.length+')</a>':'')+
-    '<button type="button" class="wtbtn" data-ptx="1">Export to Excel</button><button type="button" class="wtbtn" data-ptset="1">⚙ Settings</button><button type="button" class="wtbtn" data-ptref="1" title="Load the photos again">⟳</button></div></div>';
+    (all.length&&ulAdmin()?'<a class="wtbtn pri" href="'+esc(ptMail(all,K.open).href)+'" data-ptremall="'+esc(all.join('|'))+'">✉ Remind all missing ('+all.length+')</a>':'')+
+    '<button type="button" class="wtbtn" data-ptx="1">Export to Excel</button>'+(ulAdmin()?'<button type="button" class="wtbtn" data-ptset="1">⚙ Settings</button>':'')+'<button type="button" class="wtbtn" data-ptref="1" title="Load the photos again">⟳</button></div></div>';
   if(PT.set) h+=ptSettings(codes);
   h+='<div class="ptw"><table class="ptt"><thead><tr><th>Project</th>'+K.done.map(function(k){ return '<th>'+esc(d2(k))+'</th>'; }).join('')+'<th class="ptcur">'+esc(d2(K.open))+'<br><small>this week</small></th><th>This week</th><th>Last upload</th><th>Missed<br><small>last 5 wks</small></th><th></th></tr></thead><tbody>';
   codes.forEach(function(c){ var s=S[c], o=s.o, ex=s.k==='exc';
     var cell=function(k,cur){ var n=o.w[k]||0; if(ex) return '<td'+(cur?' class="ptcur"':'')+'><span class="ptn px">'+(n||'—')+'</span></td>'; if(cur&&!n) return '<td class="ptcur"><span class="ptn pd">'+(s.k==='miss'?'0':'due')+'</span></td>';
       return '<td'+(cur?' class="ptcur"':'')+'>'+(n?'<button type="button" class="ptn '+cls(n)+'" data-ptopen="'+esc(c)+'|'+k+'" title="Open these photos">'+n+'</button>':'<span class="ptn p0">0</span>')+'</td>'; };
     var st={ok:'<span class="ptp g">Uploaded</span>',few:'<span class="ptp a">Too few ('+s.n+' of '+C.min+')</span>',due:'<span class="ptp a">Due '+esc(wtFmt(s.wk.dueMs,true))+'</span>',miss:'<span class="ptp r">Missing</span>',exc:'<span class="ptp x">Not required</span>'}[s.k];
-    var r=rem[c], k=wtContacts(c), btn=(!ex&&s.k!=='ok')?(k.to.length?'<a class="wtbtn" href="'+esc(ptMail([c],K.open).href)+'" data-ptrem="'+esc(c)+'">✉ Remind</a>':'<span class="rvmut" title="Add the project in the contacts Google Sheet">no contact</span>')+(r?'<div class="rvmut">reminded '+esc(wtFmt(r.at,true))+'</div>':''):'';
+    var r=rem[c], k=wtContacts(c), btn=(!ex&&s.k!=='ok'&&ulAdmin())?(k.to.length?'<a class="wtbtn" href="'+esc(ptMail([c],K.open).href)+'" data-ptrem="'+esc(c)+'">✉ Remind</a>':'<span class="rvmut" title="Add the project in the contacts Google Sheet">no contact</span>')+(r?'<div class="rvmut">reminded '+esc(wtFmt(r.at,true))+'</div>':''):'';
     h+='<tr'+(ex?' class="ptex"':'')+'><td><b>'+esc(pname(c))+'</b><div class="rvmut">'+esc(c)+(o.lastBy?' · uploads by '+esc(o.lastBy):'')+'</div></td>'+K.done.map(function(k){ return cell(k,false); }).join('')+cell(K.open,true)+
       '<td>'+st+'</td><td>'+(o.last?esc(d2(o.last)):'—')+'</td><td'+(!ex&&s.miss>=2?' class="r"':'')+'><b>'+(ex?'—':s.miss)+'</b>'+(ex?'':' of 5')+'</td><td>'+btn+'</td></tr>'; });
   h+='</tbody></table></div><p class="rvmut" style="margin-top:8px">A cell is the number of photos whose photo date is inside that week; click it to open them. <span class="ptn p2">10+</span> <span class="ptn p1">'+C.min+'+</span> <span class="ptn pf">below '+C.min+'</span> <span class="ptn p0">0</span> <span class="ptn pd">due</span></p></div>';
@@ -4031,7 +4035,7 @@ function wtCard(code,o,S){ var e=o.e, k=wtContacts(code), sub='', cls={ok:'g',la
   var who=k.to.map(function(x){ return x.name||x.email; }).join(', ');
   var mail=(o.k==='over'||o.k==='out'||o.k==='rej');
   var h='<div class="wtc '+cls+'"><b>'+esc(code)+'</b><span class="wtn">'+esc(pname(code))+(who?' · '+esc(who):'')+'</span>'+(sub?'<span class="wts">'+sub+'</span>':'');
-  if(mail){ h+='<div class="wta">'+(k.to.length?'<a class="wtbtn" href="'+esc(wtMail([code],S).href)+'" data-wtrem="'+esc(code)+'">✉ Email reminder</a>':'<span class="wts">No email in the contacts sheet</span>')+(o.k!=='rej'?'<button type="button" class="wtlink" data-wtexc="'+esc(code)+'">Not required this week</button>':'')+'</div>';
+  if(mail&&ulAdmin()){ h+='<div class="wta">'+(k.to.length?'<a class="wtbtn" href="'+esc(wtMail([code],S).href)+'" data-wtrem="'+esc(code)+'">✉ Email reminder</a>':'<span class="wts">No email in the contacts sheet</span>')+(o.k!=='rej'?'<button type="button" class="wtlink" data-wtexc="'+esc(code)+'">Not required this week</button>':'')+'</div>';
     if(o.rem) h+='<span class="wts">Reminder drafted '+wtFmt(o.rem.at,true)+(o.rem.by?' by '+esc(o.rem.by):'')+'</span>'; }
   if(o.k==='exc') h+='<div class="wta"><button type="button" class="wtlink" data-wtunexc="'+esc(code)+'">Required again</button></div>';
   return h+'</div>'; }
@@ -4047,7 +4051,7 @@ function wtWeekTab(){ var hd=wtHead(); if(hd) return hd;
   h+='<div class="wtleft"><span class="l">'+(isOver?'Overdue since':'Time left')+'</span><b>'+(isOver?wtLeft(now-wk.dueMs):wtLeft(wk.dueMs-now))+'</b></div>';
   h+='<div class="wtprog"><span class="l">'+(gOk.length+gWait.length+gRej.length)+' of '+need+' received · '+gOk.length+' approved</span><div class="wtpb"><i class="g" style="width:'+pct(gOk.length)+'%"></i><i class="b" style="width:'+pct(gWait.length)+'%"></i><i class="r" style="width:'+pct(gRej.length)+'%"></i></div></div>';
   var allOver=gOut.concat(gRej).filter(function(c){ return wtContacts(c).to.length; });
-  h+='<div class="wtacts">'+(allOver.length?'<a class="wtbtn pri" href="'+esc(wtMail(allOver,S).href)+'" data-wtremall="'+esc(allOver.join('|'))+'">✉ Email all '+(isOver?'overdue':'outstanding')+' ('+allOver.length+')</a>':'')+'<button type="button" class="wtbtn" data-wtset="1">⚙ Settings</button><button type="button" class="wtbtn" data-wtref="1">⟳</button></div></div>';
+  h+='<div class="wtacts">'+(allOver.length&&ulAdmin()?'<a class="wtbtn pri" href="'+esc(wtMail(allOver,S).href)+'" data-wtremall="'+esc(allOver.join('|'))+'">✉ Email all '+(isOver?'overdue':'outstanding')+' ('+allOver.length+')</a>':'')+''+(ulAdmin()?'<button type="button" class="wtbtn" data-wtset="1">⚙ Settings</button>':'')+'<button type="button" class="wtbtn" data-wtref="1">⟳</button></div></div>';
   if(WT.set) h+=wtSettings();
   var col=function(t,list,cls){ return '<div class="wtcol"><h4><span>'+t+'</span><span>'+list.length+'</span></h4>'+(list.length?list.map(function(c){ return wtCard(c,st[c],S); }).join(''):'<div class="wtnone">None</div>')+'</div>'; };
   h+='<div class="wtkb">'+col(isOver?'Overdue':'Outstanding',gOut)+col('Rejected · resubmit',gRej)+col('Waiting approval',gWait)+col('Approved',gOk)+'</div>';
@@ -4111,7 +4115,7 @@ function ulLog(){
 /* V352: pending-approvals badge on the Updates item (administrators). Counts the site updates waiting in the Review inbox; the tooltip also gives the number of projects they cover. */
 var PNB={subs:null,t:0,busy:false};
 function pnbMin(){ var v='2'; try{ var x=localStorage.getItem('kec.pnbMin'); if(x!=null) v=x; }catch(e){} v=parseInt(v,10); return isNaN(v)?2:v; }
-function pnbAdmin(){ return !!(ACC.need&&ACC.token&&ACC.user&&ACC.user.admin); }
+function pnbAdmin(){ return !!(ACC.need&&ACC.token&&ACC.user&&(ACC.user.admin||ACC.user.up==='view'||ACC.user.up==='act')); }
 function pnbPaint(){ var el=document.getElementById('pnbUpd'); if(!el) return;
   var P=pnbAdmin()&&PNB.subs?PNB.subs.filter(function(q){ return q.status==='pending'; }):[], n=P.length;
   if(!n){ el.hidden=true; el.textContent=''; el.removeAttribute('title'); el.removeAttribute('aria-label'); return; }
@@ -4132,13 +4136,13 @@ document.addEventListener('click',function(e){ var w=e.target.closest&&e.target.
 document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-ultab],[data-ulapp],[data-ulrej],[data-ulrefresh]'); if(!t) return;
   if(t.hasAttribute('data-ultab')){ UL.tab=t.getAttribute('data-ultab'); render(); }
   else if(t.hasAttribute('data-ulrefresh')){ UL.loaded=false; ulLoad(true); }
-  else if(t.hasAttribute('data-ulapp')){ var id=t.getAttribute('data-ulapp'), all=Array.prototype.slice.call(document.querySelectorAll('.ulpk[data-sid="'+id+'"]')), on=all.filter(function(x){ return x.checked; }).map(function(x){ return x.value; });
+  else if(t.hasAttribute('data-ulapp')){ if(!ulAct()) return; var id=t.getAttribute('data-ulapp'), all=Array.prototype.slice.call(document.querySelectorAll('.ulpk[data-sid="'+id+'"]')), on=all.filter(function(x){ return x.checked; }).map(function(x){ return x.value; });
     if(!on.length){ toast('Tick at least one project to approve',true); return; }
     var rvk=document.getElementById('rvok-'+id); if(rvk&&!rvk.checked){ RV.tab[id]='chk'; render(); toast('Some checks failed: look at the Checks tab and tick “I checked the failed checks”, or reject the update',true,7000); return; }
     if(!suHiddenOk(suSubById(id))) return;
     t.disabled=true; var t0=t.textContent; t.textContent='Checking the challenges changed in the meeting…';
     mtGate(id,function(meet){ t.textContent='Approving… (writing to the database can take up to '+Math.round(SU_TO.review/60000)+' min)'; accCall('POST','/site-review',{id:id,action:'approve',only:on.length===all.length?undefined:on,meet:meet||undefined},SU_TO.review).then(function(j){ suWriteToast(j,'Approved'+(on.length<all.length?' · '+on.length+' of '+all.length+' projects':'')); suAfterWrite(j); return ulAfterReview(); }).catch(function(er){ t.disabled=false; t.textContent=t0; if(suReviewErr(er,ulAfterReview)) return; toast((er&&er.message)||'Could not approve',true); }); },function(){ t.disabled=false; t.textContent=t0; }); }
-  else if(t.hasAttribute('data-ulrej')){ var id2=t.getAttribute('data-ulrej'), rs=String(((RJ[id2]||{}).note)||'').trim(), rl=rjSel(id2); /* V476 */
+  else if(t.hasAttribute('data-ulrej')){ if(!ulAct()) return; var id2=t.getAttribute('data-ulrej'), rs=String(((RJ[id2]||{}).note)||'').trim(), rl=rjSel(id2); /* V476 */
     var il=rjIss(id2).map(function(x){ return {s:x.s,t:x.t.slice(0,160),w:x.w.slice(0,200),v:x.v.slice(0,240)}; }); /* V480 */
     if(!rl.length&&!rs&&!il.length){ toast('Tick at least one reason or issue, or write a note for the site team',true); return; }
     if(rl.some(rjOther)&&!rs){ toast('You ticked Other: write the reason in the note',true); var nb=document.getElementById('rjn-'+id2); if(nb) nb.focus(); return; }
@@ -6408,7 +6412,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V506',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V508',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6460,7 +6464,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V506',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V508',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -8774,7 +8778,7 @@ function histTag(u){ var h=u.hist||'all'; return h==='none'?' <span class="um-ta
 function summ(u){ if(isAdm(u)) return '<span class="um-tag a">Administrator</span> <span class="um-tag">AI assistant</span> <span class="um-tag">Project photos</span> <span class="um-tag">Excel export</span>';
   var p=u.projects==='*'?'<span class="um-tag">All projects</span>':(u.projects.length?u.projects.map(function(c){ return '<span class="um-tag">'+E(c)+'</span>'; }).join(''):'<span class="um-tag">No projects</span>');
   var g=u.pages==='*'?'':'<br><small>Pages: '+(u.pages.length?u.pages.map(function(x){ return E(x); }).join(', '):'none')+'</small>';
-  var h=(u.hide&&u.hide.length)?'<br><small>Hidden: '+u.hide.map(E).join(', ')+'</small>':''; return p+(u.ai?' <span class="um-tag a">AI assistant</span>':'')+(u.photo?' <span class="um-tag a">Project photos</span>':'')+(u.xl?' <span class="um-tag a">Excel export</span>':'')+(u.ch?' <span class="um-tag a">Edit challenges</span>':'')+(u.su==='live'?' <span class="um-tag a">Site upload: live</span>':u.su==='review'?' <span class="um-tag a">Site upload: approval</span>':'')+histTag(u)+g+h; }
+  var h=(u.hide&&u.hide.length)?'<br><small>Hidden: '+u.hide.map(E).join(', ')+'</small>':''; return p+(u.ai?' <span class="um-tag a">AI assistant</span>':'')+(u.photo?' <span class="um-tag a">Project photos</span>':'')+(u.xl?' <span class="um-tag a">Excel export</span>':'')+(u.ch?' <span class="um-tag a">Edit challenges</span>':'')+(u.su==='live'?' <span class="um-tag a">Site upload: live</span>':u.su==='review'?' <span class="um-tag a">Site upload: approval</span>':'')+(u.up==='act'?' <span class="um-tag a">Updates: approve</span>':u.up==='view'?' <span class="um-tag a">Updates: view</span>':'')+histTag(u)+g+h; }
 function box(){ var m=document.getElementById('usrModal'); if(!m){ m=document.createElement('div'); m.id='usrModal'; m.innerHTML='<div class="um" id="usrBox"></div>'; document.body.appendChild(m);
   m.addEventListener('click',function(e){ if(e.target===m&&!UM.dirty) close(); }); m.addEventListener('click',onClick); } return m; }
 function msg(t,cls){ var x=document.getElementById('usrMsg'); if(x){ x.className='um-msg '+(cls||'e'); x.textContent=t; x.style.display=t?'block':'none'; } }
@@ -8791,7 +8795,7 @@ function drawEdit(i){ var u=i<0?{name:'',projects:[],pages:'*',hide:[],isNew:tru
   b.innerHTML='<h3>'+(i<0?'Add user':'Edit '+E(u.name))+'</h3><p class="um-sub">Choose what this person can see.</p>'+
    '<label>Name</label><input type="text" id="umName" value="'+E(u.name)+'" maxlength="60" placeholder="e.g. Ahmed Ali">'+
    '<label>Access level</label><div class="um-chk"><label><input type="radio" name="umLvl" value="admin"'+(full?' checked':'')+'> Administrator: all projects, all pages, finance visible, AI assistant and this screen</label><label><input type="radio" name="umLvl" value="custom"'+(full?'':' checked')+'> Custom: pick projects and pages below</label></div>'+
-   '<div id="umCustom"'+(full?' style="display:none"':'')+'><label>Projects</label><div class="um-chk" id="umPj">'+pj+'</div><label>Pages</label><div class="um-chk" id="umPg">'+pg+'</div><label><input type="checkbox" id="umHide"'+((u.hide||[]).indexOf('finance')>=0?' checked':'')+'> Hide money figures (SAR amounts)</label><label><input type="checkbox" id="umAi"'+(u.ai?' checked':'')+'> Allow the AI assistant (typing and voice). It only uses the projects and pages this person can see. Not available when money figures are hidden.</label><label><input type="checkbox" id="umPh"'+(u.photo?' checked':'')+'> Allow changing project photos (the photo shown on Progress detail and the Overview cards, for everyone who can see that project).</label><label><input type="checkbox" id="umXl"'+(u.xl?' checked':'')+'> Allow exporting the dashboard to Excel (the executive dark scorecard and light cards files, for the projects this person can see).</label><label><input type="checkbox" id="umCh"'+(u.ch?' checked':'')+'> Allow adding and editing challenges on the Site view page.</label><label>Site team upload <select id="umSu"><option value="off"'+(!u.su||u.su==='off'?' selected':'')+'>Not allowed</option><option value="review"'+(u.su==='review'?' selected':'')+'>Allowed, an administrator approves each upload</option><option value="live"'+(u.su==='live'?' selected':'')+'>Allowed, goes live directly</option></select></label>'+histCtl(u)+'</div>'+
+   '<div id="umCustom"'+(full?' style="display:none"':'')+'><label>Projects</label><div class="um-chk" id="umPj">'+pj+'</div><label>Pages</label><div class="um-chk" id="umPg">'+pg+'</div><label><input type="checkbox" id="umHide"'+((u.hide||[]).indexOf('finance')>=0?' checked':'')+'> Hide money figures (SAR amounts)</label><label><input type="checkbox" id="umAi"'+(u.ai?' checked':'')+'> Allow the AI assistant (typing and voice). It only uses the projects and pages this person can see. Not available when money figures are hidden.</label><label><input type="checkbox" id="umPh"'+(u.photo?' checked':'')+'> Allow changing project photos (the photo shown on Progress detail and the Overview cards, for everyone who can see that project).</label><label><input type="checkbox" id="umXl"'+(u.xl?' checked':'')+'> Allow exporting the dashboard to Excel (the executive dark scorecard and light cards files, for the projects this person can see).</label><label><input type="checkbox" id="umCh"'+(u.ch?' checked':'')+'> Allow adding and editing challenges on the Site view page.</label><label>Site team upload <select id="umSu"><option value="off"'+(!u.su||u.su==='off'?' selected':'')+'>Not allowed</option><option value="review"'+(u.su==='review'?' selected':'')+'>Allowed, an administrator approves each upload</option><option value="live"'+(u.su==='live'?' selected':'')+'>Allowed, goes live directly</option></select></label><label>Updates section (Review inbox, Weekly tracker, Weekly history, Progress photos; his projects only) <select id="umUp"><option value="off"'+(!u.up||u.up==='off'?' selected':'')+'>Not shown</option><option value="view"'+(u.up==='view'?' selected':'')+'>View only</option><option value="act"'+(u.up==='act'?' selected':'')+'>View, approve and reject</option></select></label><small style="display:block;color:#5b6784">Needs update access above (not “Not allowed”). He cannot decide on an update he uploaded himself.</small>'+histCtl(u)+'</div>'+
    '<label>Passcode'+(i<0?'':' (leave empty to keep the current one)')+'</label><div class="um-row" style="margin-top:0"><input type="text" id="umPass" style="flex:1;min-width:180px" autocomplete="off" value="'+E(u.newPass||'')+'" placeholder="at least 8 characters"><button class="um-b" data-um="gen">Generate</button></div>'+
    '<div id="usrMsg" class="um-msg" style="display:none"></div><div class="um-row"><span style="flex:1"></span><button class="um-b" data-um="back">Back</button><button class="um-b p" data-um="ok" data-i="'+i+'">Done</button></div>';
   UM.edit=i; var lv=b.querySelectorAll('input[name=umLvl]'); for(var k=0;k<lv.length;k++) lv[k].addEventListener('change',function(){ document.getElementById('umCustom').style.display=this.value==='custom'?'block':'none'; });
@@ -8799,19 +8803,19 @@ function drawEdit(i){ var u=i<0?{name:'',projects:[],pages:'*',hide:[],isNew:tru
 function applyEdit(i){ var name=(document.getElementById('umName').value||'').trim(), pass=(document.getElementById('umPass').value||'').trim(), lvl=document.querySelector('input[name=umLvl]:checked').value;
   if(!name) return msg('Enter a name.'); if(UM.list.some(function(x,k){ return k!==i&&x.name.toLowerCase()===name.toLowerCase(); })) return msg('Another user already has that name.');
   var u=i<0?{isNew:true}:UM.list[i]; if(i>=0&&!u.orig) u.orig=u.name; u.name=name;
-  if(lvl==='admin'){ u.admin=true; u.projects='*'; u.pages='*'; u.hide=[]; u.ai=true; u.photo=true; u.xl=true; u.ch=true; u.su='live'; u.hist='all'; }
+  if(lvl==='admin'){ u.admin=true; u.projects='*'; u.pages='*'; u.hide=[]; u.ai=true; u.photo=true; u.xl=true; u.ch=true; u.su='live'; u.up='act'; u.hist='all'; }
   else { u.admin=false; var pj=[].slice.call(document.querySelectorAll('.um-p:checked')).map(function(c){ return c.value; }), pg=[].slice.call(document.querySelectorAll('.um-g:checked')).map(function(c){ return c.value; });
     if(!pj.length) return msg('Pick at least one project.'); if(!pg.length) return msg('Pick at least one page.');
-    u.projects=(pj.length===projs().length)?'*':pj; u.pages=(pg.length===PAGES.length)?'*':pg; u.hide=document.getElementById('umHide').checked?['finance']:[]; u.ai=!u.hide.length&&document.getElementById('umAi').checked; u.photo=document.getElementById('umPh').checked; u.xl=document.getElementById('umXl').checked; u.ch=document.getElementById('umCh').checked; u.su=document.getElementById('umSu').value; u.hist=document.getElementById('umHi').checked?document.getElementById('umHd').value:'none'; }
+    u.projects=(pj.length===projs().length)?'*':pj; u.pages=(pg.length===PAGES.length)?'*':pg; u.hide=document.getElementById('umHide').checked?['finance']:[]; u.ai=!u.hide.length&&document.getElementById('umAi').checked; u.photo=document.getElementById('umPh').checked; u.xl=document.getElementById('umXl').checked; u.ch=document.getElementById('umCh').checked; u.su=document.getElementById('umSu').value; u.up=u.su==='off'?'off':document.getElementById('umUp').value; u.hist=document.getElementById('umHi').checked?document.getElementById('umHd').value:'none'; }
   if(pass){ if(pass.length<8) return msg('The passcode needs at least 8 characters.'); u.newPass=pass; } else if(i<0) return msg('Give the new user a passcode (use Generate).');
   if(i<0) UM.list.push(u); UM.dirty=true; drawList(); }
 async function load(){ var b=document.getElementById('usrBox'); b.innerHTML='<h3>Users and passcodes</h3><p class="um-sub">Loading…</p>'; UM.dirty=false; UM.fresh=[];
-  try{ var j=await accCall('GET','/users'); UM.list=(j.users||[]).map(function(u){ return {name:u.name,orig:u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',hist:u.hist||'all'}; }); drawList(); accCall('GET','/stt-usage').then(function(x){ UM.stt=x; if(UM.open) drawList(); }).catch(function(){}); if(j.v&&j.v>=16&&j.v<18) msg('The relay (Cloudflare worker) is older than V18: the "Allow changing project photos" setting is not stored yet. Deploy relay V18.'); else if(!j.v||j.v<16) msg('The relay (Cloudflare worker) is an older version: the Administrator setting is ignored and anyone with all projects, all pages and nothing hidden is treated as an administrator. Deploy relay V16.'); }
+  try{ var j=await accCall('GET','/users'); UM.list=(j.users||[]).map(function(u){ return {name:u.name,orig:u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',up:u.up||'off',hist:u.hist||'all'}; }); drawList(); accCall('GET','/stt-usage').then(function(x){ UM.stt=x; if(UM.open) drawList(); }).catch(function(){}); if(j.v&&j.v>=16&&j.v<18) msg('The relay (Cloudflare worker) is older than V18: the "Allow changing project photos" setting is not stored yet. Deploy relay V18.'); else if(!j.v||j.v<16) msg('The relay (Cloudflare worker) is an older version: the Administrator setting is ignored and anyone with all projects, all pages and nothing hidden is treated as an administrator. Deploy relay V16.'); }
   catch(e){ b.innerHTML='<h3>Users and passcodes</h3><div class="um-msg e">'+E((e&&e.message)||'Could not load the users.')+'</div><div class="um-row"><button class="um-b" data-um="close">Close</button></div>'; } }
 async function save(){ if(!UM.dirty) return; var btn=document.querySelector('[data-um=save]'); if(btn){ btn.disabled=true; btn.textContent='Saving…'; }
-  var payload=UM.list.map(function(u){ return {name:u.name,orig:u.orig||u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',hist:u.hist||'all',newPass:u.newPass||''}; });
+  var payload=UM.list.map(function(u){ return {name:u.name,orig:u.orig||u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',up:u.up||'off',hist:u.hist||'all',newPass:u.newPass||''}; });
   var fresh=UM.list.filter(function(u){ return u.newPass; }).map(function(u){ return {name:u.name,pass:u.newPass}; });
-  try{ var j=await accCall('PUT','/users',{users:payload},30000); UM.list=(j.users||[]).map(function(u){ return {name:u.name,orig:u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',hist:u.hist||'all'}; }); UM.dirty=false; UM.fresh=fresh; drawList(); }
+  try{ var j=await accCall('PUT','/users',{users:payload},30000); UM.list=(j.users||[]).map(function(u){ return {name:u.name,orig:u.name,admin:!!u.admin,projects:u.projects,pages:u.pages,hide:u.hide||[],ai:!!u.ai,photo:!!u.photo,xl:!!u.xl,ch:!!u.ch,su:u.su||'off',up:u.up||'off',hist:u.hist||'all'}; }); UM.dirty=false; UM.fresh=fresh; drawList(); }
   catch(e){ drawList(); msg((e&&e.message)||'Could not save.'); } }
 async function xlUsers(){
   if(typeof XLSX==='undefined'){ msg('The Excel library is not loaded.'); return; }
@@ -8847,6 +8851,15 @@ document.addEventListener('click',function(e){ if(e.target&&e.target.closest&&e.
 (function(){
 var RP={cfg:null,ph:{},srv:true,dirty:false,mode:'view',loaded:false,msg:'',busy:false,confirm:'',ed:false,ov:{cut:null,v:{}}};
 var uid=function(){ return Math.random().toString(36).slice(2,10)+Date.now().toString(36); };
+/* V507: every report keeps its photos in its own Google Drive folder (Reports / <folder>). rk = which report, rep = the folder name (a setting of the report) */
+function rpRk(){ return RP.xm?'excom':'main'; }
+function rpRep(){ var n=RP.cfg&&RP.cfg.rfold?String(RP.cfg.rfold).trim():''; return n||(RP.xm?'ExCom':'Progress report'); }
+function rpIds(){ var ids=[], seen={}, add=function(l){ (l||[]).forEach(function(p){ [p&&p.id,p&&p.oid].forEach(function(x){ if(x&&!seen[x]){ seen[x]=1; ids.push(x); } }); }); }; ((RP.cfg&&RP.cfg.slides)||[]).forEach(function(s){ add(s.ph); (s.cards||[]).forEach(function(c){ add(c.ph); }); }); return ids; }
+async function rpMoveAll(){ if(RP.mvBusy) return; var ids=rpIds().filter(function(id){ return RP.ph[id]||true; }); if(!ids.length){ toast('This report has no photos to move.'); return; }
+  RP.mvBusy=1; var done=0, mv=0, al=0, miss=0, fail=0, rk=rpRk(), rep=rpRep();
+  try{ for(var i=0;i<ids.length;i+=4){ toast('Moving photos to Google Drive… '+done+' / '+ids.length); var j=await accCall('POST','/report-photo-move',{rk:rk,rep:rep,ids:ids.slice(i,i+4)},90000); mv+=j.moved.length; al+=j.already.length; miss+=j.missing.length; fail+=j.failed.length; done+=Math.min(4,ids.length-i); } }
+  catch(e){ RP.mvBusy=0; toast('Stopped: '+((e&&e.message)||'error')+'. '+mv+' moved so far. Nothing was lost; run it again to continue.'); return; }
+  RP.mvBusy=0; toast('Google Drive folder “Reports / '+rep+'”: '+mv+' moved, '+al+' already there, '+miss+' not found'+(fail?', '+fail+' failed (run it again)':'')+'.'); }
 var cutIso=function(){ return model&&model.snaps&&model.snaps.length?model.snaps[model.snaps.length-1]:null; };
 var P2=function(a){ return a; };
 function defCfg(){
@@ -10262,7 +10275,7 @@ async function pvClean(q){
   var src=RP.ph[q.id]; if(!src) return 0; var im=await loadImg(src); if(!im) return 0;
   var cv=document.createElement('canvas'); cv.width=im.width; cv.height=im.height; cv.getContext('2d').drawImage(im,0,0);
   var bx=await pvFindText(cv); if(!bx.length) return 0; if(!stampBoxes(cv,bx)) return 0;
-  var id=uid(), data=cv.toDataURL('image/jpeg',.88); RP.ph[id]=data; try{ await accCall('PUT','/report-photo',{id:id,data:data},30000); }catch(e){ RP.pvLocal=1; }
+  var id=uid(), data=cv.toDataURL('image/jpeg',.88); RP.ph[id]=data; try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:data},30000); }catch(e){ RP.pvLocal=1; }
   q.oid=q.id; q.id=id; return 1;
 }
 /* V339: rotate a photo by 90° (the rotated picture is stored, so the screen, the PDF and the PowerPoint all show it the same way; the original kept for Restore original is turned too) */
@@ -10270,21 +10283,21 @@ function pvUsed(id){ var n=0; xcCfgs().forEach(function(cf){ (cf.slides||[]).for
 async function pvRotImg(id,dir){
   var src=RP.ph[id]; if(!src) return null; var im=await loadImg(src); if(!im) return null;
   var w=im.width, h=im.height, cv=document.createElement('canvas'); cv.width=h; cv.height=w; var x=cv.getContext('2d'); x.translate(h/2,w/2); x.rotate(dir*Math.PI/2); x.drawImage(im,-w/2,-h/2);
-  var nid=uid(), data=cv.toDataURL('image/jpeg',.9); RP.ph[nid]=data; try{ await accCall('PUT','/report-photo',{id:nid,data:data},30000); }catch(e){ RP.pvLocal=1; } return {id:nid,w:cv.width,h:cv.height};
+  var nid=uid(), data=cv.toDataURL('image/jpeg',.9); RP.ph[nid]=data; try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:nid,data:data},30000); }catch(e){ RP.pvLocal=1; } return {id:nid,w:cv.width,h:cv.height};
 }
 async function pvRotate(q,dir){
   phKey(q);
   var oldId=q.id, oldO=q.oid, a=await pvRotImg(oldId,dir); if(!a) throw new Error('The photo could not be read.');
   q.id=a.id; q.w=a.w; q.h=a.h; if(q.box&&q.box.fit==='fill') q.box.fit='cover';
   if(oldO){ var b=await pvRotImg(oldO,dir); if(b) q.oid=b.id; else delete q.oid; }
-  [oldId,oldO].forEach(function(id){ if(id&&!pvUsed(id)){ phTomb(id); delete RP.ph[id]; accCall('PUT','/report-photo',{id:id,data:null},15000).catch(function(){}); } });
+  [oldId,oldO].forEach(function(id){ if(id&&!pvUsed(id)){ phTomb(id); delete RP.ph[id]; accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:null},15000).catch(function(){}); } });
 }
 /* ----- photo controls in the preview ----- */
 function pvOwner(si,ci){ var s=(RP.cfg.slides||[])[si]; if(!s) return null; var t=ci>=0?(s.cards||[]).filter(cardOk)[ci]:s; if(t) t.ph=t.ph||[]; return t; }
-async function pvStore(file){ var o=await shrink(file), id=uid(); RP.ph[id]=o.data; try{ await accCall('PUT','/report-photo',{id:id,data:o.data},30000); }catch(e){ RP.pvLocal=1; } return {id:id,w:o.w,h:o.h}; }
+async function pvStore(file){ var o=await shrink(file), id=uid(); RP.ph[id]=o.data; try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:o.data},30000); }catch(e){ RP.pvLocal=1; } return {id:id,w:o.w,h:o.h}; }
 /* V504: a stored report photo is deleted only when no other slide of the progress report or the ExCom report still uses it (the ExCom report was created sharing the progress report's photos) */
 function pvRefN(key,skip){ if(!key) return 0; var root=RP.xm?RP.full:RP.cfg, n=0, seen=function(list){ (list||[]).forEach(function(q){ if(q&&q!==skip&&(q.id===key||q.k===key||q.oid===key)) n++; }); }, walk=function(c){ ((c&&c.slides)||[]).forEach(function(s){ seen(s.ph); (s.cards||[]).forEach(function(cd){ seen(cd.ph); }); }); }; walk(root); if(root&&root.excom&&root.excom!==root) walk(root.excom); return n; }
-function pvDrop(p){ if(!p) return; if(p.oid&&!pvRefN(p.oid,p)){ phTomb(p.oid); delete RP.ph[p.oid]; accCall('PUT','/report-photo',{id:p.oid,data:null},15000).catch(function(){}); } if(!pvRefN(p.id,p)){ phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{id:p.id,data:null},15000).catch(function(){}); } }
+function pvDrop(p){ if(!p) return; if(p.oid&&!pvRefN(p.oid,p)){ phTomb(p.oid); delete RP.ph[p.oid]; accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:p.oid,data:null},15000).catch(function(){}); } if(!pvRefN(p.id,p)){ phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:p.id,data:null},15000).catch(function(){}); } }
 async function pvCleanRun(btn){
   var si=+btn.getAttribute('data-si'), all=btn.getAttribute('data-pv')==='cleanall', list=[];
   if(all) return pvCleanGlobal(btn);
@@ -10355,8 +10368,8 @@ function clipCopyText(){ var p=RP.sel?tbFind(RP.sel):null; if(!p) return toast('
 async function pvClone(q){
   if(!RP.ph[q.id]){ try{ await fetchPhotos(); }catch(e){} }
   var id=uid(), n={id:id,w:q.w,h:q.h}, d=RP.ph[q.id];
-  if(d){ RP.ph[id]=d; try{ await accCall('PUT','/report-photo',{id:id,data:d},30000); }catch(e){ RP.pvLocal=1; } }
-  if(q.oid&&RP.ph[q.oid]){ var o2=uid(); RP.ph[o2]=RP.ph[q.oid]; try{ await accCall('PUT','/report-photo',{id:o2,data:RP.ph[q.oid]},30000); }catch(e){ RP.pvLocal=1; } n.oid=o2; }
+  if(d){ RP.ph[id]=d; try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:d},30000); }catch(e){ RP.pvLocal=1; } }
+  if(q.oid&&RP.ph[q.oid]){ var o2=uid(); RP.ph[o2]=RP.ph[q.oid]; try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:o2,data:RP.ph[q.oid]},30000); }catch(e){ RP.pvLocal=1; } n.oid=o2; }
   try{ var ok=phKey(q), vv=RP.ov&&RP.ov.v; if(vv&&vv['p:'+ok+':cap']!==undefined) vv['p:'+id+':cap']=vv['p:'+ok+':cap']; }catch(e){}
   return n; }
 async function clipPaste(sid){
@@ -10660,7 +10673,7 @@ async function fetchPhotos(){
       ids=ids.filter(function(id){ return !RP.ph[id]; }); if(!ids.length) continue;
       RP.phTot+=ids.length; phProg();
       var q=ids.slice(), worker=async function(){ while(q.length){ var take=phPick(q,3), got=null;
-        for(var t=0;t<2&&!got;t++){ try{ var j=await accCall('GET','/report-photos?ids='+take.join(','),null,30000); got=j.photos||{}; }catch(e){ if(t===1){ RP.msg='Some photos could not be loaded.'; } else await new Promise(function(r){ setTimeout(r,600); }); } }
+        for(var t=0;t<2&&!got;t++){ try{ var j=await accCall('GET','/report-photos?rk='+rpRk()+'&ids='+take.join(','),null,30000); got=j.photos||{}; }catch(e){ if(t===1){ RP.msg='Some photos could not be loaded.'; } else await new Promise(function(r){ setTimeout(r,600); }); } }
         if(got){ var ks=Object.keys(got); ks.forEach(function(k){ RP.ph[k]=got[k]; }); phcPut(got); phPaint(ks); }
         take.forEach(function(id){ if(!RP.ph[id]) failed[id]=1; RP.phDone++; }); phProg(); } };
       await Promise.all([worker(),worker(),worker(),worker()]);
@@ -10718,7 +10731,7 @@ function drawSetup(){
   var opt=function(sel,si0){ var used={}; (c0.slides||[]).forEach(function(sl,k){ if(k!==si0) (sl.cards||[]).forEach(function(cc){ if(cc.code) used[cc.code]=1; }); });
     return (sel?'':'<option value="" selected>Choose a project…</option>')+projs.filter(function(c){ return c===sel||!used[c]; }).map(function(c){ return '<option value="'+esc(c)+'"'+(c===sel?' selected':'')+'>'+esc(pname(c))+' ('+esc(c)+')</option>'; }).join(''); };
   var h=(RP.msg?'<div class="rp-msg">'+esc(RP.msg)+'</div>':'')+
-   tplBox()+(tplB()?'':'<div class="rp-bx"><h5>Cover page</h5><div class="rp-g2"><div><label>Small heading</label><input type="text" data-f="kicker" value="'+esc(c0.kicker||'')+'"></div><div style="grid-column:span 2"><label>Title</label><input type="text" data-f="title" value="'+esc(c0.title||'')+'"></div></div><p style="margin:8px 0 0;font-size:12px;color:#5b6784">The data date follows the latest cut-off in the dashboard ('+esc(dd(cutIso()))+').</p></div>')+
+   tplBox()+'<div class="rp-bx"><h5>Photos in Google Drive</h5><div class="rp-g2"><div style="grid-column:span 2"><label>Folder of this report (Reports / …)</label><input type="text" data-f="rfold" value="'+esc(c0.rfold||rpRep())+'"></div></div><p style="margin:8px 0 0;font-size:12px;color:#5b6784">The photos of this report are saved in this Google Drive folder and shown from it. A photo deleted there leaves the report. Photos added earlier stay where they are until you move them.</p><button type="button" class="btn" style="margin-top:8px" onclick="rpMoveAll()">Move this report\'s photos to Google Drive</button></div>'+(tplB()?'':'<div class="rp-bx"><h5>Cover page</h5><div class="rp-g2"><div><label>Small heading</label><input type="text" data-f="kicker" value="'+esc(c0.kicker||'')+'"></div><div style="grid-column:span 2"><label>Title</label><input type="text" data-f="title" value="'+esc(c0.title||'')+'"></div></div><p style="margin:8px 0 0;font-size:12px;color:#5b6784">The data date follows the latest cut-off in the dashboard ('+esc(dd(cutIso()))+').</p></div>')+
    (tplB()?'':'<div class="rp-bx"><h5>Pages for each slide</h5><select data-f="pages"><option value="two"'+(pgMode()==='two'?' selected':'')+'>Two pages: progress information with Area of concern, then a progress photos page</option><option value="one"'+(pgMode()==='one'?' selected':'')+'>One page: cards and photos together (the previous layout)</option></select><p style="margin:8px 0 0;font-size:12px;color:#5b6784">Area of concern shows the rows of the Google Sheet file “Area of concern for CO monthly report” under the card of the same project or package.'+aocNote()+' The progress photos page appears only when the slide has photos.</p></div>')+
    (tplX()?'<div class="rp-bx"><h5>Company page (after the cover)</h5><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-f="cmp.on"'+(cmpOn()?' checked':'')+'> Include a page about the companies. Companies come from the Projects Info sheet.</label><label style="display:block;margin:8px 0 2px;font-size:12px">Page style</label><select data-f="cmp.style"><option value="tree"'+(cmpStyle()==='tree'?' selected':'')+'>Company tree: which projects sit under each company (no progress)</option><option value="progress"'+(cmpStyle()==='progress'?' selected':'')+'>Progress: overall and planned progress of each company</option></select></div>':'')+
    '<div class="rp-bx"><h5>Sidebar design</h5><select data-f="sb.mode" style="width:100%;padding:6px;border:1px solid #cdd3e0;border-radius:6px"><option value="n"'+(sbMode()==='n'?' selected':'')+'>Plain navy</option>'+(tplX()?'<option value="c"'+(sbMode()==='c'?' selected':'')+'>Gold skyline on the two company pages</option>':'')+'<option value="a"'+(sbMode()==='a'?' selected':'')+'>Gold skyline on every page with a navy sidebar (default for ExCom)</option></select><p style="margin:8px 0 0;font-size:12px;color:#5b6784">The navy sidebar can carry a gold angled block with a skyline rising from it. Plain navy is the original look.</p></div>'+
@@ -10762,7 +10775,7 @@ function hReset(){ clearTimeout(RP.ht); RP.ht=0; RP.hs=[hSnap()]; RP.hi=0; RP.hs
 function hCommit(){ clearTimeout(RP.ht); RP.ht=0; if(!RP.hs||!RP.cfg) return; var s=hSnap(); if(s===RP.hs[RP.hi]){ hUi(); return; } RP.hs=RP.hs.slice(0,RP.hi+1); RP.hs.push(s); if(RP.hs.length>31){ RP.hs.shift(); RP.hsv=RP.hsv>0?RP.hsv-1:-1; } RP.hi=RP.hs.length-1; hUi(); }
 function hNote(){ if(RP.hRest||!RP.hs) return; clearTimeout(RP.ht); RP.ht=setTimeout(hCommit,450); hUi(); }
 function phTomb(id){ if(id&&RP.ph[id]){ RP.phTb=RP.phTb||{}; RP.phTb[id]=RP.ph[id]; var ks=Object.keys(RP.phTb); while(ks.length>25) delete RP.phTb[ks.shift()]; } }
-function hRevive(s){ var tb=RP.phTb; if(!tb) return; Object.keys(tb).forEach(function(id){ if(!RP.ph[id]&&s.indexOf('"'+id+'"')>=0){ RP.ph[id]=tb[id]; try{ accCall('PUT','/report-photo',{id:id,data:tb[id]},30000).catch(function(){ RP.pvLocal=1; }); }catch(e){} } }); }
+function hRevive(s){ var tb=RP.phTb; if(!tb) return; Object.keys(tb).forEach(function(id){ if(!RP.ph[id]&&s.indexOf('"'+id+'"')>=0){ RP.ph[id]=tb[id]; try{ accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:tb[id]},30000).catch(function(){ RP.pvLocal=1; }); }catch(e){} } }); }
 function hGo(d){
   hCommit(); if(!RP.hs) return; var j=RP.hi+d; if(j<0||j>=RP.hs.length) return;
   var o=JSON.parse(RP.hs[j]), tg=xcOut(), e0=tg.edits, x0=tg.excom&&tg.excom.edits;
@@ -10795,6 +10808,7 @@ function onInput(e){
   var f=t.getAttribute&&t.getAttribute('data-f'); if(!f||t.type==='checkbox'||t.type==='file') return;
   if(f&&f.indexOf('b.')===0){ RP.cfg.b=RP.cfg.b||{}; RP.cfg.b[f.slice(2)]=t.value; }
   else if(f==='kicker'||f==='title') RP.cfg[f]=t.value;
+  else if(f==='rfold') RP.cfg.rfold=t.value;
   else if(f==='s.title') slideOf(t).title=t.value; else if(f==='s.frame'){ var sf=slideOf(t); sf.frame=t.value; sf.fa=!String(t.value).trim()?true:String(t.value).trim()===frName(sf)?(sf.fa!==false):false; } /* V477: typed by hand */
   else if(f==='c.t') cardOf(t).t=t.value;
   else if(f==='s.layout'){ slideOf(t).layout=t.value; dirty(); return drawSetup(); }
@@ -10836,7 +10850,7 @@ async function addPhotos(inp){
   RP.msg='Adding '+files.length+' photo'+(files.length>1?'s':'')+'…'; drawSetup(); var bad=0, local=0;
   for(var i=0;i<files.length;i++){
     try{ var o=await shrink(files[i]), id=uid(); RP.ph[id]=o.data; tgt.ph.push({id:id,w:o.w,h:o.h}); dirty();
-      try{ await accCall('PUT','/report-photo',{id:id,data:o.data},30000); }catch(e){ local++; RP.msg=(e&&e.message)||''; } }
+      try{ await accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:id,data:o.data},30000); }catch(e){ local++; RP.msg=(e&&e.message)||''; } }
     catch(e){ bad++; }
   }
   RP.msg=(bad?bad+' file'+(bad>1?'s':'')+' could not be read. ':'')+(local?'Some photos could not be stored in the dashboard ('+(RP.msg||'relay not updated')+'); they are kept only until this page is closed. ':'')+(!bad&&!local?'Photos added. Press Save settings to keep this arrangement.':'');
@@ -10866,7 +10880,7 @@ function onClick(e){
   else if(a==='cadd'){ s.cards.push({id:uid(),t:'',code:'',pk:[],ph:[]}); RP.msg='A new card was added at the end of the slide. It stays out of the report until it has a title and a project.'; }
   else if(a==='cup') mv(s.cards,ci,-1); else if(a==='cdn') mv(s.cards,ci,1); else if(a==='cdel'){ var fb2=frName(s); s.cards.splice(ci,1); frSync(s,fb2); }
   else if(a==='frauto'){ s.fa=true; s.frame=frName(s)||s.frame; RP.msg='The frame label follows the project again.'; }
-  else if(a==='prem'){ var tgt=ci>=0?s.cards[ci]:s, i=+t.getAttribute('data-i'), p=tgt.ph[i]; if(p){ tgt.ph.splice(i,1); phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{id:p.id,data:null},15000).catch(function(){}); } }
+  else if(a==='prem'){ var tgt=ci>=0?s.cards[ci]:s, i=+t.getAttribute('data-i'), p=tgt.ph[i]; if(p){ tgt.ph.splice(i,1); phTomb(p.id); delete RP.ph[p.id]; accCall('PUT','/report-photo',{rk:rpRk(),rep:rpRep(),id:p.id,data:null},15000).catch(function(){}); } }
   else if(a==='sdup'){ slideDup(s&&s.id); return; }
   else return;
   dirty(); drawSetup();
