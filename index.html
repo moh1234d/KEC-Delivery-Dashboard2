@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V515</title>
+<title>TEST · KEC Project Controls Dashboard · V516</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V515</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V516</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V515';
+var APP_VER='V516';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3675,7 +3675,7 @@ var RV_TRK=[['e1','sq','Technical submittals',['tot','sub','app','rev','rvw','ns
 function rvBuild(s){
   var d=s.data||{}, C=chkCfg(), M={prog:[],con:[],sq:[],mp:[],rows:[],checks:[],flat:[],cnt:{prog:0,con:0,sq:0,mp:0},nNew:0,nDb:0,nSame:0,nAtt:0,nErr:0,nWarn:0,codes:{}};
   var add=function(tab,c){ M.flat.push(c); M.cnt[tab]++; if(M.codes[c.c]!=null) M.codes[c.c]++; else M.codes[c.c]=1; };
-  var cj='', fail=function(id,code,where,vals){ if(C.off[id]) return; var L=CHK_LIST.filter(function(x){ return x[0]===id; })[0]; if(!L) return; M.checks.push({id:id,sev:L[2],code:code,where:where,vals:vals,js:cj||'',nj:/^d_(slip|rec|pslip|prec|rf|mf)$/.test(id)&&!cj}); if(L[2]==='Error') M.nErr++; else M.nWarn++; };
+  var cj='', cpk='', fail=function(id,code,where,vals){ if(C.off[id]) return; var L=CHK_LIST.filter(function(x){ return x[0]===id; })[0]; if(!L) return; M.checks.push({id:id,pk:cpk,sev:L[2],code:code,where:where,vals:vals,js:cj||'',nj:/^d_(slip|rec|pslip|prec|rf|mf)$/.test(id)&&!cj}); if(L[2]==='Error') M.nErr++; else M.nWarn++; };
   var rel={}; (s.mods||[]).forEach(function(m){ if(!m||m.kind!=='prog') return; var k=String(m.code).toLowerCase()+'|'+svN(m.pkg)+'|'+m.date; (rel[k]=rel[k]||{})[m.f]=m.b; });
   var P=cur.prog||[], today=new Date().toISOString().slice(0,10), dated={}, up={}, PJ={};
   (d.prog||[]).forEach(function(u){
@@ -3698,7 +3698,7 @@ function rvBuild(s){
     M.prog.push(row); M.rows.push({sh:'Packages - Plots',code:code,item:row.pkg,d:du,res:row.isNew?'new':row.nch?(row.nch+' change'+(row.nch>1?'s':'')+(row.db?' · replaces the database row':'')):'unchanged'});
     up[lc]=up[lc]||(L&&U.ac!=null&&L.ac!=null&&U.ac>L.ac+0.0005);
     /* checks */
-    cj=String(u.rm==null?'':u.rm).trim(); if(cj==='-') cj='';
+    cj=String(u.rm==null?'':u.rm).trim(); if(cj==='-') cj=''; cpk=String(u.pkg||'');
     var w=pname(code)+' · '+row.pkg;
     /* V506: finish dates. The reporting period is the number of days between the two data dates of the package; no tolerance. A change of the revised or monitoring planned finish always needs approval. */
     var pj0=PJ[lc]||(PJ[lc]={code:code,du:'',pk:{},rm:[]}); if(du>pj0.du) pj0.du=du; pj0.pk[pk]=U; if(cj&&pj0.rm.indexOf(cj)<0) pj0.rm.push(cj);
@@ -3726,10 +3726,10 @@ function rvBuild(s){
     P.forEach(function(r){ if(String(r.code).toLowerCase()!==lc) return; var rd=toISO(r.date)||''; if(!rd||rd>=du) return; var skip=false; try{ skip=isSep(r)||isNoInfo(r); }catch(e){} if(skip) return; var v=rvVals(r); if(!v||!v.ff) return; var k=svN(r.pkg); if(!prev[k]||rd>prev[k].d) prev[k]={d:rd,ff:v.ff}; if(rd>lastP) lastP=rd; });
     if(!lastP) return; var per=dayDiff(lastP,du); if(per<=0) return; var bef='', aft='';
     Object.keys(prev).forEach(function(k){ if(prev[k].ff>bef) bef=prev[k].ff; var nf=J.pk[k]&&J.pk[k].ff?J.pk[k].ff:prev[k].ff; if(nf>aft) aft=nf; });
-    if(!bef||!aft) return; var dd=dayDiff(bef,aft); cj=J.rm.slice(0,3).join(' · ');
+    if(!bef||!aft) return; var dd=dayDiff(bef,aft); cj=J.rm.slice(0,3).join(' · '); cpk='';
     var tx=d2(bef)+' → '+d2(aft)+' ('+(dd>0?'+':'−')+Math.abs(dd)+' days in a '+per+'-day reporting period since '+d2(lastP)+')';
     if(dd>per) fail('d_pslip',J.code,pname(J.code)+' · whole project',tx); else if(-dd>per) fail('d_prec',J.code,pname(J.code)+' · whole project',tx); });
-  cj='';
+  cj=''; cpk='';
   /* concerns, submittals, quality, manpower: compared with the dashboard before the upload */
   var S=rvSnaps(d), b=S.b, a=S.a, chK={};
   ulDiff(b,a).filter(function(c){ return c.sec==='concern'; }).forEach(function(c){ add('con',Object.assign({},c,{flag:c.flag||''})); M.con.push(c); });
@@ -3793,7 +3793,7 @@ function rvTrkTab(L,empty){ if(!L.length) return '<div class="ulnone">'+empty+'<
     return '<tr class="rvpk"><td colspan="4"><b>'+esc(r.item)+'</b> <span class="rvmut">· '+esc(r.grp)+(r.code?' · '+esc(pname(r.code)):'')+'</span>'+(r.isNew?' <span class="rvtg g">new</span>':'')+'</td></tr>'+r.cells.map(function(c){ var dd=c.from==null?null:c.to-c.from; return '<tr><td>'+esc(c.lab)+'</td><td class="n c">'+(c.from==null?'—':c.from)+'</td><td class="n'+(c.ch||r.isNew?' ch':'')+'">'+c.to+'</td><td class="n">'+(r.isNew?'new':c.ch?(dd>=0?'+':'−')+Math.abs(dd):'<span class="rvmut">same</span>')+'</td></tr>'; }).join(''); }).join('')+'</tbody></table></div>'; }
 function rvAllTab(M){ return '<div class="rvtw"><table class="rvt"><thead><tr><th>Sheet</th><th>Project</th><th>Package / item</th><th>Data date</th><th>Result</th></tr></thead><tbody>'+M.rows.map(function(r){ return '<tr><td>'+esc(r.sh)+'</td><td>'+esc(pname(r.code))+'</td><td>'+esc(r.item)+'</td><td>'+(r.d?d2(r.d):'')+'</td><td class="'+(r.res==='unchanged'||r.res==='listed'?'rvmut':'')+'">'+esc(r.res)+'</td></tr>'; }).join('')+'</tbody></table></div>'; }
 function rvChkTab(s,M){ var C=chkCfg(), F=M.checks.slice().sort(function(x,y){ return (x.sev==='Error'?0:1)-(y.sev==='Error'?0:1); }), byId={}, hasJ=M.checks.some(function(x){ return x.js||x.nj; }); F.forEach(function(x){ byId[x.id]=1; });
-  var h='<div class="rvtw"><table class="rvt"><thead><tr><th style="width:84px">Result</th><th>Check</th><th>Where</th><th>Values</th>'+(hasJ?'<th>Site justification (from the file)</th>':'')+'</tr></thead><tbody>';
+  var h='<div class="rvtw"><table class="rvt"><thead><tr><th style="width:84px">Result</th><th>Check</th><th>Where</th><th>Values</th>'+(hasJ?'<th>Site justification</th>':'')+'</tr></thead><tbody>';
   F.forEach(function(x){ var L=CHK_LIST.filter(function(y){ return y[0]===x.id; })[0]; h+='<tr><td><span class="rvsv '+(x.sev==='Error'?'e':'w')+'">'+x.sev+'</span>'+(x.js?'<div style="margin-top:4px"><span class="rvsv g">Justified</span></div>':x.nj?'<div style="margin-top:4px"><span class="rvsv n">No justification</span></div>':'')+'</td><td><b>'+esc(chkTitle(L,C))+'</b></td><td>'+esc(x.where)+'</td><td class="rvnum">'+esc(x.vals)+'</td>'+(hasJ?'<td>'+(x.js?'<div class="rvjs">'+esc(String(x.js).slice(0,600))+'</div>':'<span class="rvmut">—</span>')+'</td>':'')+'</tr>'; });
   var ok=CHK_LIST.filter(function(L){ return !byId[L[0]]; });
   h+='</tbody></table></div>';
@@ -6448,7 +6448,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V515',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V516',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6500,7 +6500,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V515',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V516',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -6539,7 +6539,7 @@ function suLookupRows(){ if((!model||!model.rows||!model.rows.length)&&suMetaOn(
 /* V414: Site Update Template v2.6 — one Data Date cell per sheet, a Row check column with plain-language problems,
    last-report columns and a Remarks column on Packages - Plots, carried-forward values (light blue), locked headers and formulas,
    hidden helper sheets. Column headers of v2.5 are unchanged, so v2.5 files still upload. */
-var SU_TPLV='3.0'; /* V485: template 3.0 — a Justification column on every data sheet */ /* V467: template 2.9 — Packages - Plots column K = Monitoring Planned Finish (optional) */ /* V425: template 2.8 — Revised Planned Finish Date = Planned Finish + Extension of Time (formula) */
+var SU_TPLV='3.1'; /* V516: template 3.1 — the Row check of Packages - Plots asks for a justification (column U) */ /* V485: template 3.0 — a Justification column on every data sheet */ /* V467: template 2.9 — Packages - Plots column K = Monitoring Planned Finish (optional) */ /* V425: template 2.8 — Revised Planned Finish Date = Planned Finish + Extension of Time (formula) */
 function suX(s){ return String(s==null?'':s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function suIS(ref,s,txt){ return '<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+suX(txt)+'</t></is></c>'; }
 function suColN(L){ var n=0; for(var i=0;i<L.length;i++) n=n*26+L.charCodeAt(i)-64; return n; }
@@ -6598,6 +6598,31 @@ async function suTpl30(z){
     if(sp.chk){ var cf='<conditionalFormatting sqref="'+sp.js+'6:'+sp.js+lastRow+'"><cfRule type="expression" priority="81" dxfId="3"><formula>'+suX('AND($'+sp.js+'6="",OR(LEFT($'+sp.chk+'6,19)="Needs justification",RIGHT($'+sp.chk+'6,13)="Justification column)"))')+'</formula></cfRule></conditionalFormatting>';
       var li=x.lastIndexOf('</conditionalFormatting>'); x=li>=0?x.slice(0,li+24)+cf+x.slice(li+24):x.replace('</sheetData>','</sheetData>'+cf); }
     z.file(p,x); }
+}
+/* ===== V516: template 3.1. The Row check of Packages - Plots asks for a justification in column U, like the checks of the review inbox: forecast finish later than the last report by more days than the reporting period, forecast finish before the data date with progress under 100%, gross certified above earned value (limit from Check settings) or above the revised value, and progress lower than the last report. With a justification the Row check says "Justified". Column U turns red until it is filled. ===== */
+async function suTpl31(z){
+  var p='xl/worksheets/sheet4.xml', f=z.file(p); if(!f) return; var x=await f.async('string'); if(x.indexOf('Needs justification')>=0) return;
+  var C=chkCfg(), off=C.off||{}, gcEv=(+C.gcEv>0?+C.gcEv:10), done=0;
+  x=x.replace(/<row r="(\d+)"([^>]*)>([\s\S]*?)<\/row>/g,function(m0,rn,at,body){ var r=+rn; if(r<6||r>306) return m0;
+    var c=function(l){ return l+r; }, nb=body.replace(new RegExp('(<c r="V'+r+'"[^>]*><f>)([\\s\\S]*?)(</f>)'),function(m,a,fx,b){
+      fx=suUnX(fx);
+      var old='IF(AND(ISNUMBER('+c('T')+'),ISNUMBER('+c('X')+'),'+c('T')+'<'+c('X')+'-0.0005,'+c('U')+'=""),"Progress is lower than the last report: give the justification in column U",';
+      if(fx.indexOf(old)<0) return m;
+      var J=c('U')+'<>""', cl=[], add=function(cond,msg){ cl.push('IF('+cond+',IF('+J+',"Justified: "&'+msg+',"Needs justification: "&'+msg+'),'); };
+      if(!off.p_ac_drop) add('AND(ISNUMBER('+c('T')+'),ISNUMBER('+c('X')+'),'+c('T')+'<'+c('X')+'-0.0005)','"Progress is lower than the last report ("&TEXT('+c('X')+',"0.0%")&" → "&TEXT('+c('T')+',"0.0%")&")"');
+      if(!off.d_slip) add('AND(ISNUMBER('+c('L')+'),ISNUMBER('+c('Y')+'),ISNUMBER('+c('A')+'),ISNUMBER('+c('W')+'),'+c('A')+'>'+c('W')+','+c('L')+'-'+c('Y')+'>'+c('A')+'-'+c('W')+')','"Forecast Finish is later than the last report by "&('+c('L')+'-'+c('Y')+')&" days (reporting period "&('+c('A')+'-'+c('W')+')&" days)"');
+      if(!off.p_ff_past) add('AND(ISNUMBER('+c('L')+'),ISNUMBER('+c('A')+'),'+c('L')+'<'+c('A')+',ISNUMBER('+c('T')+'),'+c('T')+'<0.9995)','"Forecast Finish is before the Data Date but progress is under 100%"');
+      if(!off.m_gc_ev) add('AND(ISNUMBER('+c('P')+'),ISNUMBER('+c('R')+'),'+c('P')+'>'+c('R')+'*'+(1+gcEv/100)+'+1)','"Gross certified is more than Earned Value by more than '+gcEv+'%"');
+      if(!off.m_gc_cv) add('AND(ISNUMBER('+c('P')+'),ISNUMBER('+c('O')+'),'+c('P')+'>'+c('O')+'+1)','"Gross certified is above Revised Value"');
+      if(!cl.length) return m;
+      done++; return a+suX(fx.replace(old,cl.join(''))+new Array(cl.length).join(')'))+b; });
+    return nb===body?m0:'<row r="'+rn+'"'+at+'>'+nb+'</row>'; });
+  if(!done) return;
+  x=x.replace(/(<row r="3"[^>]*>[\s\S]*?)(<\/row>)/,function(m,a,b){ return a+'<c r="V3" s="10"><f>'+suX('IF(COUNTIF(V6:V306,"Needs justification*")=0,"",COUNTIF(V6:V306,"Needs justification*")&" row(s) need a justification in column U")')+'</f><v></v></c>'+b; });
+  var red='AND(V6&lt;&gt;&quot;&quot;,V6&lt;&gt;&quot;OK&quot;,LEFT(V6,5)&lt;&gt;&quot;Note:&quot;)'; if(x.indexOf(red)>=0) x=x.replace(red,red.slice(0,-1)+',LEFT(V6,10)&lt;&gt;&quot;Justified:&quot;)');
+  var cf='<conditionalFormatting sqref="V6:V306"><cfRule type="expression" priority="91" dxfId="3"><formula>'+suX('LEFT(V6,10)="Justified:"')+'</formula></cfRule></conditionalFormatting><conditionalFormatting sqref="U6:U306"><cfRule type="expression" priority="92" dxfId="0"><formula>'+suX('AND($U6="",LEFT($V6,19)="Needs justification")')+'</formula></cfRule></conditionalFormatting>';
+  var li=x.lastIndexOf('</conditionalFormatting>'); x=li>=0?x.slice(0,li+24)+cf+x.slice(li+24):x.replace('</sheetData>','</sheetData>'+cf);
+  z.file(p,x);
 }
 async function suTpl26(z,withModel){
   SU.tplSt={};
@@ -6658,7 +6683,7 @@ async function suTpl26(z,withModel){
     setB(16,'Dates must be real Excel dates (they show like 19-Nov-2026). Percentages are calculated, not typed. Headers, formulas and the helper sheets are locked: do not try to rename sheets or move columns. Download the latest template from the update page before each update.');
     var extra=[['Data Date (row 3)','One date for the whole sheet. A row can still carry its own date: type it in the Data Date column of that row. A date more than a month ahead, more than a year back, or older than the last report is shown in red.'],
       ['Last report columns','Packages - Plots, columns V to Y, show the last report of each package (date, Act. %, Forecast Finish, Earned Value) so you can compare. Earned Value equal to the last report is shaded amber, progress lower than the last report red, a later Forecast Finish amber.'],
-      ['Justification','Every data sheet has a Justification column right after the Row check (on Packages - Plots it is column U, Justification / remarks). Fill it when the Row check says "Needs justification" (a running total lower than the last report, shown with the last and the new figure) or shows a problem with a figure you know is correct: the Row check then says "Justified". Technical Submittals, Material Procurement and Quality Statistics show the last reported running totals in grey after the Justification column so you can compare. The administrator sees your justification next to the check when approving.'],
+      ['Justification','Every data sheet has a Justification column right after the Row check (on Packages - Plots it is column U, Justification / remarks). Fill it when the Row check says "Needs justification" (a running total lower than the last report, shown with the last and the new figure) or shows a problem with a figure you know is correct: the Row check then says "Justified". On Packages - Plots the Row check also asks for a justification in column U when the Forecast Finish is later than the last report by more days than the reporting period, when it is before the Data Date but progress is under 100%, when progress is lower than the last report, and when Gross certified is above Earned Value by more than the limit in Check settings or above the Revised Value: column U turns red until it is filled. Technical Submittals, Material Procurement and Quality Statistics show the last reported running totals in grey after the Justification column so you can compare. The administrator sees your justification next to the check when approving.'],
       ['New, modified or unchanged','A row is identified by Data Date + Project Code + Package/Plot (plus Submittal Type and Trade, or Type, on the other sheets). A row that does not exist yet is New; an existing row with different values is Modified (only the changed cells are updated); an identical row is Unchanged and is skipped. In a Modified row an empty cell keeps the value already in the database; type a dash (-) to clear a value. Rows that are not in your file are never deleted.'],
       ['Lists built',new Date().toISOString().slice(0,16).replace('T',' ')+' UTC'+(withModel?'':' (master lists: download the template from the dashboard for the current lists)')]];
     var rows=extra.map(function(e,i){ var rn=17+i; return '<row r="'+rn+'" ht="'+(i===4?18:66)+'" customHeight="1">'+suIS('A'+rn,5,e[0])+suIS('B'+rn,7,e[1])+'</row>'; }).join('');
@@ -6783,7 +6808,7 @@ async function suTpl27(z){
 async function suTplBuild(){
   var b=atob(SU_TPL), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i);
   try{ if(!(await loadJSZip())) return u.buffer;
-    if((!model||!model.rows||!model.rows.length)&&!suMetaOn()){ var z0=await JSZip.loadAsync(u); await suTpl26(z0,false); await suPrefill(z0,[]); await suTpl27(z0); await suTpl29(z0); await suTpl30(z0); return await z0.generateAsync({type:'arraybuffer',compression:'DEFLATE'}); }
+    if((!model||!model.rows||!model.rows.length)&&!suMetaOn()){ var z0=await JSZip.loadAsync(u); await suTpl26(z0,false); await suPrefill(z0,[]); await suTpl27(z0); await suTpl29(z0); await suTpl30(z0); await suTpl31(z0); return await z0.generateAsync({type:'arraybuffer',compression:'DEFLATE'}); }
     var z=await JSZip.loadAsync(u), f=z.file('xl/worksheets/sheet3.xml'); if(!f) return u.buffer; var x=await f.async('string');
     var hs=/<c r="A1" s="(\d+)"/.exec(x), ds=/<c r="G2" s="(\d+)"/.exec(x); if(!hs||!ds) return u.buffer;
     var E=function(v){ return String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }, T=function(ref,v){ return v===''||v==null?'':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+E(v)+'</t></is></c>'; };
@@ -6811,7 +6836,7 @@ async function suTplBuild(){
           cells.H='<c r="H'+r+'" s="28"><f>'+gcol('H',r)+'</f><v></v></c>'; cells.L='<c r="L'+r+'" s="'+gn+'"><f>'+gcol('I',r)+'</f><v></v></c>'; cells.M='<c r="M'+r+'" s="21"/>'; cells.N='<c r="N'+r+'" s="'+gn+'"><f>IF(ISNUMBER(L'+r+'),L'+r+'+N(M'+r+'),"")</f><v></v></c>';
           return '<row r="'+rn+'"'+at+'>'+Object.keys(cells).sort(function(a,b){ return cix(a)-cix(b); }).map(function(k){ return cells[k]; }).join('')+'</row>'; });
         z.file('xl/worksheets/sheet4.xml',px); } }
-    await suTpl26(z,true); await suPrefill(z,suMetaOn()&&!(model&&model.rows&&model.rows.length)?suMetaCodes():(function(){ var c=suSelCodes(); return c.length>1?c.filter(function(x){ return !pdOf(x); }):c; })()); await suTpl27(z); await suTpl29(z); await suTpl30(z);
+    await suTpl26(z,true); await suPrefill(z,suMetaOn()&&!(model&&model.rows&&model.rows.length)?suMetaCodes():(function(){ var c=suSelCodes(); return c.length>1?c.filter(function(x){ return !pdOf(x); }):c; })()); await suTpl27(z); await suTpl29(z); await suTpl30(z); await suTpl31(z);
     return await z.generateAsync({type:'arraybuffer',compression:'DEFLATE'});
   }catch(e){ console.warn('template build',e&&e.message); (SU.trunc=SU.trunc||[]).push('the project data could not be filled in, so this is the blank template'); return u.buffer; } }
 /* V345: the template is pre-filled for the project selected when "Site update" was pressed, from the last saved data. The example rows are removed. */
@@ -6932,9 +6957,33 @@ function suDropWire(){ var d=document.getElementById('suDrop'), f=document.getEl
   d.addEventListener('drop',function(e){ var fl=e.dataTransfer&&e.dataTransfer.files; if(!fl||!fl.length) return; try{ var dt=new DataTransfer(); dt.items.add(fl[0]); f.files=dt.files; }catch(x){ toast('Choose the file with a click instead',true); return; } f.dispatchEvent(new Event('change',{bubbles:true})); });
   f.addEventListener('change',function(){ var n=f.files&&f.files[0]; var t=document.getElementById('suDropT'); if(n&&t){ t.textContent=n.name; d.classList.add('has'); } }); }
 async function suRead(file,okCode,resId){
-  var out=document.getElementById(resId||'suRes'); out.innerHTML='Reading…';
-  try{ var ab=await file.arrayBuffer(), wb=XLSX.read(ab,{type:'array'}); try{ wb._stub=XLSX.read(ab,{type:'array',sheetStubs:true}); }catch(_){} SU.parsed=suParse(wb,okCode); SU.parsed.fn=file.name; out.innerHTML=suSummary(SU.parsed); SU.chk=[]; try{ if(model&&!SU.parsed.errs.length){ SU.chk=suChkRows(SU.parsed.data).filter(function(x){ var q=jsState(x.r,x.m); return q==='open'||q==='Rejected'; }); out.innerHTML+=suChkHtml(SU.chk); } }catch(e){ console.warn('upload check',e&&e.message); } if(!SU.tok&&model&&!SU.parsed.errs.length){ try{ var pvw=ulPreview(SU.parsed.data); out.innerHTML+='<div class="ulcard" style="margin-top:10px"><b>What this update will change</b>'+ulChanges(pvw,4)+'</div>'; }catch(e){} } suBtn(); suCheckEntry(); }
+  var out=document.getElementById(resId||'suRes'); out.innerHTML='Reading…'; SU.jr=[];
+  try{ var ab=await file.arrayBuffer(), wb=XLSX.read(ab,{type:'array'}); try{ wb._stub=XLSX.read(ab,{type:'array',sheetStubs:true}); }catch(_){} SU.parsed=suParse(wb,okCode); SU.parsed.fn=file.name; out.innerHTML=suSummary(SU.parsed); SU.chk=[]; try{ if(model&&!SU.parsed.errs.length){ SU.chk=suChkRows(SU.parsed.data).filter(function(x){ var q=jsState(x.r,x.m); return q==='open'||q==='Rejected'; }); out.innerHTML+=suChkHtml(SU.chk); try{ SU.jr=suJrList(SU.parsed.data); out.innerHTML+=suJrHtml(SU.jr); }catch(e2){ SU.jr=[]; console.warn('review checks',e2&&e2.message); } } }catch(e){ console.warn('upload check',e&&e.message); } if(!SU.tok&&model&&!SU.parsed.errs.length){ try{ var pvw=ulPreview(SU.parsed.data); out.innerHTML+='<div class="ulcard" style="margin-top:10px"><b>What this update will change</b>'+ulChanges(pvw,4)+'</div>'; }catch(e){} } suBtn(); suCheckEntry(); }
   catch(e){ SU.parsed=null; out.innerHTML='<div class="sepnote"><span class="ni">!</span><div>That file could not be read as an Excel workbook.</div></div>'; }
+}
+/* ===== V516: the upload window asks for the reason of every failed check of Packages - Plots that has no justification yet. The text goes into the Justification / remarks of that package row, so the reviewer sees it as "Justified". ===== */
+var SU_JR=/^(p_ac_drop|p_jump|p_ff_past|m_gc_cv|m_gc_ev|m_gc_drop|m_cv_novo|d_slip|d_rec|d_pslip|d_prec|d_rf|d_mf)$/;
+function suJrList(data){
+  var M=rvBuild({data:data,mods:[]}), C=chkCfg(), G=[], idx={};
+  (M.checks||[]).forEach(function(x){ if(x.js||!SU_JR.test(x.id)) return; var k=String(x.code).toLowerCase()+'|'+(x.pk||''), g=idx[k];
+    if(!g){ g=idx[k]={code:x.code,pk:x.pk||'',where:x.where,checks:[]}; G.push(g); }
+    var L=CHK_LIST.filter(function(y){ return y[0]===x.id; })[0]; g.checks.push({t:L?chkTitle(L,C):x.id,v:x.vals||''}); });
+  return G;
+}
+function suJrHtml(G){
+  if(!G||!G.length) return '';
+  return '<div class="sepnote sujr0" style="display:block;border-color:var(--warn);margin-top:10px"><b>'+G.length+' item'+(G.length>1?'s':'')+' with failed checks</b><div class="jm" style="margin:2px 0 6px">The administrator sees these checks when reviewing and may reject the update when there is no reason. Give the reason here (at least 10 characters), or leave it empty and send anyway.</div>'+
+    G.map(function(g,i){ return '<div class="sujrw" style="margin-top:8px"><b>'+esc(g.where)+'</b>'+g.checks.map(function(c){ return '<div class="jm">• '+esc(c.t)+(c.v?' — '+esc(c.v):'')+'</div>'; }).join('')+'<textarea class="sujr" data-sujr="'+i+'" rows="2" placeholder="Reason" style="width:100%;margin-top:4px;box-sizing:border-box"></textarea></div>'; }).join('')+'</div>';
+}
+function suJrApply(P){
+  var n=0, rows=(P.data&&P.data.prog)||[];
+  document.querySelectorAll('.sujr').forEach(function(t){ var v=t.value.trim(), g=SU.jr&&SU.jr[+t.getAttribute('data-sujr')]; if(!v||!g) return;
+    var hit=null, best='';
+    rows.forEach(function(u){ if(String(u.code).toLowerCase()!==String(g.code).toLowerCase()) return;
+      if(g.pk){ if(String(u.pkg||'')===g.pk) hit=u; } else { var ff=toISO(u.ff)||''; if(!hit||ff>best){ hit=u; best=ff; } } });
+    if(!hit) return; var o=String(hit.rm==null?'':hit.rm).trim(); if(o==='-') o='';
+    if(o.indexOf(v)<0) hit.rm=o?o+' · '+v:v; n++; });
+  return n;
 }
 var SUE={n:0,block:false,left:null};
 function suEntryOn(){ return suMode()!=='local'&&!SU.tok; }
@@ -6994,6 +7043,9 @@ async function suSubmit(){
   var P=SU.parsed; if(!P||P.errs.length) return; var b=document.getElementById('suSend');
   var JT=[], short=0; document.querySelectorAll('#suModal .sujt').forEach(function(t){ var v=t.value.trim(), x=SU.chk&&SU.chk[+t.getAttribute('data-suj')]; if(!v||!x) return; if(v.length<10) short++; else JT.push({x:x,v:v}); });
   if(short){ toast('A justification needs at least 10 characters. Complete it or clear it.',true); return; }
+  var jrShort=0; document.querySelectorAll('.sujr').forEach(function(t){ var v=t.value.trim(); if(v&&v.length<10) jrShort++; });
+  if(jrShort){ toast('A reason needs at least 10 characters. Complete it or clear it.',true); return; }
+  try{ suJrApply(P); }catch(e3){ console.warn('apply reasons',e3&&e3.message); }
   b.disabled=true; b.textContent='Sending…';
   try{
     if(suMode()==='local'){ var pvl=[]; try{ pvl=ulPreview(P.data); }catch(e){} suMerge([{data:P.data}]); suReload(); toast('Update applied in this browser'); try{ ulSave({route:'site',by:'This browser',label:'Site update applied locally',cut:'',projects:P.codes||[],n:pvl.length,flags:pvl.filter(function(c){ return c.flag; }).length,changes:pvl.slice(0,600)},null); }catch(e){} }
