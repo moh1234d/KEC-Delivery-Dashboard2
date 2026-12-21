@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V519</title>
+<title>TEST · KEC Project Controls Dashboard · V520</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V519</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V520</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V519';
+var APP_VER='V520';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -4595,7 +4595,7 @@ function dbCard(){
   var can=!!(i&&(i.on||i.gs));
   return '<div class="card plain ulcard" id="dbCard"><h3>Excel database</h3><div class="ulsub">'+(i&&i.gs&&i.auto!==undefined?'When a site update is accepted, the relay writes it into the Google Sheet by itself. Rows that already hold the same values are left alone. Use the button below to write older updates that are not in the Sheet yet.':'The database file is not changed when a site update is approved: the approved data is added on top of it when the dashboard opens. Use these buttons to write it into the file.')+'</div>'+dbTgHtml()+(i&&i.gs&&i.auto!==undefined?'<label class="ulsub" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="dbAuto"'+(i.auto?' checked':'')+'> Write to the Google Sheet automatically when an update is accepted</label>':'')+
     '<div class="ulsub" style="margin-top:6px">'+st+'</div>'+
-    '<div class="svma" style="justify-content:flex-start;margin-top:10px"><button type="button" class="btn" data-dbact="download">Download merged database</button>'+(can?'<button type="button" class="btn pri" data-dbact="publish">'+(i&&i.gs?'Write approved updates to the Google Sheet':'Publish approved updates to the Excel database')+'</button>':'')+'</div></div>';
+    '<div class="svma" style="justify-content:flex-start;margin-top:10px"><button type="button" class="btn" data-dbact="download">Download merged database</button>'+(can?'<button type="button" class="btn pri" data-dbact="publish">'+(i&&i.gs?'Write approved updates to the Google Sheet':'Publish approved updates to the Excel database')+'</button>':'')+(can&&i&&i.gs?'<button type="button" class="btn" data-dbact="tidy">Sort the Sheet by Data Date</button>':'')+'</div></div>';
 }
 /* ---- reading a worksheet ---- */
 function dbV(c){ var v=c&&c.value; if(v&&typeof v==='object'&&!(v instanceof Date)){ if('result' in v) v=v.result; else if(v.richText) v=v.richText.map(function(t){ return t.text; }).join(''); else if('text' in v) v=v.text; else v=null; } return v; }
@@ -4745,6 +4745,23 @@ async function dbRun(act){
   var foot=plan.rows.length?(act==='publish'?'<button type="button" class="btn pri" id="dbGo" data-dbact="go-publish">'+(DB.info&&DB.info.gs?'Write to the Google Sheet':'Publish to Google Drive')+'</button>':'<button type="button" class="btn pri" id="dbGo" data-dbact="go-download">Download .xlsx</button>'):'';
   suModal('dbModal',act==='publish'?'Publish approved updates to the Excel database':'Download merged database',dbPreviewHtml(plan,act==='publish'),foot);
 }
+/* V520: sort the Google Sheet by Data Date (the relay keeps the order after every write; this fixes the rows that are already out of order) */
+async function dbTidy(go){
+  if(DB.busy) return; DB.busy=true;
+  try{
+    var j=await accCall('POST','/gsheet-tidy',go?{}:{check:true},120000); DB.busy=false;
+    var T=(j&&j.tabs)||[];
+    if(go){ var m0=document.getElementById('dbTidyModal'); if(m0) m0.remove();
+      var sd=T.filter(function(t){ return t.sorted; }), bad=T.filter(function(t){ return !t.sorted&&t.why; });
+      toast(sd.length?('Sorted by Data Date: '+sd.map(function(t){ return t.tab; }).join(', ')+(bad.length?' · not sorted: '+bad.map(function(t){ return t.tab+' ('+t.why+')'; }).join('; '):'')):(bad.length?'Not sorted: '+bad.map(function(t){ return t.tab+' ('+t.why+')'; }).join('; '):'Already in Data Date order'),bad.length&&!sd.length);
+      if(typeof liveLoad==='function'){ try{ liveLoad(true); }catch(e){} } if(state.page==='updates') render(); return; }
+    var n=T.reduce(function(s,t){ return s+(t.out||0); },0);
+    var body='<p>'+(n?'<b>'+n+'</b> row'+(n===1?'':'s')+' are below a newer Data Date in the Google Sheet:':'<b>All tabs are already in Data Date order.</b> Nothing to do.')+'</p>'+
+      '<div class="svtw"><table class="svtb"><thead><tr><th>Tab</th><th>Rows</th><th>Out of order</th></tr></thead><tbody>'+T.map(function(t){ return '<tr><td>'+esc(t.tab)+'</td><td class="n">'+(t.rows||0)+'</td><td class="n">'+(t.out||0)+'</td></tr>'; }).join('')+'</tbody></table></div>'+
+      (n?'<div class="sepnote"><span class="ni">i</span><div>Only the order of the rows changes: no value is edited or deleted. Rows with the same Data Date keep their order. Google keeps the earlier version (File › Version history).</div></div>':'');
+    suModal('dbTidyModal','Sort the Google Sheet by Data Date',body,n?'<button type="button" class="btn pri" data-dbact="go-tidy">Sort now</button>':'');
+  }catch(e){ DB.busy=false; toast((e&&e.message)||'Could not check the Google Sheet',true); }
+}
 async function dbGo(act){
   var plan=DB.plan; if(!plan||DB.busy) return; DB.busy=true; var b=document.getElementById('dbGo'); if(b){ b.disabled=true; b.textContent='Working…'; }
   try{
@@ -4770,7 +4787,7 @@ async function dbGo(act){
 }
 document.addEventListener('change',function(e){ var t=e.target; if(!t||t.id!=='dbAuto') return; var on=!!t.checked; accCall('POST','/db-auto',{on:on},20000).then(function(j){ DB.info=Object.assign({},DB.info,{auto:!!(j&&j.on)}); toast('Automatic Sheet write '+(j&&j.on?'on':'off')); }).catch(function(er){ t.checked=!on; toast((er&&er.message)||'Could not change the setting',true); }); });
 document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-dbact]'); if(!t) return; var a=t.getAttribute('data-dbact');
-  if(a==='download'||a==='publish') dbRun(a); else if(a==='go-download') dbGo('download'); else if(a==='go-publish') dbGo('publish'); });
+  if(a==='download'||a==='publish') dbRun(a); else if(a==='go-download') dbGo('download'); else if(a==='go-publish') dbGo('publish'); else if(a==='tidy') dbTidy(false); else if(a==='go-tidy') dbTidy(true); });
 
 /* ---------- Site view · Contracts: awarded contracts (from the contracts file) and contracts still to be awarded ---------- */
 var PC={sub:{},kv:{},loaded:false,busy:false,f:'all',err:'',local:false,sheet:false,t:0}, PC_ST=['Under tendering','Under design','Tender documents preparation by site team','Other'], PC_LS='kec_pc_local_v1';
@@ -6473,7 +6490,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V519',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V520',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6525,7 +6542,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V519',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V520',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
