@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V516</title>
+<title>TEST · KEC Project Controls Dashboard · V519</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1241,7 +1241,7 @@ body.rptp .rp-gr,body.rptp .rp-th{display:none!important} .rp-th{position:absolu
 .sunod{display:flex;gap:6px;align-items:center;font-size:12.5px;margin:-4px 0 8px;color:var(--mut)}
 .rvok{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:#b42318;white-space:nowrap}
 .rvset{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;padding:4px 0}.rvset input[type=number]{width:80px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}.rvh4{margin:12px 0 4px;font-size:13px}.up{color:#2e6b34;font-weight:700}.dn{color:#b9544b;font-weight:700}.ulfl{font-style:normal;font-size:11.5px;font-weight:700;color:#b9544b;margin-left:6px}
-.ulpj details summary,.ulcard details summary{cursor:pointer;color:#1f4e79;font-size:12.5px;margin:4px 0}
+.ulpj details summary,.ulcard details summary{cursor:pointer;color:#1f4e79;font-size:12.5px;margin:4px 0}.uct{float:right;margin:0 0 0 10px;min-width:36px;height:34px;border:1px solid var(--line,#d5dbe6);border-radius:8px;background:var(--card,#fff);color:var(--ink,#1d2433);font-size:16px;cursor:pointer}.uct:hover{background:var(--track,#eef1f6)}.ucb[hidden]{display:none!important}.uctb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
 .ultabs{display:flex;gap:6px;align-items:center;margin:10px 0 14px;flex-wrap:wrap}.ultabs .sp{flex:1}
 .ultab{padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.ultab.on{background:#0b2a5e;color:#fff;border-color:#0b2a5e}
 /* V421: weekly tracker */
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V516</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V519</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V516';
+var APP_VER='V519';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -3259,14 +3259,14 @@ function svScope(rows,cut){
     ok:function(pkg){ if(!filt||this.single) return true; return names.some(function(n){ return svPkgMatch(n,pkg); }); }};
 }
 /* V438: packages that are complete (actual 100% at the cut-off) are left out of technical submittals and quality (NCR, site instructions) */
-var SV_SKIP={};
+var SV_SKIP={}, SV_TRDROP={};
 function svDoneSet(code,cut){ var s=new Set(), lc=String(code).toLowerCase(); try{ rowsAt(cut).forEach(function(r){ if(String(r.code).toLowerCase()!==lc) return; if(derive(r,cut).status==='done') s.add(svN(r.pkg)); }); }catch(e){} return s; }
 function svSkipTxt(codes){ var o=[]; (codes||[]).forEach(function(c){ (SV_SKIP[String(c).toLowerCase()]||[]).forEach(function(p){ if(o.indexOf(p)<0) o.push(p); }); }); return o.length?' · completed package'+(o.length>1?'s':'')+' not shown: '+o.map(function(p){ return dp(p); }).join(', '):''; }
 function svLatest(arr,sc,cut,tk){
   var m={}, cz=pdCut(sc.code,cut), xs=accRows(arr||[],'code').filter(function(x){ return String(x.code).toLowerCase()===sc.lc&&x.d<=cz&&sc.ok(x.pkg); });
   if(tk==='e1'||tk==='type'){ var dn=svDoneSet(sc.code,cz), sk=SV_SKIP[sc.lc]=(tk==='e1'?[]:(SV_SKIP[sc.lc]||[]));
     if(dn.size) xs=xs.filter(function(x){ if(!dn.has(svN(x.pkg))) return true; if(sk.indexOf(x.pkg)<0) sk.push(x.pkg); return false; }); }
-  if(tk==='e1'){ /* V368: a row without trade that has exactly the same figures as a traded row of the same date, package and type is the same row without its trade name (e.g. the Sheet has no Trade column): drop it, so it is not counted twice or shown as Unassigned */
+  if(tk==='e1'){ xs=xs.map(function(x){ var t=x.trade?trName(x.trade):''; return t===x.trade?x:Object.assign({},x,{trade:t}); }); /* V519: older rows saved as Architectural / Lifts read as Finishing / ELV */ /* V368: a row without trade that has exactly the same figures as a traded row of the same date, package and type is the same row without its trade name (e.g. the Sheet has no Trade column): drop it, so it is not counted twice or shown as Unassigned */
     var tup=function(x){ return [x.d,svN(x.pkg),svN(x.type),x.tot,x.plan,x.sub,x.app,x.rev,x.rvw,x.ns].join('|'); }, tr={};
     xs.forEach(function(x){ if(x.trade) tr[tup(x)]=1; });
     xs=xs.filter(function(x){ return x.trade||!tr[tup(x)]; }); }
@@ -3276,14 +3276,24 @@ function svLatest(arr,sc,cut,tk){
   if(tk==='e1'){ /* V358: per package + type the newest split wins: a newer update with trades replaces an older one without trades (and the other way round), so nothing is counted twice; rows of the same date are all kept */
     var g={}; out.forEach(function(x){ var k=svN(x.pkg)+'|'+svN(x.type), o=g[k]||(g[k]={nm:'',bl:''}); if(x.trade){ if(x.d>o.nm) o.nm=x.d; } else if(x.d>o.bl) o.bl=x.d; });
     out=out.filter(function(x){ var o=g[svN(x.pkg)+'|'+svN(x.type)]; if(!o.nm||!o.bl) return true; if(o.nm>o.bl) return !!x.trade; if(o.bl>o.nm) return !x.trade; return true; });
+    /* V518: a trade the site renamed (e.g. Finishing -> Architectural for the same package) must not stay as an old row beside the new one: per package + type, an older trade row is dropped when the newest report does not list that trade AND the newest report has at least as many trades that first appeared after it as there are such missing trades (a rename, not a partial update) */
+    var tsd={}, tsn={}, drp=[], seenD={};
+    xs.forEach(function(x){ if(!x.trade) return; var pk=svN(x.pkg)+'|'+svN(x.type), tn=svN(x.trade); var a=tsd[pk]||(tsd[pk]={}); (a[tn]||(a[tn]={}))[x.d]=1; if(!tsn[pk]||x.d>tsn[pk]) tsn[pk]=x.d; });
+    out=out.filter(function(x){ if(!x.trade) return true; var pk=svN(x.pkg)+'|'+svN(x.type), N=tsn[pk]; if(!N||x.d>=N) return true;
+      var T=tsd[pk], tk2=Object.keys(T), mine=Object.keys(T[svN(x.trade)]||{}), last=mine.sort().pop();
+      var stale=tk2.filter(function(t){ return !T[t][N]; }).length, fresh=tk2.filter(function(t){ return T[t][N]&&Object.keys(T[t]).sort()[0]>last; }).length;
+      if(!fresh||stale>fresh) return true;
+      var kk=pk+'|'+svN(x.trade); if(!seenD[kk]){ seenD[kk]=1; drp.push({t:x.trade,ty:x.type,d:x.d,n:N}); } return false; });
+    SV_TRDROP[sc.lc]=drp;
   }
   return out;
 }
 function svSum(L,f){ return L.reduce(function(s,x){ return s+(x[f]||0); },0); }
 
 /* ---------- V358: Shop Drawing / Material Submittal split by trade ---------- */
-var TR_STD=['Civil','Structural','Architectural','Finishing','Facade','Landscape','Mechanical','HVAC','Electrical','Plumbing','Fire Fighting','ELV','Lifts','Infrastructure','Roads'];
-function trName(s){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); if(!s) return ''; var k=svN(s); for(var i=0;i<TR_STD.length;i++) if(svN(TR_STD[i])===k) return TR_STD[i]; return s.charAt(0).toUpperCase()+s.slice(1); }
+var TR_STD=['Civil','Structural','Finishing','Facade','Landscape','Mechanical','HVAC','Electrical','Plumbing','Fire Fighting','ELV','Infrastructure','Roads']; /* V519: Architectural is called Finishing, and Lifts / Elevator are called ELV */
+var TR_ALIAS={architectural:'Finishing',lift:'ELV',lifts:'ELV',elevator:'ELV',elevators:'ELV'};
+function trName(s){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); if(!s) return ''; var k=svN(s); if(TR_ALIAS[k]) return TR_ALIAS[k]; for(var i=0;i<TR_STD.length;i++) if(svN(TR_STD[i])===k) return TR_STD[i]; return s.charAt(0).toUpperCase()+s.slice(1); }
 var TRD={L:[]}, TRS={amber:10,def:0,vis:3,m:{}};
 try{ var _t=JSON.parse(localStorage.getItem('kec.trd.v1')||'null'); if(_t&&typeof _t==='object'){ if(_t.amber>0&&_t.amber<=100) TRS.amber=+_t.amber; TRS.def=_t.def?1:0; if(_t.vis>=1&&_t.vis<=10) TRS.vis=+_t.vis; TRS.m=(_t.m&&typeof _t.m==='object')?_t.m:{}; } }catch(e){}
 function trSave(){ try{ localStorage.setItem('kec.trd.v1',JSON.stringify(TRS)); }catch(e){} }
@@ -3338,7 +3348,7 @@ function trTable(L){
   return '<div class="svtw"><table class="trt"><thead><tr><th></th><th class="c">Submitted<br>vs plan</th><th class="c">Approved</th><th class="n">Total</th><th class="n">Planned<br>to date</th><th class="n">Submitted</th><th class="n">Approved</th><th class="n">Revise /<br>Resubmit</th><th class="n">Under<br>review</th><th class="n">Not<br>submitted</th><th>Status</th></tr></thead>'+body+'</table></div>';
 }
 function trNote(L){ var ds=(L||[]).map(function(x){ return toISO(x.d)||''; }).filter(Boolean).sort(), code=L&&L[0]?String(L[0].code).toLowerCase():'', n=((model&&model.issues)||[]).filter(function(i){ return i.dq&&String(i.code||'').toLowerCase()===code&&/not approved/i.test(i.t); }).length;
-  return (ds.length?'<div class="trasat">Figures as at '+d2(ds[ds.length-1])+(ds[0]!==ds[ds.length-1]?' · oldest figure used '+d2(ds[0]):'')+'</div>':'')+(n?'<div class="trdq">⚠ '+n+' data-quality note'+(n>1?'s':'')+' for this project — see <b>Data notes</b>.</div>':''); }
+  return (ds.length?'<div class="trasat">Figures as at '+d2(ds[ds.length-1])+(ds[0]!==ds[ds.length-1]?' · oldest figure used '+d2(ds[0]):'')+'</div>':'')+(((SV_TRDROP[code]||[]).length)?'<div class="trdq">ℹ Not counted (replaced in the latest report by another trade name): '+SV_TRDROP[code].map(function(z){ return esc(z.t)+' · '+esc(z.ty)+' (last seen '+d2(z.d)+')'; }).join('; ')+'.</div>':'')+(n?'<div class="trdq">⚠ '+n+' data-quality note'+(n>1?'s':'')+' for this project — see <b>Data notes</b>.</div>':''); }
 function trSection(L){
   return '<div class="trset"><label>Amber up to <input type="number" id="trAmber" min="1" max="100" step="1" value="'+TRS.amber+'">% behind plan, red above</label><label class="trvl">Trades shown at a time on a phone <input type="number" id="trVis" min="1" max="10" step="1" value="'+TRS.vis+'"></label><label>Trades start <select id="trDef"><option value="0"'+(TRS.def?'':' selected')+'>collapsed</option><option value="1"'+(TRS.def?' selected':'')+'>expanded</option></select></label></div>'+trNote(L)+'<div id="trdBox">'+trTable(L)+'</div>';
 }
@@ -3800,20 +3810,20 @@ function rvChkTab(s,M){ var C=chkCfg(), F=M.checks.slice().sort(function(x,y){ r
   if(!F.length) h='<div class="rvallok">✓ All '+CHK_LIST.filter(function(L){ return !C.off[L[0]]; }).length+' checks passed.</div>';
   h+='<details class="rvpass"><summary>'+ok.length+' check'+(ok.length>1?'s':'')+' passed or switched off</summary>'+ok.map(function(L){ return '<div class="rvpr"><span class="rvsv '+(C.off[L[0]]?'n':'g')+'">'+(C.off[L[0]]?'Off':'Passed')+'</span> '+esc(chkTitle(L,C))+'</div>'; }).join('')+'</details>';
   return h+'<div class="rvchkf"><span class="rvmut">Failed checks do not block approval. To approve with an error, tick “I checked the failed checks”.</span><button type="button" class="btn" data-rvchkset="1">Check settings</button></div>'; }
-function rvCard(s){
+function rvCard(s,ix){
   var M=rvModel(s), by=String(s.by||'').replace(/^Link:\s*/,'');
   if(!M) return '<div class="card plain ulcard"><div class="ulh">'+ulHead(Object.assign({},s,{route:'site',by:by,n:null,status:'pending'}))+'</div><div class="ulnone">The changes of this update could not be prepared.</div>'+rvActions(s,null)+'</div>';
-  var tab=RV.tab[s.id]||'prog', D=suDiscrepancies(s.data||{}), nf=M.nErr+M.nWarn;
+  var tab=RV.tab[s.id]||'prog', D=suDiscrepancies(s.data||{}), nf=M.nErr+M.nWarn, op=ucOpen('R:'+s.id,ix,!!(RJ[s.id]&&RJ[s.id].open));
   var T=[['prog','Progress & money',M.cnt.prog],['con','Concerns',M.cnt.con],['sq','Submittals & quality',M.cnt.sq],['mp','Manpower',M.cnt.mp],['all','All rows',M.rows.length],['chk',(nf?'⚠ ':'✓ ')+'Checks',nf]];
   var body=tab==='con'?rvListTab(M.con,'No concern changed.'):tab==='sq'?rvTrkTab(M.sq,'No submittal, procurement or quality row changed.'):tab==='mp'?rvTrkTab(M.mp,'No manpower or equipment row changed.'):tab==='all'?rvAllTab(M):tab==='chk'?rvChkTab(s,M):rvProgTab(M);
   var pk=RV.pk[s.id]||{};
-  return '<div class="card plain ulcard rvcard"><div class="ulh">'+ulHead(Object.assign({},s,{route:'site',by:by,n:M.n,flags:M.nAtt,status:'pending'}))+'</div>'+
-    suHiddenHtml(s)+rvAutoExtra(s)+
+  return '<div class="card plain ulcard rvcard" data-ucid="R:'+esc(s.id)+'"><div class="ulh">'+ucBtn('R:'+s.id,op)+ulHead(Object.assign({},s,{route:'site',by:by,n:M.n,flags:M.nAtt,status:'pending'}))+'</div>'+
+    ucWrap(op,suHiddenHtml(s)+rvAutoExtra(s))+
     '<div class="rvsum">'+rvChip(M.n,M.n===1?'change':'changes')+rvChip(M.nNew,M.nNew===1?'new row':'new rows')+rvChip(M.nDb,M.nDb===1?'row changes the database':'rows change the database')+rvChip(M.nSame,'unchanged')+(M.nAtt?rvChip(M.nAtt,M.nAtt===1?'needs attention':'need attention','w'):'')+(nf?rvChip(nf,nf===1?'failed check':'failed checks',M.nErr?'e':'w'):rvChip('✓','all checks passed','g'))+(s.data&&s.data.ver&&s.data.ver<parseFloat(SU_TPLV)?rvChip('v'+s.data.ver,'older template','w'):'')+'</div>'+
-    (s.data&&s.data.ver&&s.data.ver<parseFloat(SU_TPLV)?'<div class="ulsub">Sent on the older template version '+esc(String(s.data.ver))+' (current: '+SU_TPLV+'). Rows that repeat figures already in the database are not written again; ask the site team to use the current template or the converter tool next time.</div>':'')+
+    ucTag(op)+(s.data&&s.data.ver&&s.data.ver<parseFloat(SU_TPLV)?'<div class="ulsub">Sent on the older template version '+esc(String(s.data.ver))+' (current: '+SU_TPLV+'). Rows that repeat figures already in the database are not written again; ask the site team to use the current template or the converter tool next time.</div>':'')+
     '<div class="rvprj">Projects to approve: '+(s.projects||[]).map(function(c){ return '<label><input type="checkbox" class="ulpk" data-sid="'+s.id+'" value="'+esc(c)+'"'+(pk[c]===false?'':' checked')+'> '+esc(pname(c))+' <span class="rvmut">('+(M.codes[c]||0)+')</span></label>'; }).join('')+'</div>'+
     '<div class="rvtabs">'+T.map(function(t){ return '<button type="button" class="rvtb'+(t[0]==='chk'?(nf?(M.nErr?' bad':' wrn'):' okc'):'')+(tab===t[0]?' on':'')+'" data-rvtab="'+esc(s.id)+'|'+t[0]+'">'+t[1]+' ('+t[2]+')</button>'; }).join('')+'</div>'+body+
-    (D.length?'<div class="ulsub bad"><b>'+D.length+' value'+(D.length===1?'':'s')+' differ from the contracts file</b> — see Site submissions for the detail.</div>':'')+rvActions(s,M)+'</div>';
+    (D.length?'<div class="ulsub bad"><b>'+D.length+' value'+(D.length===1?'':'s')+' differ from the contracts file</b> — see Site submissions for the detail.</div>':'')+rvActions(s,M)+'</div></div>';
 }
 /* V476 (Option A): the reviewer ticks the reasons from a list (Check settings) and may add a note; the note is required for Other */
 var RSN_DEF=[{t:'Progress figures wrong',h:'Planned or Earned Value, progress %'},{t:'Forecast finish or recovery not acceptable',h:'delay not recovered, no justification'},{t:'Submittals not split by trade',h:'Technical Submittals'},{t:'Manpower or equipment wrong or missing',h:''},{t:'Old template',h:'use the latest template or the converter'},{t:'Data date wrong',h:''},{t:'Challenges or justifications missing',h:''},{t:'Other',h:'write it in the note'}];
@@ -3885,13 +3895,28 @@ document.addEventListener('change',function(e){ var t=e.target; if(!t) return;
   if(t.classList&&t.classList.contains('ulpk')){ var sid=t.getAttribute('data-sid'); (RV.pk[sid]=RV.pk[sid]||{})[t.value]=t.checked; }
   if(t.id&&t.id.indexOf('rvok-')===0) RV.ok[t.id.slice(5)]=t.checked; });
 
+/* ===== V517: collapse / expand an update card (Review inbox and Update log). Each card has an arrow; Expand all / Collapse all; the default (newest open, all open, all collapsed) is a choice on this device, on the phone and on the web. A card with its reject panel open stays open. ===== */
+var UC={ov:{},def:'new'};
+try{ var _ud=localStorage.getItem('kec.ucd.v1'); if(_ud==='all'||_ud==='none'||_ud==='new') UC.def=_ud; var _uo=JSON.parse(localStorage.getItem('kec.uco.v1')||'{}'); if(_uo&&typeof _uo==='object') UC.ov=_uo; }catch(e){}
+function ucSave(){ try{ var k=Object.keys(UC.ov); if(k.length>300) k.slice(0,k.length-300).forEach(function(x){ delete UC.ov[x]; }); localStorage.setItem('kec.uco.v1',JSON.stringify(UC.ov)); }catch(e){} }
+function ucOpen(id,ix,force){ if(force) return true; if(UC.ov[id]!=null) return !!UC.ov[id]; return UC.def==='all'?true:UC.def==='none'?false:!ix; }
+function ucSet(id,o){ UC.ov[id]=o?1:0; ucSave(); }
+function ucBtn(id,o){ return '<button type="button" class="uct" data-uctog="'+esc(id)+'" aria-expanded="'+(o?'true':'false')+'" aria-label="'+(o?'Collapse':'Expand')+' this update" title="'+(o?'Collapse':'Expand')+'">'+(o?'▾':'▸')+'</button>'; }
+function ucTag(o){ return '<div class="ucb"'+(o?'':' hidden')+'>'; }
+function ucWrap(o,h){ return h?ucTag(o)+h+'</div>':''; }
+function ucBar(){ return '<div class="uctb"><button type="button" class="btn" data-ucall="open">Expand all</button><button type="button" class="btn" data-ucall="close">Collapse all</button><label class="pnbset">Cards <select id="ucDef">'+[['new','newest open'],['all','all open'],['none','all collapsed']].map(function(o){ return '<option value="'+o[0]+'"'+(UC.def===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></label></div>'; }
+function ucPaint(card,o){ card.querySelectorAll('.ucb').forEach(function(b){ if(o) b.removeAttribute('hidden'); else b.setAttribute('hidden',''); }); var t=card.querySelector('.uct'); if(t){ t.textContent=o?'▾':'▸'; t.setAttribute('aria-expanded',o?'true':'false'); t.setAttribute('aria-label',(o?'Collapse':'Expand')+' this update'); t.title=o?'Collapse':'Expand'; } }
+document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-uctog],[data-ucall]'); if(!t) return;
+  if(t.hasAttribute('data-uctog')){ var card=t.closest('.ulcard'); if(!card) return; var b=card.querySelector('.ucb'), o=b?b.hasAttribute('hidden'):(t.getAttribute('aria-expanded')!=='true'); ucSet(t.getAttribute('data-uctog'),o); ucPaint(card,o); }
+  else { var all=t.getAttribute('data-ucall')==='open'; document.querySelectorAll('.ulcard[data-ucid]').forEach(function(c){ ucSet(c.getAttribute('data-ucid'),all); ucPaint(c,all); }); } });
+document.addEventListener('change',function(e){ var t=e.target; if(!t||t.id!=='ucDef') return; UC.def=t.value; UC.ov={}; try{ localStorage.setItem('kec.ucd.v1',UC.def); }catch(x){} ucSave(); render(); });
 function ulReview(){
   if(!ulView()) return '';
   var subs=((SU.admin&&SU.admin.subs)||[]).filter(function(s){ return s.status==='pending'; });
   if(!ulRelay()) return '<div class="ulsub">Without sign-in there is no approval step: uploads are applied directly in this browser.</div>';
   if(!WT.loaded&&!WT.busy&&ACC.need) wtLoad();
   if(!subs.length) return '<div class="ulnone">Nothing is waiting for review.</div>'+rjStats();
-  return subs.slice().reverse().map(rvCard).join('')+rjStats(); /* V476 */
+  return ucBar()+subs.slice().reverse().map(rvCard).join('')+rjStats(); /* V476 */
 }
 function ulPage(){
   if(!UL.loaded) ulLoad();
@@ -4129,10 +4154,10 @@ function ulEvTs(e){ return +e.ts||0; }
 function ulLog(){
   var L=ulEntries().filter(function(e){ return e.route==='site'&&!e.base; }).sort(function(a,b){ return ulEvTs(b)-ulEvTs(a); });
   if(!L.length) return '<div class="ulnone">No site update has been sent yet.</div>';
-  return '<div class="ulsub" style="margin:0 0 8px">Site updates: sent, approved or rejected, and the changes each one makes · newest first.</div>'+
-    L.slice(0,60).map(function(e){ var rv=e.reviewed&&e.reviewed.by&&e.reviewed.by!=='auto'?e.reviewed:null, verb={accepted:'Approved',rejected:'Rejected',revoked:'Taken back'}[e.status];
+  return '<div class="ulsub" style="margin:0 0 8px">Site updates: sent, approved or rejected, and the changes each one makes · newest first.</div>'+ucBar()+
+    L.slice(0,60).map(function(e,ix){ var ucid='L:'+(e.id||e.ts), op=ucOpen(ucid,ix), rv=e.reviewed&&e.reviewed.by&&e.reviewed.by!=='auto'?e.reviewed:null, verb={accepted:'Approved',rejected:'Rejected',revoked:'Taken back'}[e.status];
       var self=rv&&e.by&&String(rv.by).toLowerCase()===String(e.by).toLowerCase(); /* V474: approved by the person who sent it */
-      return '<div class="card plain ulcard"><div class="ulh">'+ulHead(e)+(rv&&verb?'<div class="ulsub"><b>'+verb+'</b> by '+esc(rv.by)+(self&&e.status==='accepted'?'<span class="slf" title="Sent and approved by the same account">self-approved</span>':'')+(rv.ts?' · '+svStamp(rv.ts):'')+'</div>':(e.status==='accepted'&&e.reviewed&&e.reviewed.by==='auto'?'<div class="ulsub"><b>Accepted on upload</b><span class="slf" title="Live upload right: no review">no review</span></div>':''))+'</div>'+(e.changes&&e.changes.length?'<details class="ulchg"><summary>Changes ('+(e.n!=null?e.n:e.changes.length)+')</summary>'+ulChanges(e.changes,5)+'</details>':'')+'</div>'; }).join('');
+      return '<div class="card plain ulcard" data-ucid="'+esc(ucid)+'"><div class="ulh">'+ucBtn(ucid,op)+ulHead(e)+(rv&&verb?'<div class="ulsub"><b>'+verb+'</b> by '+esc(rv.by)+(self&&e.status==='accepted'?'<span class="slf" title="Sent and approved by the same account">self-approved</span>':'')+(rv.ts?' · '+svStamp(rv.ts):'')+'</div>':(e.status==='accepted'&&e.reviewed&&e.reviewed.by==='auto'?'<div class="ulsub"><b>Accepted on upload</b><span class="slf" title="Live upload right: no review">no review</span></div>':''))+'</div>'+ucWrap(op,e.changes&&e.changes.length?'<details class="ulchg"><summary>Changes ('+(e.n!=null?e.n:e.changes.length)+')</summary>'+ulChanges(e.changes,5)+'</details>':'')+'</div>'; }).join('');
 }
 /* V352: pending-approvals badge on the Updates item (administrators). Counts the site updates waiting in the Review inbox; the tooltip also gives the number of projects they cover. */
 var PNB={subs:null,t:0,busy:false};
@@ -6448,7 +6473,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V516',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V519',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6500,7 +6525,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V516',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V519',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
