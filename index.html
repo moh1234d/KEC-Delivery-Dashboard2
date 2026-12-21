@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V521</title>
+<title>TEST · KEC Project Controls Dashboard · V522</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V521</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V522</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V521';
+var APP_VER='V522';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -6493,7 +6493,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V521',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V522',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6545,7 +6545,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V521',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V522',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -7963,14 +7963,15 @@ function setData(progRaw,infoRaw,src,kind){
   var m=buildModel(progRaw,infoRaw);
   if(!m.rows.length) throw new Error('No usable progress rows found.');
   /* contracts whose approved VOs come from the contracts sheet, not the progress list (CNT-0939: sheet value is the correct one, told by the user on 12 Oct 26) */
-  m.rows.forEach(function(r){ r.cvSite=r.cv; r.voSite=r.vo; r.rvSite=r.rv; var ck=ckey(r.cno), c=contracts.filter(function(x){ return x.lc===String(r.code).toLowerCase()&&x.key===ck; })[0]; if(!c) return; var d=c10Dec(r);
+  var C10LAST=null; m.rows.forEach(function(r){ if(r.date!=null&&(C10LAST==null||r.date>C10LAST)) C10LAST=r.date; }); /* V522: at the latest data date the contracts file wins over an old "use the site value" decision; earlier dates keep the site figures */
+  m.rows.forEach(function(r){ r.cvSite=r.cv; r.voSite=r.vo; r.rvSite=r.rv; var ck=ckey(r.cno), c=contracts.filter(function(x){ return x.lc===String(r.code).toLowerCase()&&x.key===ck; })[0]; if(!c) return; var d=c10Dec(r); if(d==='site'&&C10LAST!=null&&r.date>=C10LAST) d='db';
     if(VO_FROM_SHEET[ck]&&d!=='site'){ r.vo=c.vo; r.rv=(r.cv||0)+c.vo; }
     else if(d==='db'&&cnoCount(m,r.code,ck)===1){ var sh=c.share==null?1:c.share; r.cv=c.cv*sh; r.vo=(c.voS!=null?c.voS:c.vo*sh); r.rv=c.shrv!=null?c.shrv:r.cv+r.vo; } });
   /* V330 F-02 step 2: still blank -> this package's value from the Contracts database (only when the contract covers this one package in the project) */
   m.rows.forEach(function(r){ if(!r.rvBlank||r.rv>0) return; var ck=ckey(r.cno), c=r.cno&&r.cno!==r.pkg?c10Find(r.code,ck):null;
     if(c&&cnoCount(m,r.code,ck)===1){ var sh=c.share==null?1:c.share, cvD=c.cv*sh, voD=(c.voS!=null?c.voS:c.vo*sh); var vo=Math.max(+r.vo||0,voD||0); r.cv=cvD; r.vo=vo; r.rv=cvD+vo; r.rvFill='db'; }
     else r.rvNone=true; });
-  var sdc={}; m.rows.forEach(function(r){ if(c10Dec(r)==='site') sdc[String(r.code).toLowerCase()+'|'+ckey(r.cno)]=r; });
+  var sdc={}; /* V522: the contract list itself is no longer replaced by a site-value decision (the latest data date follows the contracts file; earlier dates read the progress list) */
   if(Object.keys(sdc).length) contracts=contracts.map(function(c){ var r=sdc[c.lc+'|'+c.key]; if(!r||cnoCount(m,r.code,c.key)!==1) return c; var sh=c.share==null||c.share===0?1:c.share, n=Object.assign({},c); n.cv=(r.cvSite||0)/sh; n.vo=(r.voSite||0)/sh; n.voS=r.voSite||0; n.shrv=(r.cvSite||0)+(r.voSite||0); return n; });
   if(NOTES.size) m.rows.forEach(function(r){ var n=noteOf(r); if(n&&n.actual&&r.rv&&r.ev/r.rv>=0.9999) r.ff=n.actual; });
   if(NOTES.size) m.rows.forEach(function(r){ var n=noteOf(r); if(n&&n.fc&&r.ff&&r.ff<r.date&&!(r.rv&&r.ev/r.rv>=0.9999)&&(!n.since||r.date>=n.since)){ r.ff=n.fc; r.fcApplied=true; } });
