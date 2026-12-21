@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TEST · KEC Project Controls Dashboard · V510</title>
+<title>TEST · KEC Project Controls Dashboard · V512</title>
 <script>/* V475 (QA fix 10): the photos are files next to the page (img/), so the page itself is half the size and a photo that did not change is not downloaded again with each new version. The offline copy (relay V91) writes them back inside its file. */
 var KEC_IMG={'ph0':'img/intro0.2a39fd31.jpg','ph1':'img/intro1.a060f517.jpg','ph2':'img/intro2.5d103945.jpg','ph3':'img/intro3.39b7f7fb.jpg','rb_xcover':'img/report-xcover.8fd62790.jpg','rb_cover169':'img/report-cover169.ce98f801.jpg','rb_end169':'img/report-end169.0187216b.jpg','rb_end':'img/report-end.95a0bca3.jpg','rb_cover':'img/report-cover.9ea8a54d.jpg','rb_logoW':'img/report-logoW.e312d4aa.png','rb_logoD':'img/report-logoD.da5dbe72.png'};
 function kecImg(k){ var v=KEC_IMG[k]||''; if(!v||/^data:/.test(v)) return v; try{ return new URL(v,/^https?:$/.test(location.protocol)?location.href:'https://moh1234d.github.io/KEC-Delivery-Dashboard2/').href; }catch(e){ return v; } }
@@ -1671,7 +1671,7 @@ body.printsite>*:not(.app){display:none!important}
 }
 </style>
 </head>
-<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V510</div>
+<body><div id="testRibbon" style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:2000;background:#c0392b;color:#fff;font:700 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;padding:5px 16px;border-radius:0 0 8px 8px;pointer-events:none">TEST VERSION · V512</div>
 <div id="intro" class="optC on" aria-hidden="true"><div class="layer bw"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="layer col"><i style="background-image:var(--ph0);--bd:0.30s"></i><i style="background-image:var(--ph1);--bd:1.45s"></i><i style="background-image:var(--ph2);--bd:2.60s"></i><i style="background-image:var(--ph3);--bd:3.75s"></i></div><div class="scan"></div><div class="stage"><div class="world" id="inWorld"><div class="gnd"></div></div></div>
 <div class="hero"><div class="tilt" id="inTilt"><div class="panel"><div class="plate"><img alt="KEC" id="inLogo"></div><div class="rule"></div><h2>Projects Delivery Department</h2><div class="sub">Project Controls Dashboard</div></div></div>
 <div class="bar"><i id="inBar"></i></div><div class="st" id="inSt"></div></div><button class="skip" id="inSkip" type="button">Skip</button></div>
@@ -1913,7 +1913,7 @@ function pkgL(code,pkg){ var m=PHASE[String(code)]; var n=m&&m[String(pkg).toLow
 /* Packages with no progress information (not started and not updated at this cut-off): left out of progress percentages, SPI and counts; still in contract values */
 function isNoInfo(r){ return r.stale===true&&(r.pv||0)<=0&&(r.ev||0)<=0; }
 function isSep(r){ var c=String(r.code).toLowerCase(), p=String(r.pkg).toLowerCase(); for(var k in SEP){ if(k.toLowerCase()===c&&SEP[k].some(function(x){return x.toLowerCase()===p;})) return true; } return false; }
-var APP_VER='V510';
+var APP_VER='V512';
 /* V329: version label in the tab title and the side bar */
 try{ document.title=document.title.replace(/\s*·\s*V\d+$/,'')+' · '+APP_VER; setTimeout(function(){ var b=document.querySelector('aside .brand'); if(b&&!b.querySelector('.appver')){ var s=document.createElement('small'); s.className='appver'; s.textContent=APP_VER+' TEST'; s.style.cssText='display:block;font-size:10px;opacity:.65;letter-spacing:.04em;margin-top:2px'; b.appendChild(s); } },0); }catch(e){}
 var T = { spiRed:0.85, spiAmber:0.95, delayRed:90, delayAmber:30, critSpi:0.6, critDelay:180 };
@@ -2123,7 +2123,7 @@ function normContracts(objs){
   var num=function(v){ if(v==null||v==='') return null; var x=typeof v==='number'?v:parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(x)?x:null; };
   var tx=function(v){ return String(v==null?'':v).replace(/\s+/g,' ').trim(); };
   var out=[];
-  var kPv=Object.keys(km).filter(function(k){ return /potential/.test(k)&&/vo|variation|change/.test(k); })[0], kEac=Object.keys(km).filter(function(k){ return /expected.*compl?et|estimat.*compl?et|forecast.*(complet|final)|\beac\b|final (contract|cost|value)/.test(k); })[0];
+  var kPv=Object.keys(km).filter(function(k){ return /potential/.test(k)&&/vo|variation|change/.test(k); })[0], kBc=Object.keys(km).filter(function(k){ return /back\s*-?charge/.test(k); })[0], kEac=Object.keys(km).filter(function(k){ return /expected.*compl?et|estimat.*compl?et|forecast.*(complet|final)|\beac\b|final (contract|cost|value)/.test(k); })[0];
   CTR_XC={pv:kPv?km[kPv]:'',eac:kEac?km[kEac]:''};
   objs.forEach(function(o){
     var id=tx(g(o,'id')); if(!id) return;
@@ -2131,7 +2131,7 @@ function normContracts(objs){
     var raw=tx(g(o,'cnt #')); if(!raw) raw=tx(g(o,'cnt %')); if(!raw) raw=tx(g(o,'cnt for data lookup')).replace(/\s*\(.*$/,''); if(!raw) return;
     var cv=num(g(o,'contract value'))||0, vo=num(g(o,'approved vos'))||0, sh=num(g(o,'project share of contract %')); if(sh==null) sh=1;
     var rvv=num(g(o,'revised contract value')), shrv=num(g(o,'project share of rv. contract value')); if(shrv==null) shrv=(rvv!=null?rvv:cv+vo)*sh;
-    out.push({code:id,lc:id.toLowerCase(),cno:raw.replace(/^CNT\s*-?\s*/i,'CNT-').replace(/\s+/g,''),key:ckey(raw),vendor:tx(g(o,'vendor'))||'—',name:tx(g(o,'contract name')),scope:tx(g(o,'scope of work')),cv:cv,vo:vo,share:sh,shrv:shrv,voS:vo*sh,pvoS:(kPv&&num(o[km[kPv]])!=null)?num(o[km[kPv]])*sh:null,eacS:(kEac&&num(o[km[kEac]])!=null)?num(o[km[kEac]])*sh:null,gc:num(g(o,'gross certified'))||0,ev:num(g(o,'earned value')),rcomp:toISO(g(o,'revised completion')||g(o,'contract end date')||g(o,'expiry date')),cdate:toISO(g(o,'contract date')),ntp:toISO(g(o,'ntp')),rem:num(g(o,'remaining duration')),exs:tx(g(o,'expiry status')||g(o,'status')),ct:(function(){ var t=tx(g(o,'cost type')).toLowerCase(); return t==='hard'||t==='soft'?t:(km['cost type']!=null?'none':undefined); })()});
+    out.push({code:id,lc:id.toLowerCase(),cno:raw.replace(/^CNT\s*-?\s*/i,'CNT-').replace(/\s+/g,''),key:ckey(raw),vendor:tx(g(o,'vendor'))||'—',name:tx(g(o,'contract name')),scope:tx(g(o,'scope of work')),cv:cv,vo:vo,share:sh,shrv:shrv,voS:vo*sh,pvoS:(kPv&&num(o[km[kPv]])!=null)?num(o[km[kPv]])*sh:null,eacS:(kEac&&num(o[km[kEac]])!=null)?num(o[km[kEac]])*sh:null,bcS:(kBc&&num(o[km[kBc]])!=null)?num(o[km[kBc]])*sh:null,gc:num(g(o,'gross certified'))||0,ev:num(g(o,'earned value')),rcomp:toISO(g(o,'revised completion')||g(o,'contract end date')||g(o,'expiry date')),cdate:toISO(g(o,'contract date')),ntp:toISO(g(o,'ntp')),rem:num(g(o,'remaining duration')),exs:tx(g(o,'expiry status')||g(o,'status')),ct:(function(){ var t=tx(g(o,'cost type')).toLowerCase(); return t==='hard'||t==='soft'?t:(km['cost type']!=null?'none':undefined); })()});
   });
   return out;
 }
@@ -2148,7 +2148,7 @@ function parseContractsSheet(ws){
 function adaptCtrNew(objs){
   var km={}; objs.slice(0,25).forEach(function(o){ Object.keys(o).forEach(function(k){ var n=String(k).trim().toLowerCase().replace(/\s+/g,' '); if(km[n]==null) km[n]=k; }); });
   var K=function(re){ var h=Object.keys(km).filter(function(k){ return re.test(k); })[0]; return h==null?null:km[h]; };
-  var c={id:K(/^id$/),cnt:K(/^cnt #$/),mk:K(/^match key/),ven:K(/^vendor$/),des:K(/^description$/),sc:K(/^scope of work$/),st:K(/^contract status$/),cv:K(/^contract value$/),vo:K(/^approved vos?$/),pv:K(/^potential vos?$/),rv:K(/^revised contract value/),eac:K(/^estimate at completion$/),ce:K(/^certified$/),ct:K(/^cost type$/),rq:K(/required.*(site|date)|needed by/),rm:K(/^(remarks?|notes?|comments?)$/)};
+  var c={id:K(/^id$/),cnt:K(/^cnt #$/),mk:K(/^match key/),ven:K(/^vendor$/),des:K(/^description$/),sc:K(/^scope of work$/),st:K(/^contract status$/),cv:K(/^contract value$/),vo:K(/^approved vos?$/),pv:K(/^potential vos?$/),rv:K(/^revised contract value/),eac:K(/^estimate at completion$/),bc:K(/^back\s*-?charges?$/),ce:K(/^certified$/),ct:K(/^cost type$/),rq:K(/required.*(site|date)|needed by/),sg:K(/^award stage$/),rm:K(/^(remarks?|notes?|comments?)$/)};
   var tx=function(v){ return String(v==null?'':v).replace(/\s+/g,' ').trim(); }, num=function(v){ if(v==null||v==='') return null; var x=typeof v==='number'?v:parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(x)?x:null; };
   var out=[], pot=[];
   objs.forEach(function(o){
@@ -2157,10 +2157,10 @@ function adaptCtrNew(objs){
       var des=tx(c.des?o[c.des]:''), sc=tx(c.sc?o[c.sc]:''), rm=tx(c.rm?o[c.rm]:''), mk=tx(c.mk?o[c.mk]:'')||tx(c.cnt?o[c.cnt]:'')||(des||sc).slice(0,40);
       if(!rm&&des&&sc&&sc.toLowerCase()!==des.toLowerCase()) rm=sc;
       var val=num(c.cv?o[c.cv]:null); if(val==null) val=num(c.rv?o[c.rv]:null);
-      pot.push({id:'ctrpot|'+id.toLowerCase()+'|'+mk,code:id,scope:des||sc||mk,vendor:tx(c.ven?o[c.ven]:''),val:val,date:c.rq?(toISO(o[c.rq])||''):'',status:'Other',other:'Potential \u00b7 '+(rm||'Contracts sheet'),src:'sheet',ts:0});
+      var sg=tx(c.sg?o[c.sg]:''); pot.push({id:'ctrpot|'+id.toLowerCase()+'|'+mk,code:id,mk:tx(c.mk?o[c.mk]:'')||tx(c.cnt?o[c.cnt]:''),scope0:des,scope:des||sc||mk,vendor:tx(c.ven?o[c.ven]:''),val:val,date:c.rq?(toISO(o[c.rq])||''):'',stage:sg,rm:rm,status:'Other',other:(sg||'Potential')+(rm?' \u00b7 '+rm:''),src:'sheet',ts:0});
       return;
     }
-    out.push({'id':id,'stage':'Construction','cnt #':c.cnt?o[c.cnt]:null,'vendor':c.ven?o[c.ven]:null,'contract name':c.des?o[c.des]:null,'scope of work':c.sc?o[c.sc]:null,'contract value':c.cv?o[c.cv]:null,'approved vos':c.vo?o[c.vo]:null,'potential vos':c.pv?o[c.pv]:null,'revised contract value':c.rv?o[c.rv]:null,'estimate at completion':c.eac?o[c.eac]:null,'gross certified':c.ce?o[c.ce]:null,'cost type':c.ct?o[c.ct]:null,'contract status':st});
+    out.push({'id':id,'stage':'Construction','cnt #':c.cnt?o[c.cnt]:null,'vendor':c.ven?o[c.ven]:null,'contract name':c.des?o[c.des]:null,'scope of work':c.sc?o[c.sc]:null,'contract value':c.cv?o[c.cv]:null,'approved vos':c.vo?o[c.vo]:null,'potential vos':c.pv?o[c.pv]:null,'revised contract value':c.rv?o[c.rv]:null,'estimate at completion':c.eac?o[c.eac]:null,'backcharge':c.bc?o[c.bc]:null,'gross certified':c.ce?o[c.ce]:null,'cost type':c.ct?o[c.ct]:null,'contract status':st});
   });
   return {objs:out,pot:pot};
 }
@@ -4805,21 +4805,22 @@ function pcBox(codes){
     (S.length?'<div class="pctw pcsc"><table class="svtb pctb"><thead><tr><th>Contract no.</th><th>Vendor</th><th>Scope of work</th><th class="n">Contract value</th><th class="n">Revised value</th></tr></thead><tbody>'+S.map(function(a){ return '<tr><td><b>'+esc(a.cno)+'</b></td><td>'+esc(a.vendor)+'<small class="pcty '+a.g+'">'+(a.g==='hard'?'Hard cost':a.sub==='PMC'?'PMC':'Supervision')+(grp?' · '+esc(pname(a.code)):'')+'</small></td><td>'+esc(a.scope)+'</td><td class="n">'+pcN(a.cv)+'</td><td class="n">'+pcN(a.rv)+'</td></tr>'; }).join('')+'<tr class="pctot"><td></td><td></td><td class="n">Total</td><td class="n">'+pcN(tcv)+'</td><td class="n">'+pcN(trv)+'</td></tr></tbody></table></div><div class="pccnt noprint" hidden></div>':'<div class="empty">'+(contracts&&contracts.length?'No awarded hard cost, PMC or supervision contracts for this selection.':'The contracts file has not been loaded yet.')+'</div>')+'</div>';
   var right='<div class="pcr"><div class="pch pcband"><span class="pct">Contracts to be awarded</span><span class="pcn">'+T.length+'</span><span class="sp"></span>'+(PC.sheet?'<button type="button" class="btn noprint pcrl" data-pcreload="1" title="Read the list again from Google Drive">↻</button>':'')+(can?'<button type="button" class="btn noprint" data-pcadd="1">+ Add contract</button>':'')+'</div>'+
     (PC.err?'<div class="sepnote"><span class="ni">i</span><div>'+esc(PC.err)+'</div></div>':'')+
-    (T.length?'<div class="pctw"><div class="pchd"><span>Scope of work</span><span>Required at site</span><span class="n">Potential value</span></div>'+T.map(function(x){ var b=pcBar(x.date); return '<div class="pcrow"><div class="pcrg"><span class="pcsc"><b>'+esc(x.scope)+'</b><small>'+(grp?esc(pname(x.code))+' · ':'')+'<i class="pcst">'+esc(pcStat(x))+'</i>'+(codes.map(function(c){ return String(c).toLowerCase(); }).indexOf(String(x.code).trim().toLowerCase())<0?' <i class="pcwr">filed as '+esc(x.code)+(can&&!grp?' · <a href="#" data-pcmove="'+esc(x.id)+'">move to '+esc(codes[0])+'</a>':'')+'</i>':'')+'</small></span><b>'+(x.date?d2(x.date):'—')+'</b><span class="n'+(x.val==null?' mut':'')+'">'+(x.val==null?'Not set':pcN(x.val))+'</span>'+(can&&x.src!=='sheet'?'<span class="pcact noprint"><button type="button" class="pced" data-pcedit="'+esc(x.id)+'" title="Edit this contract">Edit</button><button type="button" class="pced rm" data-pcrm="'+esc(x.id)+'" title="Delete this contract">Delete</button></span>':'<span></span>')+'</div><div class="pcbw"><div class="pcbt"><i style="width:'+b.w+'%;background:'+b.c+'"></i></div><em style="color:'+b.c+'">'+b.t+'</em></div></div>'; }).join('')+'</div><p class="pcnote">The bar fills as the required date gets closer.'+(T.some(function(x){ return x.src==='sheet'; })?' Rows with the status Potential in the Contracts sheet are listed here automatically.':'')+(PC.sheet?' · Kept in the “Contracts to be Awarded” sheet of the contracts workbook on Google Drive; rows typed there by hand show here.'+(PC.t?' '+pcDiag(codes.join(', ')):''):'')+'</p>':'<div class="empty pcempty"><b>Nothing to be awarded yet</b><br>No contracts to be awarded are listed yet.'+(PC.sheet&&PC.t?'<br><small>'+pcDiag(codes.join(', '))+'</small>':'')+''+(can?' Use “+ Add new contract”, mark a contract as Potential in the Contracts sheet (Contract status column), or fill the Contracts to be Awarded sheet of the site update template.':'')+'</div>')+'</div>';
+    (T.length?'<div class="pctw"><div class="pchd"><span>Scope of work</span><span>Required at site</span><span class="n">Potential value</span></div>'+T.map(function(x){ var b=pcBar(x.date); return '<div class="pcrow"><div class="pcrg"><span class="pcsc"><b>'+esc(x.scope)+'</b><small>'+(grp?esc(pname(x.code))+' · ':'')+'<i class="pcst">'+esc(pcStat(x))+'</i>'+(codes.map(function(c){ return String(c).toLowerCase(); }).indexOf(String(x.code).trim().toLowerCase())<0?' <i class="pcwr">filed as '+esc(x.code)+(can&&!grp?' · <a href="#" data-pcmove="'+esc(x.id)+'">move to '+esc(codes[0])+'</a>':'')+'</i>':'')+'</small></span><b>'+(x.date?d2(x.date):'—')+'</b><span class="n'+(x.val==null?' mut':'')+'">'+(x.val==null?'Not set':pcN(x.val))+'</span>'+(can?'<span class="pcact noprint"><button type="button" class="pced" data-pcedit="'+esc(x.id)+'" title="Edit this contract">Edit</button>'+(x.src==='sheet'?'':'<button type="button" class="pced rm" data-pcrm="'+esc(x.id)+'" title="Delete this contract">Delete</button>')+'</span>':'<span></span>')+'</div><div class="pcbw"><div class="pcbt"><i style="width:'+b.w+'%;background:'+b.c+'"></i></div><em style="color:'+b.c+'">'+b.t+'</em></div></div>'; }).join('')+'</div>':'<div class="empty pcempty"><b>Nothing to be awarded yet</b><br>No contracts to be awarded are listed yet.'+(PC.sheet&&PC.t?'<br><small>'+pcDiag(codes.join(', '))+'</small>':'')+''+(can?' Use “+ Add new contract”, mark a contract as Potential in the Contracts sheet (Contract status column), or fill the Contracts to be Awarded sheet of the site update template.':'')+'</div>')+'</div>';
   return '<div class="pcs" data-pcc="'+esc(codes.join(','))+'">'+sec('svCt','Contracts','awarded and still to be awarded')+kp+'<div class="pcg">'+left+'<div class="pcsep"></div>'+right+'</div></div>';
 }
 function pcModal(it){
-  var isNew=!it, codes=(PC.codes&&PC.codes.length?PC.codes:(SV.cur&&SV.cur.grp)?SV.cur.codes:[state.project||SV.cur.sc.code]).slice(), x=Object.assign({},it||{id:'',code:codes.length>1?'':codes[0],scope:'',date:'',val:null,status:'Under tendering',other:''});
+  var isNew=!it, isSh=!!(it&&it.src==='sheet'), codes=(PC.codes&&PC.codes.length?PC.codes:(SV.cur&&SV.cur.grp)?SV.cur.codes:[state.project||SV.cur.sc.code]).slice(), x=Object.assign({},it||{id:'',code:codes.length>1?'':codes[0],scope:'',date:'',val:null,status:'Under tendering',other:''});
   var lcs=codes.map(function(c){ return String(c).toLowerCase(); }); if(x.code&&lcs.indexOf(String(x.code).trim().toLowerCase())<0){ if(codes.length===1) x.code=codes[0]; else codes.push(String(x.code).trim()); }
   var m=document.createElement('div'); m.className='svm'; m.id='pcModal';
   var f=function(id,l,inner,h){ return '<div class="svf'+(h?' h':'')+'"><label for="'+id+'">'+l+'</label>'+inner+'</div>'; };
-  m.innerHTML='<div class="svmb" role="dialog" aria-modal="true"><h3>'+(isNew?'Add contract to be awarded':'Edit contract to be awarded')+'</h3><div class="svmg">'+
-    f('pcfPj','Project','<select id="pcfPj"'+(codes.length>1?'':' disabled')+'>'+(x.code?'':'<option value="" selected>— Choose the project —</option>')+codes.map(function(c){ return '<option value="'+esc(c)+'"'+(String(c).toLowerCase()===String(x.code).toLowerCase()?' selected':'')+'>'+esc(pname(c))+'</option>'; }).join('')+'</select>')+
+  if(isSh){ x.status=PC_ST.indexOf(x.stage)>=0&&x.stage!=='Other'?x.stage:(x.stage?'Other':'Under tendering'); x.other=x.status==='Other'?x.stage:''; }
+  m.innerHTML='<div class="svmb" role="dialog" aria-modal="true"><h3>'+(isNew?'Add contract to be awarded':isSh?'Edit potential contract':'Edit contract to be awarded')+'</h3><div class="svmg">'+
+    f('pcfPj','Project','<select id="pcfPj"'+(codes.length>1&&!isSh?'':' disabled')+'>'+(x.code?'':'<option value="" selected>— Choose the project —</option>')+codes.map(function(c){ return '<option value="'+esc(c)+'"'+(String(c).toLowerCase()===String(x.code).toLowerCase()?' selected':'')+'>'+esc(pname(c))+'</option>'; }).join('')+'</select>')+
     f('pcfSc','Scope of work','<textarea id="pcfSc" rows="2">'+esc(x.scope)+'</textarea>')+
     f('pcfDt','Required date (planned commencement at site)','<input id="pcfDt" type="date" value="'+esc(x.date||'')+'">',1)+f('pcfVl','Potential value (SAR, optional)','<input id="pcfVl" type="number" min="0" step="1000" value="'+(x.val==null?'':esc(x.val))+'">',1)+
     f('pcfSt','Current status','<select id="pcfSt">'+PC_ST.map(function(v){ return '<option'+(v===x.status?' selected':'')+'>'+v+'</option>'; }).join('')+'</select>',1)+
-    f('pcfOt','Other status (write it here)','<input id="pcfOt" type="text" maxlength="120" value="'+esc(x.other||'')+'"'+(x.status==='Other'?'':' disabled')+'>',1)+
-    '</div><div class="svma">'+(isNew?'':'<button type="button" class="btn" data-pcdel="1" style="margin-right:auto">Remove</button>')+'<button type="button" class="btn" data-pccancel="1">Cancel</button><button type="button" class="btn pri" data-pcsave="1">Save</button></div></div>';
+    f('pcfOt','Other status (write it here)','<input id="pcfOt" type="text" maxlength="120" value="'+esc(x.other||'')+'"'+(x.status==='Other'?'':' disabled')+'>',1)+(isSh?f('pcfRm','Remarks','<input id="pcfRm" type="text" maxlength="300" value="'+esc(x.rm||'')+'">')+'<p class="pcnote" style="margin:6px 0 0">Saved in the Contracts sheet of the contracts database on Google Drive. Required at site, Award stage and Remarks are added as new columns if the sheet does not have them yet.</p>':'')+
+    '</div><div class="svma">'+(isNew||isSh?'':'<button type="button" class="btn" data-pcdel="1" style="margin-right:auto">Remove</button>')+'<button type="button" class="btn" data-pccancel="1">Cancel</button><button type="button" class="btn pri" data-pcsave="1">Save</button></div></div>';
   m.__item=x; m.__new=isNew; document.body.appendChild(m);
 }
 async function pcSave(){
@@ -4827,6 +4828,16 @@ async function pcSave(){
   var it={id:old.id||'',pname:pname(g('pcfPj')),code:g('pcfPj'),scope:g('pcfSc').trim(),date:g('pcfDt'),val:g('pcfVl')===''?null:Number(g('pcfVl')),status:g('pcfSt'),other:g('pcfOt').trim()};
   if(!it.code){ toast('Choose the project first',true); return; }
   if(!it.scope){ toast('Write the scope of work first',true); return; }
+  if(old.src==='sheet'){
+    if(!(ACC.need&&!PC.local&&LIVE&&LIVE.relay)){ toast('Saving to the contracts database needs the connection to the relay',true); return; }
+    var stg=it.status==='Other'?it.other:it.status, rmk=document.getElementById('pcfRm')?document.getElementById('pcfRm').value.trim():'', btn=m.querySelector('[data-pcsave]'); if(btn){ btn.disabled=true; btn.textContent='Saving…'; }
+    try{
+      var jp=await accCall('POST','/pcontracts',{pot:{code:old.code,mk:old.mk,scope0:old.scope0,scope:it.scope,val:it.val,date:it.date,stage:stg,rm:rmk}},45000);
+      var tgt=((cur&&cur.pot)||[]).filter(function(p){ return p.id===old.id; })[0]; if(tgt){ tgt.scope=it.scope; tgt.scope0=it.scope; tgt.val=it.val; tgt.date=it.date; tgt.stage=stg; tgt.rm=rmk; tgt.other=(stg||'Potential')+(rmk?' \u00b7 '+rmk:''); }
+      var ad=(jp&&jp.pot&&jp.pot.added)||[]; toast('Saved in the Contracts sheet'+(ad.length?' · new column'+(ad.length>1?'s':'')+': '+ad.join(', '):'')); m.remove(); render();
+    }catch(e){ if(btn){ btn.disabled=false; btn.textContent='Save'; } toast((e&&e.status===403?'You do not have the right to edit contracts to be awarded':(e&&e.message)||'Could not save to the contracts database'),true); }
+    return;
+  }
   if(!it.date){ toast('Choose the required date',true); return; }
   if(it.status!=='Other') it.other='';
   try{
@@ -4850,7 +4861,7 @@ document.addEventListener('click',function(e){
   else if(t.hasAttribute('data-pcadd')){ if(pcCan()) pcModal(null); }
   else if(t.hasAttribute('data-pcmove')){ e.preventDefault(); var mv=PC.kv[t.getAttribute('data-pcmove')], to=PC.codes&&PC.codes[0]; if(!mv||!to) return; var it2=Object.assign({},mv,{code:to,pname:pname(to)}); delete it2.ts; delete it2.by; delete it2.src;
     accCall('POST','/pcontracts',{item:it2},20000).then(function(j){ if(j.items){ PC.kv={}; j.items.forEach(function(x){ PC.kv[x.id]=x; }); } else PC.kv[it2.id]=j.item||it2; PC.t=Date.now(); PC.n=Object.keys(PC.kv).length; toast('Moved to '+to); render(); }).catch(function(er){ toast((er&&er.message)||'Could not move',true); }); }
-  else if(t.hasAttribute('data-pcedit')){ var id=t.getAttribute('data-pcedit'), it=PC.kv[id]; var m2={}; [PC.sub,PC.kv].forEach(function(S){ if(S[id]&&(!m2.x||(S[id].ts||0)>=(m2.x.ts||0))) m2.x=S[id]; }); if(m2.x&&pcCan()) pcModal(m2.x); }
+  else if(t.hasAttribute('data-pcedit')){ var id=t.getAttribute('data-pcedit'), it=PC.kv[id]; var m2={}; [PC.sub,PC.kv].forEach(function(S){ if(S[id]&&(!m2.x||(S[id].ts||0)>=(m2.x.ts||0))) m2.x=S[id]; }); if(!m2.x&&typeof cur!=='undefined'&&cur&&cur.pot) cur.pot.forEach(function(p){ if(p.id===id) m2.x=p; }); if(m2.x&&pcCan()) pcModal(m2.x); }
   else if(t.hasAttribute('data-pccancel')){ var m=document.getElementById('pcModal'); if(m) m.remove(); }
   else if(t.hasAttribute('data-pcsave')) pcSave();
   else if(t.hasAttribute('data-pcdel')) pcDel();
@@ -4860,17 +4871,17 @@ document.addEventListener('click',function(e){
 
 /* contracts still to be awarded: their potential values are added to the expected cost at completion */
 function pcPotential(codes){ var T=codes?pcList(codes):[], o={s:0,n:0,all:T.length}; T.forEach(function(x){ if(x.val!=null&&isFinite(x.val)){ o.s+=x.val; o.n++; } }); return o; }
-function svFinHtml(AF,anyX,pv,eac,codes){
+function svFinHtml(AF,anyX,pv,eac,codes,bc){
   var P=pcPotential(codes), g=function(n,b){ return '<div class="grid g-ov svk" style="grid-template-columns:repeat('+n+',1fr)">'+b+'</div>'; };
   var r1=g(4,kpi('Awarded contract value',fm(AF.cv),'contract value before variations')+kpi('Approved VOs',fm(AF.vo),AF.cv?pct(AF.vo/AF.cv)+' of awarded value':'')+kpi('Revised contract value',fm(AF.rv),'awarded + approved VOs')+kpi('Certified amount',fm(AF.gc),pct(AF.cert)+' of revised value'+(AF.rv?' · balance '+fm(AF.bal)+' ('+pct(1-AF.cert)+')':''),'',false,'accent'));
   var tba=!P.all?kpi('Contracts to be awarded',fm(0),'none listed yet'):(P.n?kpi('Contracts to be awarded',fm(P.s),'potential value of '+P.n+' of '+P.all+' contract'+(P.all===1?'':'s')):kpi('Contracts to be awarded','n/a',P.all+' listed, no value entered'));
-  var r2=g(3,kpi('Potential VOs',anyX?fm(pv):'n/a',anyX?'pending / anticipated':'not in the contracts file')+tba+pcEacKpi(anyX,eac,AF.rv,codes));
+  var anyB=bc!=null, bck=kpi('Back charge',anyB?(bc<0?'−':'')+fm(Math.abs(bc)):'n/a',anyB?'charged to contractors · '+(bc<0?'deducted from':'added to')+' the expected cost':'not in the contracts file'), r2=g(4,kpi('Potential VOs',anyX?fm(pv):'n/a',anyX?'pending / anticipated':'not in the contracts file')+bck+tba+pcEacKpi(anyX,eac,AF.rv,codes,bc));
   return r1+r2;
 }
-function pcEacKpi(anyX,eac,rv,codes){
-  var P=pcPotential(codes), base=anyX?eac:(P.n?rv:null);
+function pcEacKpi(anyX,eac,rv,codes,bc){
+  var P=pcPotential(codes), base=anyX?eac:((P.n||bc!=null)?rv+(bc||0):null);
   if(base==null) return kpi('Expected at completion','n/a','not in the contracts file');
-  return kpi('Expected at completion',fm(base+P.s),(anyX?'revised value + potential VOs':'revised value')+(P.n?' + '+fm(P.s)+' to be awarded ('+P.n+' contract'+(P.n===1?'':'s')+')':''));
+  return kpi('Expected at completion',fm(base+P.s),(anyX?'revised value + potential VOs':'revised value')+(bc!=null?' + back charge':'')+(P.n?' + '+fm(P.s)+' to be awarded ('+P.n+' contract'+(P.n===1?'':'s')+')':''));
 }
 
 /* V287: the administrator adds a new package or plot to a project from inside the dashboard */
@@ -5044,9 +5055,9 @@ function pSiteGroup(rows,coreRows,cut){ SV.rep=null;
   var PT=sec('svP','Projects',codes.length+(codes.length===1?' project':' projects')+' · status by project')+svTable(['Project','Planned','Actual','Variance','SPI','Forecast finish','Status','Open concerns',''],tb);
   /* finance */
   var FV=null; try{ FV=finOf(rows,cut,true); }catch(e){}
-  var pv=null, eac=null, anyX=false;
-  if(FV&&FV.lines.length){ FV.lines.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) anyX=true; pv=(pv||0)+(l.pvoS||0); eac=(eac||0)+(l.eacS||0); }); }
-  var fin=svFinHtml(AF,anyX,pv,eac,codes);
+  var pv=null, eac=null, anyX=false, bc=null;
+  if(FV&&FV.lines.length){ FV.lines.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) anyX=true; if(l.bcS!=null) bc=(bc||0)+l.bcS; pv=(pv||0)+(l.pvoS||0); eac=(eac||0)+(l.eacS!=null?l.eacS:l.shrv+(l.pvoS||0)+(l.bcS||0)); }); }
+  var fin=svFinHtml(AF,anyX,pv,eac,codes,bc);
   var T=sec('svT','Trends','actual vs planned progress, overrun in days and SPI, by data date')+svTrendsHtml(cut);
   /* trackers by project */
   var sumP=function(arr,tk,f){ return codes.map(function(c){ var L=svLatest(arr,svGrpScope(c),cut,tk); return {c:c,L:L,t:L.length?f(L):null}; }); };
@@ -5302,9 +5313,9 @@ function pSiteBuild(rows,coreRows,cut){
   /* packages */
   var pk=svPkHtml(rows); /* V473 */
   /* finance */
-  var pv=null, eac=null, anyX=false;
-  if(FV&&FV.lines.length&&agg(rows).dbFin){ var sub=pkgSubset(rows); var L=FV.lines.filter(function(l){ return sub&&sub[l.lc]?!!sub[l.lc][l.key]:true; }); pv=0; eac=0; L.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) anyX=true; pv+=l.pvoS||0; eac+=(l.eacS!=null?l.eacS:l.shrv+(l.pvoS||0)); }); }
-  var fin=svFinHtml(AF,anyX,pv,eac,(selList('C').length||selList('K').length)?null:[code]);
+  var pv=null, eac=null, anyX=false, bc=null;
+  if(FV&&FV.lines.length&&agg(rows).dbFin){ var sub=pkgSubset(rows); var L=FV.lines.filter(function(l){ return sub&&sub[l.lc]?!!sub[l.lc][l.key]:true; }); pv=0; eac=0; L.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) anyX=true; if(l.bcS!=null) bc=(bc||0)+l.bcS; pv+=l.pvoS||0; eac+=(l.eacS!=null?l.eacS:l.shrv+(l.pvoS||0)+(l.bcS||0)); }); }
+  var fin=svFinHtml(AF,anyX,pv,eac,(selList('C').length||selList('K').length)?null:[code],bc);
   /* E1 / E2 */
   var e1L=svLatest(cur.e1,sc,cut,'e1'); TRD.L=e1L;
   var E1=sec('svE1','Engineering tracker · Technical submittals','by submittal type and trade · latest update at or before the cut-off'+svSkipTxt([code]))+(e1L.length?trSection(e1L):svEmpty(cur.e1,'technical-submittal','Technical Submittals'));
@@ -6435,7 +6446,7 @@ function ofBody(){
   var H=(S.hist||[]).slice(0,12); if(H.length) x+='<details class="hcset"><summary>Earlier copies</summary>'+H.map(function(r){ return '<div class="rvpr">'+ofWhen(r.ts)+' · '+(r.trig==='schedule'?'automatic':'by '+esc(r.by||''))+' · '+(r.ok?ofMB(r.size)+(r.gone?' · moved to the bin':(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">open</a>':'')):'<span style="color:#b42318">failed: '+esc(r.err||'')+'</span>')+'</div>'; }).join('')+'</details>';
   return x; }
 function ofRender(){ var b=document.getElementById('ofModalB'); if(b) b.innerHTML=ofBody(); var r=document.querySelector('[data-ofbuild]'); if(r){ r.disabled=!!OF.busy||!!(OF.st&&OF.st.run); r.textContent=OF.busy==='build'?'Making the copy…':'Make a copy now'; } var d=document.querySelector('[data-ofdl]'); if(d){ d.disabled=!!OF.busy||!(OF.st&&OF.st.latest); d.textContent=OF.busy==='dl'?'Downloading…':'Download to this device'; } ofDot(); }
-function ofOpen(){ suModal('ofModal','Offline copy · V510',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
+function ofOpen(){ suModal('ofModal','Offline copy · V512',ofBody(),'<button type="button" class="btn pri" data-ofbuild="1">Make a copy now</button> <button type="button" class="btn" data-ofdl="1">Download to this device</button> '); ofRender(); ofLoad().then(ofRender); }
 function ofPost(b,ms,ok){ return accCall('POST','/offline',b,ms||30000).then(function(j){ OF.st=j; OF.err=''; if(ok) toast(ok); }).catch(function(e){ toast((e&&e.message)||'Could not save',true); }).then(function(){ OF.busy=''; ofRender(); }); }
 function ofSave(){ var g=function(id){ return document.getElementById(id); };
   OF.setOpen=true; ofPost({action:'cfg',cfg:{on:g('ofOn').checked,days:[].slice.call(document.querySelectorAll('.ofday:checked')).map(function(i){ return +i.value; }),hour:+g('ofHour').value,keep:+g('ofKeep').value,money:g('ofMoney').checked,photos:g('ofPhotos').checked,lp:g('ofLp').checked,tg:g('ofTg').value,user:g('ofUser').value.trim(),page:g('ofPage').value.trim(),folder:g('ofFolder').value.trim()}},30000,'Offline copy settings saved'); }
@@ -6487,7 +6498,7 @@ document.addEventListener('click',function(e){ var t=e.target; if(!t||!t.closest
   if(t.closest('[data-hcfxall]')){ ((HC.st&&HC.st.fixes&&HC.st.fixes.items)||[]).forEach(function(i){ if(i.status==='proposed'||i.status==='failed') HC.sel[i.id]=true; }); HC.confirm=false; hcRender(); return; } });
 
 function hcRender(){ var b=document.getElementById('hcModalB'); if(b) b.innerHTML=hcBody(); var r=document.querySelector('[data-hcrun]'); if(r){ r.disabled=!!HC.busy; r.textContent=HC.busy==='run'?'Checking…':'Run the check now'; } }
-function hcOpen(){ suModal('hcModal','Dashboard health check · V510',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
+function hcOpen(){ suModal('hcModal','Dashboard health check · V512',hcBody(),'<button type="button" class="btn pri" data-hcrun="1">Run the check now</button> <button type="button" class="btn" data-hcreload="1">Refresh</button> '); hcRender(); hcLoad().then(hcRender); }
 function hcRun(){ HC.busy='run'; hcRender(); accCall('POST','/agent',{action:'run',now:true},120000).then(function(j){ HC.st=j; HC.err=''; hcDot(); toast('Health check done'+(j.cfg&&j.cfg.tg&&j.tg?': summary sent to Telegram':'')); })
   .catch(function(e){ toast((e&&e.message)||'The check could not run',true); }).then(function(){ HC.busy=''; hcRender(); }); }
 function hcSave(){ var days=Array.prototype.slice.call(document.querySelectorAll('.hcday')).filter(function(x){ return x.checked; }).map(function(x){ return +x.value; });
@@ -8342,7 +8353,7 @@ function spBase(){
   var progs=pg.map(function(g){
     var projs=groupBy(g.rows,function(r){ return r.code; }).map(function(p){
       var a=p.a, pv=null, eac=null, ax=false;
-      try{ var FV=finOf(p.rows,cut,true); if(FV&&FV.lines.length) FV.lines.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) ax=true; pv=(pv||0)+(l.pvoS||0); eac=(eac||0)+(l.eacS||0); }); }catch(e){}
+      try{ var FV=finOf(p.rows,cut,true); if(FV&&FV.lines.length) FV.lines.forEach(function(l){ if(l.pvoS!=null||l.eacS!=null) ax=true; pv=(pv||0)+(l.pvoS||0); eac=(eac||0)+(l.eacS!=null?l.eacS:l.shrv+(l.pvoS||0)+(l.bcS||0)); }); }catch(e){}
       if(ax) anyX=true;
       var base=(ax&&eac>0)?eac:a.rv;
       var pk=p.rows.slice().sort(function(x,y){ return (y.rv||0)-(x.rv||0); }).map(function(r){ return {name:r.pkg,cv:r.cv,vo:r.vo,rv:r.rv,pot:null,etc:null,pl:r.rv>0?r.pv/r.rv:null,ac:r.rv>0?r.ev/r.rv:null,ps:r.ps,pf:r.pf,ff:r.ff}; });
